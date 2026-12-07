@@ -1,0 +1,195 @@
+{
+    "mzqctohdf5 - DIA metrics in mzQC": {
+        "content": [
+            {
+                "MS:4000059": [
+                    "number of MS1 spectra",
+                    611,
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000060": [
+                    "number of MS2 spectra",
+                    4888,
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000061": [
+                    "MS1 density quantiles",
+                    [
+                        280,
+                        636,
+                        1018
+                    ],
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000062": [
+                    "MS2 density quantiles",
+                    [
+                        98,
+                        217,
+                        375
+                    ],
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000067": [
+                    "MS run duration",
+                    1862.191978224,
+                    {
+                        "accession": "UO:0000010",
+                        "name": "second"
+                    }
+                ],
+                "MS:4000069": [
+                    "m/z acquisition range",
+                    [
+                        425.0,
+                        775.0
+                    ],
+                    {
+                        "accession": "MS:1000040",
+                        "name": "m/z"
+                    }
+                ],
+                "MS:4000070": [
+                    "retention time acquisition range",
+                    [
+                        0.0772728,
+                        1862.269251024
+                    ],
+                    {
+                        "accession": "UO:0000010",
+                        "name": "second"
+                    }
+                ],
+                "MS:4000190": [
+                    "MS1 TIC quantile RT",
+                    [
+                        13.7779983218667,
+                        15.0929657349333,
+                        17.4583019733333
+                    ],
+                    {
+                        "accession": "UO:0000031",
+                        "name": "minute"
+                    }
+                ],
+                "MS:4000191": [
+                    "MS2 TIC quantile RT",
+                    [
+                        13.6465389258667,
+                        15.2030460682667,
+                        17.9877928138667
+                    ],
+                    {
+                        "accession": "UO:0000031",
+                        "name": "minute"
+                    }
+                ],
+                "MS:4000192": [
+                    "MS1 median cycle time",
+                    3.0571207839999204,
+                    {
+                        "accession": "UO:0000010",
+                        "name": "second"
+                    }
+                ],
+                "MS:4000193": [
+                    "DIA isolation window median cycle time",
+                    3.0565839439997333,
+                    {
+                        "accession": "UO:0000010",
+                        "name": "second"
+                    }
+                ],
+                "MS:4000194": [
+                    "DIA isolation window count",
+                    8,
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000195": [
+                    "DIA isolation window m/z widths",
+                    [
+                        50.0,
+                        50.0
+                    ],
+                    {
+                        "accession": "MS:1000040",
+                        "name": "m/z"
+                    }
+                ],
+                "MS:4000196": [
+                    "DIA isolation window count",
+                    [
+                        611,
+                        611
+                    ],
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ],
+                "MS:4000197": [
+                    "DIA isolation window half TIC RT",
+                    [
+                        8.6867777544,
+                        17.9422220528
+                    ],
+                    {
+                        "accession": "UO:0000031",
+                        "name": "minute"
+                    }
+                ],
+                "MS:4000198": [
+                    "DIA isolation window TIC",
+                    [
+                        131026257.65625,
+                        914358514.703125
+                    ],
+                    {
+                        "accession": "MS:1000043",
+                        "name": "intensity unit"
+                    }
+                ],
+                "MS:4000199": [
+                    "DIA isolation window peak count",
+                    [
+                        141,
+                        298
+                    ],
+                    {
+                        "accession": "UO:0000189",
+                        "name": "count unit"
+                    }
+                ]
+            },
+            {
+                "versions_macproqc_helpers": [
+                    [
+                        "HDF5TOMZQC",
+                        "macproqc_helpers",
+                        "0.0.1 (commit LOCALDEV)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:28:09.046876972",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}
