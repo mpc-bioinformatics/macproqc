@@ -10,6 +10,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes m
 - [Peptide identification](#peptide-identification) - decoy database generation and database search with Comet
 - [FDR filtering and protein inference](#fdr-filtering-and-protein-inference) - FDR filtering and PIA protein groups
 - [QC metrics](#qc-metrics) - all QC metrics of an MS run, collected into one HDF5 file
+- [DIA metrics](#dia-metrics) - QC metrics of DIA runs computed by OpenMS DIAuditor (only with `--is_dia`, instead of the identification and the QC metrics above)
 - Feature finding - isotope feature detection and feature based QC metrics _(migrating, not yet part of the pipeline)_
 - [mzQC output](#mzqc-output) - standardised QC metric export
 - [Visualization](#visualization) - graphical visualizations of QC metrics using interactive plotly plots
@@ -117,15 +118,37 @@ The per-step HDF5 files are intermediates, only the combined file is written to 
 
 ---
 
+## DIA metrics
+
+With `--is_dia` (see the [usage documentation](usage.md#dia-data)), the QC metrics of each MS run are computed by OpenMS DIAuditor from the mzML file, instead of the identification and the QC metrics described above. DIAuditor computes metrics for the whole MS run (e.g. the numbers of MS1 and MS2 spectra and the acquisition cycle times) and for each DIA isolation window. It writes them as tables and as an mzQC file (see [mzQC output](#mzqc-output)).
+
+The metrics of the mzQC file are also converted into one HDF5 file per MS run, for the visualization. The metric names in these files are taken from the PSI-MS controlled vocabulary (`--psi_ms_obo`).
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `metrics/diauditor/`
+  - `<sample>_report.tsv` - the DIAuditor metrics of the whole MS run
+  - `<sample>_windows.tsv` - the DIAuditor metrics of each isolation window
+- `metrics/hdf5/`
+  - `<sample>.hdf5` - the DIAuditor metrics of the MS run, converted from the mzQC file. These files can be used as `--input_hdf5_dir` in a later run, e.g. to repeat the visualization with other settings.
+
+</details>
+
+---
+
 ## mzQC output
 
 The QC metrics of each MS run are exported into the [mzQC](https://hupo-psi.github.io/mzQC/) format of the HUPO-PSI, a JSON-based standard format for quality control metrics. This step can be skipped with `--skip_mzqc_export`.
+
+For DIA data (`--is_dia`), the mzQC files are written directly by DIAuditor (with the file extension `.mzQC`). Therefore, they are only created together with the metrics extraction.
 
 <details markdown="1">
 <summary>Output files</summary>
 
 - `metrics/mzqc/`
   - `<sample>.mzqc` - the QC metrics of the MS run in mzQC format
+  - `<sample>.mzQC` - the DIAuditor metrics of the MS run in mzQC format (only with `--is_dia`)
 
 </details>
 

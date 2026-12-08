@@ -43,9 +43,40 @@ The pipeline auto-detects the instrument vendor and compression type from the fi
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
+## DIA data
+
+By default, the MS runs are processed as data-dependent acquisition (DDA) data. Runs acquired with data-independent acquisition (DIA) are processed with `--is_dia`:
+
+```bash
+nextflow run nf-core/macproqc \
+   --is_dia \
+   --input samplesheet.csv \
+   --outdir ./results \
+   -profile docker
+```
+
+The spectra are prepared as for DDA data (decompression and conversion to mzML). Then, the QC metrics are computed by OpenMS DIAuditor only, per MS run and per isolation window (see the [output documentation](output.md#dia-metrics)). For now, no identification is performed and no other metrics are collected, so:
+
+- no `--fasta` is needed (it is ignored, if given), and `--skip_identification` is implied
+- a spike-ins table (`--spike_ins_table`) is ignored
+- no instrument header metrics are collected
+- the mzQC files are written directly by DIAuditor. Therefore, no mzQC export is possible together with `--skip_metrics_extraction`.
+
+The sections on the protein sequence database, the peptide identification, the spike-ins and the FDR filtering below only apply to DDA data.
+
+### PSI-MS controlled vocabulary
+
+For the visualization, the DIAuditor metrics are also stored in one HDF5 file per MS run (like the DDA metrics). The names of the metrics in these files are taken from the PSI-MS controlled vocabulary, an OBO file given with `--psi_ms_obo`. By default, the current version is downloaded from the [psi-ms-CV repository](https://github.com/HUPO-PSI/psi-ms-CV) on GitHub, once per pipeline run.
+
+Without network access, the pipeline fails with this default. To use a fixed version of the vocabulary or if no internet connection is possible, download the file beforehand and give its local path (the file name must end with `.obo`).
+
+```bash
+--psi_ms_obo ./psi-ms.obo
+```
+
 ## Protein sequence database
 
-The pipeline requires a protein sequence database in FASTA format for peptide identification. A single database is applied globally to all MS runs listed in the samplesheet. If the identification is skipped (see [Running only parts of the pipeline](#running-only-parts-of-the-pipeline)), no database is needed.
+The pipeline requires a protein sequence database in FASTA format for peptide identification. A single database is applied globally to all MS runs listed in the samplesheet. If the identification is skipped (see [Running only parts of the pipeline](#running-only-parts-of-the-pipeline)) or DIA data is processed (see [DIA data](#dia-data)), no database is needed.
 
 ```bash
 --fasta '[path to FASTA file]'
@@ -238,6 +269,15 @@ By default, the pipeline stops as soon as a step fails for a single MS run, e.g.
 | XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)     | No spike-in metrics                                                           |
 
 If all of these steps fail for a run, it is missing in all results. A warning is shown for each affected run, and a summary of the failed tasks at the end of the pipeline. Details of the failed tasks (status `FAILED`) are found in the execution report and trace in `<OUTDIR>/pipeline_info/`. Failures in any other step (e.g. the identification or the visualization) still stop the pipeline.
+
+For DIA data (`--is_dia`), the following steps are covered:
+
+| Failing step                                       | Effect on the affected run                                                          |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Decompression (gzip, tar, zip)                     | Missing in all results                                                              |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml) | Missing in all results                                                              |
+| DIAuditor                                          | Missing in all results                                                              |
+| Conversion of the DIAuditor mzQC to HDF5           | Missing in the visualization (the DIAuditor tables and the mzQC file are available) |
 
 ## Running the pipeline
 

@@ -31,6 +31,7 @@ The pipeline performs the following main steps:
   - from the vendor files: instrument headers and logs, e.g. pump pressure, temperatures and lock mass corrections (Thermo) or calibrants (Bruker)
   - from the identification results: numbers of PSMs, peptides and protein groups, PSM charges, missed cleavages and precursor mass errors
   - optionally for spike-in/reference peptides: XIC-based maximum intensity, retention time and number of identifications
+- **DIA metrics** - with `--is_dia`, DIA runs are processed instead: their QC metrics (per run and per isolation window) are computed by OpenMS DIAuditor, without identification.
 - **QC metrics for peptide features** _(migrating)_ - OpenMS identifies isotope features; found features are mapped to identifications to yield identification rates and QC metrics are extracted.
 - **mzQC output** - all QC metrics are exported in the standardised [mzQC](https://hupo-psi.github.io/mzQC/) format for interoperability.
 - **Visualisation** - interactive Plotly plots (barplots, TIC overlays, ion maps, PCA plots, instrument header plots, ...) and a summary table are created over all MS runs.
@@ -76,6 +77,7 @@ The main results are written to the following folders of the output directory:
 
 - `metrics/hdf5/` - one HDF5 file per MS run with all collected QC metrics
 - `metrics/mzqc/` - the QC metrics of each MS run in the mzQC format
+- `metrics/diauditor/` - the DIAuditor tables of each MS run (only for DIA data, `--is_dia`)
 - `qcvisualization/` - plots and summary table over all MS runs
 - `mzmls/`, `comet/`, `pia/` - the converted spectra and the identification results
 
