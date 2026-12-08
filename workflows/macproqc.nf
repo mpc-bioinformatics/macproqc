@@ -35,7 +35,7 @@ workflow MACPROQC {
     skip_visualization          // boolean: skip the visualization
     is_dia                      // boolean: process the runs as DIA data (DIAuditor metrics only, no identification)
     psi_ms_obo                  // val: path or URL of the PSI-MS controlled vocabulary (OBO), used for the metric names (currently only for DIA)
-    ignore_failed_runs          // boolean: failed tasks reading the raw files are ignored, warn about the affected runs
+    ignore_failed_runs          // boolean: failed tasks reading the raw files (and of the DIA metrics) are ignored, warn about the affected runs
     outdir
     spike_ins_table             // val: path to the spike-ins reference table (csv), or null to skip any spike in metric extraction
     fasta
@@ -60,6 +60,9 @@ workflow MACPROQC {
             ch_samplesheet.map { meta, spectrum_file -> [meta, spectrum_file] }
         )
 
+        // runs with any results
+        def ch_run_results = channel.empty()
+
         if (is_dia) {
             // DIA: only the DIAuditor metrics (no identification and no other metric extraction, for now)
             // DIAuditor also writes the mzQC files (published directly as configured in modules.config)
@@ -72,6 +75,22 @@ workflow MACPROQC {
             )
 
             ch_hdf5 = MZQCTOHDF5.out.hdf5
+            // the DIAuditor tables (and mzQC) are written, even if the conversion to HDF5 fails
+            ch_run_results = DIAUDITOR.out.report
+
+            if (ignore_failed_runs) {
+                // warn about runs with failed (and ignored) DIAuditor or HDF5 conversion
+                warnMissingRuns(
+                    PREPARE_SPECTRA.out.mzmls,
+                    DIAUDITOR.out.report,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): DIAuditor failed, the DIA metrics are missing." }
+                )
+                warnMissingRuns(
+                    DIAUDITOR.out.mzqc,
+                    MZQCTOHDF5.out.hdf5,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the conversion of the DIAuditor mzQC to HDF5 failed, the run is missing in the visualization (the DIAuditor tables and mzQC are written)." }
+                )
+            }
         } else {
             // DDA: identification (unless skipped) and all metric extractions
 
@@ -110,6 +129,7 @@ workflow MACPROQC {
             )
 
             ch_hdf5 = COLLECT_METRICS.out.hdf5
+            ch_run_results = ch_hdf5
 
             if (ignore_failed_runs) {
                 // warn about runs with failed (and ignored) vendor specific extractions, which only run on (uncompressed) Thermo/Bruker files
@@ -144,7 +164,7 @@ workflow MACPROQC {
             )
             warnMissingRuns(
                 ch_samplesheet,
-                ch_hdf5,
+                ch_run_results,
                 { meta, file -> "!!! Run '${meta.id}' (${file}) could not be processed and is MISSING IN ALL RESULTS !!!" }
             )
         }
