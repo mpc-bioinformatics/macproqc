@@ -5,10 +5,11 @@ process COMBINEHDF5 {
     tag "${meta.id}"
     label 'process_single'
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-ccb2100"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:dev"
 
     input:
-    tuple val(meta), path(hdf5_files)
+    // staged into a subdirectory: the combined (output) file never clashes with an input file of the same name
+    tuple val(meta), path(hdf5_files, stageAs: 'input/*')
 
     output:
     tuple val(meta), path("*.hdf5"), emit: hdf5
