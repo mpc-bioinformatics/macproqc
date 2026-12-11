@@ -31,6 +31,15 @@
                     "help_text": "Only used together with --skip_metrics_extraction, e.g. to re-run the mzQC export and/or the visualization on the HDF5 files of an earlier run (written to <outdir>/metrics/hdf5). Cannot be combined with --input.",
                     "fa_icon": "fas fa-folder-open"
                 },
+                "psi_ms_obo": {
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "^\\S+\\.obo$",
+                    "default": "https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo",
+                    "description": "PSI-MS controlled vocabulary (OBO file), used for the names of the QC metrics.",
+                    "help_text": "By default, the current ontology is downloaded from GitHub, once per pipeline run. Without network access (or to use a fixed ontology version), download the file beforehand (e.g. `wget https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo`) and give its local path here. Currently only used for DIA data (--is_dia).",
+                    "fa_icon": "fas fa-book"
+                },
                 "outdir": {
                     "type": "string",
                     "format": "directory-path",
@@ -220,10 +229,16 @@
                     "description": "Skip the visualization of the metrics.",
                     "fa_icon": "fas fa-forward"
                 },
+                "is_dia": {
+                    "type": "boolean",
+                    "description": "Process the runs as DIA data (metrics computed by OpenMS DIAuditor) instead of DDA.",
+                    "help_text": "Only the DIAuditor metrics are collected: no identification (no --fasta needed), no spike-in and no instrument header metrics. The metric names are taken from the PSI-MS ontology given with --psi_ms_obo. The mzQC files are written directly by DIAuditor, so no mzQC export is possible together with --skip_metrics_extraction.",
+                    "fa_icon": "fas fa-layer-group"
+                },
                 "ignore_failed_runs": {
                     "type": "boolean",
-                    "description": "Ignore failures of single MS runs in the steps reading the raw files and process all other runs.",
-                    "help_text": "Failures in the decompression, mzML conversion, instrument header metrics and XIC extraction of single MS runs (e.g. caused by broken raw files) are ignored, instead of stopping the whole pipeline. The affected runs are missing in the results or have incomplete metrics, a warning is shown for each of them and at the end of the pipeline. Failures in any other step still stop the pipeline.",
+                    "description": "Ignore failures of single MS runs in the steps reading the raw files (and computing the DIA metrics) and process all other runs.",
+                    "help_text": "Failures in the decompression, mzML conversion, instrument header metrics and XIC extraction (and for DIA data in DIAuditor and the conversion of its mzQC to HDF5) of single MS runs (e.g. caused by broken raw files) are ignored, instead of stopping the whole pipeline. The affected runs are missing in the results or have incomplete metrics, a warning is shown for each of them and at the end of the pipeline. Failures in any other step still stop the pipeline.",
                     "fa_icon": "fas fa-exclamation-triangle"
                 }
             }

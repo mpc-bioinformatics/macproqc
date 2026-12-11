@@ -1,0 +1,119 @@
+nextflow_process {
+
+    name "Test Process MZQCTOHDF5 via mzQC export"
+    script "../../hdf5tomzqc/main.nf"
+    process "HDF5TOMZQC"
+
+    tag "modules"
+    tag "modules_"
+    tag "untar"
+    tag "thermorawfileparser"
+    tag "diauditor"
+    tag "mzqctohdf5"
+    tag "hdf5tomzqc"
+
+    setup {
+        // the mzQC to convert is created by DIAuditor from the small Thermo DIA run
+        run("UNTAR") {
+            script "../../../nf-core/untar/main.nf"
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'sample_small_raw' ],
+                        file(params.macproqc_testdata_base_path + 'msspectra/small_DIA/Evosep_WLBSC2_104_032724.raw.tar.bz2', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        run("THERMORAWFILEPARSER") {
+            script "../../../nf-core/thermorawfileparser/main.nf"
+            process {
+                """
+                input[0] = UNTAR.out.untar
+                    .map { meta, dir -> [ meta, dir.listFiles().find { f -> f.name.endsWith('.raw') } ] }
+                """
+            }
+        }
+
+        run("DIAUDITOR") {
+            script "../../diauditor/main.nf"
+            process {
+                """
+                input[0] = THERMORAWFILEPARSER.out.spectra
+                """
+            }
+        }
+
+        run("MZQCTOHDF5") {
+            script "../main.nf"
+            process {
+                """
+                input[0] = DIAUDITOR.out.mzqc
+                // a fixed ontology release (remote file, staged by Nextflow), so the metric names are stable
+                input[1] = file('https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo', checkIfExists: true)
+                """
+            }
+        }
+    }
+
+    test("mzqctohdf5 - DIA metrics in mzQC") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = MZQCTOHDF5.out.hdf5
+                """
+            }
+        }
+
+        then {
+            // the DIA metrics written by DIAuditor, which must all survive the conversion mzQC -> HDF5 -> mzQC
+            def diaMetricAccessions = [
+                'MS:4000059',   // number of MS1 spectra
+                'MS:4000060',   // number of MS2 spectra
+                'MS:4000061',   // MS1 density quantiles
+                'MS:4000062',   // MS2 density quantiles
+                'MS:4000067',   // MS run duration
+                'MS:4000069',   // m/z acquisition range
+                'MS:4000070',   // retention time acquisition range
+                'MS:4000190',   // MS1 TIC quantile RT
+                'MS:4000191',   // MS2 TIC quantile RT
+                'MS:4000192',   // MS1 median cycle time
+                'MS:4000193',   // DIA isolation window median cycle time
+                'MS:4000194',   // DIA isolation window count
+                'MS:4000195',   // DIA isolation window m/z widths
+                'MS:4000196',   // DIA isolation window count (min/max measurements per window)
+                'MS:4000197',   // DIA isolation window half TIC RT
+                'MS:4000198',   // DIA isolation window TIC
+                'MS:4000199',   // DIA isolation window peak count
+            ]
+
+            // accession -> [ name, value, unit ] (the names come from the given ontology, the unit is the complete mzQC unit object)
+            def diaMetrics = [:]
+            if (process.success) {
+                def mzqc = new groovy.json.JsonSlurper().parse(new File(process.out.mzqc[0][1].toString())).mzQC
+                diaMetrics = new TreeMap(
+                    mzqc.runQualities[0].qualityMetrics
+                        .collectEntries { [ it.accession, [ it.name, it.value, it.unit ] ] }
+                )
+            }
+
+            assertAll(
+                { assert process.success },
+                { assert diaMetrics.keySet() == diaMetricAccessions.toSet() },
+                { assert snapshot(
+                    diaMetrics,
+                    process.out.findAll { key, val -> key.startsWith("versions") }
+                ).match() }
+            )
+        }
+
+    }
+
+}

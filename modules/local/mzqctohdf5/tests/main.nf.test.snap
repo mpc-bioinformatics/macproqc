@@ -1,0 +1,69 @@
+{
+    "small DIA raw - mzqc obo - hdf5 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit LOCALDEV)"
+                    ]
+                ],
+                "hdf5": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_macproqc_helpers": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit LOCALDEV)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:00:04.369513223",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "small DIA raw - mzqc obo - hdf5": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "sample_small_raw"
+                    },
+                    "sample_small_raw.hdf5"
+                ]
+            ],
+            {
+                "versions_macproqc_helpers": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit LOCALDEV)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T15:59:36.401944771",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}

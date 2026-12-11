@@ -1,0 +1,132 @@
+{
+    "small DIA raw - hdf5": {
+        "content": [
+            {
+                "hdf5": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5"
+                    ]
+                ],
+                "mzml_metrics": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzml_metrics.hdf5"
+                    ]
+                ],
+                "mzqc": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzQC"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw_report.tsv"
+                    ]
+                ]
+            },
+            [
+                "diauditor",
+                "hdf5"
+            ],
+            [
+                "sample_small_raw.mzQC",
+                "sample_small_raw_report.tsv",
+                "sample_small_raw_windows.tsv"
+            ],
+            [
+                "sample_small_raw.hdf5"
+            ]
+        ],
+        "timestamp": "2026-12-11T15:04:44.228659783",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "small DIA raw - hdf5 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw_report.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzQC:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "hdf5": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "mzml_metrics": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "mzqc": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.mzQC:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw_report.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T15:05:18.975000915",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}
