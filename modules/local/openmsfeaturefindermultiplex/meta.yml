@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: openmsmultiplexfeaturefinder
+description: Detects peptide features in centroided MS1 data with the OpenMS FeatureFinderMultiplex
+keywords:
+  - mass spectrometry
+  - proteomics
+  - feature detection
+  - openms
+tools:
+  - openms:
+      description: Open-source software for LC-MS data analysis
+      homepage: https://openms.de
+      documentation: https://openms.readthedocs.io
+      tool_dev_url: https://github.com/OpenMS/OpenMS
+      licence: ["BSD"]
+      identifier: biotools:openms
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information, e.g. `[ id:'sample1' ]`
+    - mzml:
+        type: file
+        description: Peak-picked, filtered mzML file
+        pattern: "*.mzML"
+        ontologies:
+          - edam: http://edamontology.org/format_3244 # mzML
+output:
+  featureXML:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.featureXML":
+          type: file
+          description: Detected features
+          pattern: "*.featureXML"
+          ontologies: []
+  versions_openms:
+    - - ${task.process}:
+          type: string
+          description: The name of the process.  #unsure what name of process and tool? what is meant by this
+      - openms:
+          type: string
+          description: The name of the tool
+      - "FeatureFinderMultiplex --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - openms:
+          type: string
+          description: The name of the tool
+      - "FeatureFinderMultiplex --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@MaikeWeb"

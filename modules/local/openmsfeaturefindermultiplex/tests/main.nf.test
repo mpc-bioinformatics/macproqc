@@ -1,0 +1,56 @@
+nextflow_process {
+
+    name "Test Process OPENMSFEATUREFINDERMULTIPLEX"
+    script "../main.nf"
+    process "OPENMSFEATUREFINDERMULTIPLEX"
+
+    tag "modules"
+    tag "modules_local"
+    tag "openmsfeaturefindermultiplex"
+
+    test("mzML - featureXML matches reference") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file("/Users/webermac/Downloads/medium_bruker.filter.mzML2", checkIfExists: true)
+                    
+                    
+                ]
+                """
+            }
+        }//params.macproqc_testdata_base_path + 'msspectra/filtered/medium_bruker.filtered.mzML', checkIfExists: true)
+
+        then {
+            assert process.success
+
+            // Observed: output of the process; Reference: the shipped featureXML.
+            // NOTE: `then` blocks are evaluated by nf-test (Groovy), not inside Nextflow:
+            // Nextflow's file(path, checkIfExists: true) helper is not available there and
+            // `params` from tests/nextflow.config are not visible, so the reference file
+            // is downloaded directly from the test data repository via plain Groovy.
+            def observedText  = path(process.out.featureXML[0][1]).text
+
+            println observedText
+
+            def referenceText = new URL(
+                'https://raw.githubusercontent.com/mpc-bioinformatics/macproqc-test-data/main/testdata/features/medium_bruker.featureXML'
+            ).text
+
+            // Compare the number of '<feature ' start tags between the generated and
+            // the expected featureXML. The feature tag requires attributes, so it can
+            // never be closed directly (unlike e.g. <featureList .../>), and the
+            // trailing space ensures that <featureList> is not matched.
+            def countFeatures = { featureXmlText -> featureXmlText.findAll(~/<feature /).size() }
+            def observedCount  = countFeatures(observedText)
+            def referenceCount = countFeatures(referenceText)
+
+            assertAll(
+                { assert observedCount == referenceCount,
+                  "feature count mismatch: observed=$observedCount, reference=$referenceCount" }
+            )
+        }
+    }
+}
