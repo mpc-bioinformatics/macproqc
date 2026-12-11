@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: matchfeaturetoident
+description: Converts an mzTab PSM export to idXML and maps the identifications onto detected features with OpenMS IDMapper
+keywords:
+  - mass spectrometry
+  - proteomics
+  - feature detection
+  - identification
+  - openms
+tools:
+  - openms:
+      description: Open-source software for LC-MS data analysis
+      homepage: https://openms.de
+      documentation: https://openms.readthedocs.io
+      tool_dev_url: https://github.com/OpenMS/OpenMS
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:openms
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information, e.g. `[ id:'sample1' ]`
+    - featurexml:
+        type: file
+        description: Features detected by FeatureFinderMultiplex
+        pattern: "*.featureXML"
+        ontologies: []
+    - ident:
+        type: file
+        description: PSM export in mzTab format
+        pattern: "*.mzTab"
+        ontologies: []
+output:
+  featureXML:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*_with_idents.featureXML":
+          type: file
+          description: Features annotated with peptide identifications
+          pattern: "*_with_idents.featureXML"
+          ontologies: []
+  versions_idmapper:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - idmapper:
+          type: string
+          description: The name of the tool
+      - "IDMapper --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - idmapper:
+          type: string
+          description: The name of the tool
+      - "IDMapper --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@MaikeWeb"
