@@ -2,7 +2,7 @@ process IDMETRICSEXTRACTION {
     tag "$meta.id"
     label 'process_single'
 
-    container 'ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-ccb2100'
+    container 'ghcr.io/mpc-bioinformatics/macproqc-helpers:dev'
 
     input:
     tuple val(meta), path(psms), path(peptides), path(proteins)
