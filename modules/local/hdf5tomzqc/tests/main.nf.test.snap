@@ -10,8 +10,8 @@
                         "controlledVocabularies": [
                             {
                                 "name": "Proteomics Standards Initiative Mass Spectrometry Ontology",
-                                "uri": "https://github.com/HUPO-PSI/psi-ms-CV/blob/master/psi-ms.obo",
-                                "version": "4.1.197"
+                                "uri": "https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo",
+                                "version": "4.2.18"
                             }
                         ],
                         "runQualities": [
@@ -19,18 +19,18 @@
                                 "metadata": {
                                     "analysisSoftware": [
                                         {
-                                            "accession": "MS:1002251",
-                                            "description": "Comet open-source sequence search engine developed at the University of Washington.",
-                                            "name": "Comet",
-                                            "uri": "https://uwpr.github.io/Comet/",
-                                            "version": "v2024.01.0"
+                                            "accession": "MS:1000799",
+                                            "name": "custom unreleased software tool",
+                                            "uri": "https://github.com/mpc-bioinformatics/macproqc-helpers",
+                                            "value": "macproqc-helpers",
+                                            "version": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                                         }
                                     ],
                                     "inputFiles": [
                                         {
                                             "fileFormat": {
-                                                "accession": "MS:1000563",
-                                                "name": "Thermo RAW format"
+                                                "accession": "MS:1000560",
+                                                "name": "mass spectrometer file format"
                                             },
                                             "fileProperties": [
                                                 {
@@ -39,9 +39,11 @@
                                                     "value": "2023-03-28 06:29:45"
                                                 }
                                             ],
+                                            "location": "file:EXII01980std",
                                             "name": "EXII01980std"
                                         }
-                                    ]
+                                    ],
+                                    "label": "EXII01980std"
                                 },
                                 "qualityMetrics": [
                                     "{\"accession\":\"MS:1003250\",\"name\":\"count of identified peptidoforms\",\"unit\":{\"accession\":\"UO:0000189\",\"name\":\"count unit\"},\"value\":22894}",
@@ -94,8 +96,8 @@
                         "controlledVocabularies": [
                             {
                                 "name": "Proteomics Standards Initiative Mass Spectrometry Ontology",
-                                "uri": "https://github.com/HUPO-PSI/psi-ms-CV/blob/master/psi-ms.obo",
-                                "version": "4.1.197"
+                                "uri": "https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo",
+                                "version": "4.2.18"
                             }
                         ],
                         "runQualities": [
@@ -103,18 +105,18 @@
                                 "metadata": {
                                     "analysisSoftware": [
                                         {
-                                            "accession": "MS:1002251",
-                                            "description": "Comet open-source sequence search engine developed at the University of Washington.",
-                                            "name": "Comet",
-                                            "uri": "https://uwpr.github.io/Comet/",
-                                            "version": "v2024.01.0"
+                                            "accession": "MS:1000799",
+                                            "name": "custom unreleased software tool",
+                                            "uri": "https://github.com/mpc-bioinformatics/macproqc-helpers",
+                                            "value": "macproqc-helpers",
+                                            "version": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                                         }
                                     ],
                                     "inputFiles": [
                                         {
                                             "fileFormat": {
-                                                "accession": "MS:1000563",
-                                                "name": "Thermo RAW format"
+                                                "accession": "MS:1000560",
+                                                "name": "mass spectrometer file format"
                                             },
                                             "fileProperties": [
                                                 {
@@ -123,9 +125,11 @@
                                                     "value": "2023-03-29 06:03:01"
                                                 }
                                             ],
+                                            "location": "file:EXII01990std",
                                             "name": "EXII01990std"
                                         }
-                                    ]
+                                    ],
+                                    "label": "EXII01990std"
                                 },
                                 "qualityMetrics": [
                                     "{\"accession\":\"MS:1003250\",\"name\":\"count of identified peptidoforms\",\"unit\":{\"accession\":\"UO:0000189\",\"name\":\"count unit\"},\"value\":23996}",
@@ -176,17 +180,17 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-07T16:23:16.236008926",
+        "timestamp": "2026-12-14T16:17:03.377415963",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -213,12 +217,12 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ],
                 "mzqc": [
@@ -239,17 +243,17 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-07T16:23:31.702844034",
+        "timestamp": "2026-12-14T16:17:19.629885869",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

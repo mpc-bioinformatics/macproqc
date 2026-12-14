@@ -21,9 +21,9 @@
                         "fig11b_Loadings_raw.plotly.json:md5,ff2e6c2d19ba2c33f8022c7e879a1870",
                         "fig12a_PCA_all.plotly.json:md5,f54df00e61ee85c29ddc56e4b5eab497",
                         "fig12b_Loadings_all.plotly.json:md5,88c92f41aac4c30d092f1ee6f35603a4",
-                        "fig14_Pump_pressure.plotly.json:md5,b0ea206d7c22fb4a281e088ea2ae432e",
+                        "fig14_Pump_pressure.plotly.json:md5,bfc404c62dbfcb51c39565814b2ecdf7",
                         "fig15_PSM_error_boxplots.plotly.json:md5,6db338fa1cde008ac5f5522bc3270c8f",
-                        "metric_registry.json:md5,f2ad417c6107db952c7cca344fdb67b7"
+                        "metric_registry.json:md5,96757d077946ec57f2f3074fa5f442e7"
                     ]
                 ]
             ],
@@ -46,8 +46,8 @@
                         "id": "test"
                     },
                     [
-                        "fig13_MS1_map_EXII01980std.png:md5,6810547a0c0e1d24d81723a95e284baf",
-                        "fig13_MS1_map_EXII01990std.png:md5,d964f66f890b321e9329375f50aa9d76"
+                        "fig13_MS1_map_EXII01980std.png:md5,981e52350935b12f2e9fa9b69200f9de",
+                        "fig13_MS1_map_EXII01990std.png:md5,39bcf7e4f6a36a810436f907b1648ac4"
                     ]
                 ]
             ],
@@ -57,37 +57,37 @@
                         "id": "test"
                     },
                     [
-                        "EXTRA_IonInjectionTimemsMS1filtered.plotly.json:md5,f81625032d19c4bf79d07b762005da14",
-                        "EXTRA_LMSearchWindowmmu.plotly.json:md5,c552ae251cbeb4cff1588dbef9a76083",
-                        "EXTRA_LMSearchWindowppm.plotly.json:md5,93f9a6cfcb573993fbe35be7b440b6d1",
-                        "EXTRA_LMmzCorrectionppmLMCorrectionMS1filtered.plotly.json:md5,3dbbb4917d82ffc05db75e0fe2d267cb",
-                        "EXTRA_LastLockingsec.plotly.json:md5,e36469c00f429b445c02b4ec2a2a7ada",
-                        "EXTRA_LockMass1mz.plotly.json:md5,0b464fc7873a2b38bd8ef5efb228865a",
-                        "EXTRA_LockMass2mz.plotly.json:md5,208d41e4370b71f2859847e6712e3b99",
-                        "EXTRA_LockMass3mz.plotly.json:md5,15df514f8e0b1641fa002481ee933569",
-                        "EXTRA_NumberofLockMasses.plotly.json:md5,a1b92fb1d2f4814ddcebf68fa44723c2",
-                        "LOG_AmbienttempC.plotly.json:md5,fe6f7f60d2704ed8653ec6673878fdc9",
-                        "LOG_CPUcoretempC.plotly.json:md5,635c1425ff8bc5b9109df105753dba3c",
-                        "LOG_DetectortempC.plotly.json:md5,ecb7c116507e94923bde16d4a3e6ba2f",
-                        "LOG_InnerElectrodeTempC.plotly.json:md5,0627c7c8bcf17ab624906cdc42d7dbb0",
-                        "LOG_IonTransferTubeTemperatureC.plotly.json:md5,711fda5edaa0a72e6ac1415c520b406b",
-                        "LOG_IontrtubetempC.plotly.json:md5,073e4915d4244bf6a8add1025add614b",
-                        "LOG_MCBAmbientTempC.plotly.json:md5,5b4826bb7ca12815b12fd2371a58159c",
-                        "LOG_MCBPCBTempC.plotly.json:md5,fb42921c8768e9e3cb2139426b076434",
-                        "LOG_OrbitrapblocktempC.plotly.json:md5,ba1c1fed24482b3a085c0b8422f2e470",
-                        "LOG_OuterElectrode1TempC.plotly.json:md5,679fcdb7afb312fded604cff1e1bcd21",
-                        "LOG_OuterElectrode2TempC.plotly.json:md5,b69d1f1e5d251b3ccb83120abf7a37fa",
-                        "LOG_PCBtempbottomC.plotly.json:md5,916b88c5e02249275da43e918367d2ce",
-                        "LOG_PCBtempcenterC.plotly.json:md5,3c2d094a9f152efaaa449321b37605ee",
-                        "LOG_PCBtemptopC.plotly.json:md5,508c7f0a5012c731efad0c1ab6822613",
-                        "LOG_TXPCBtemperatureC.plotly.json:md5,cb8d2fe24e4ebd088b943d629786d1f0",
-                        "LOG_VaporizerTemperatureC.plotly.json:md5,d21e2e7ef97c1b3d6f9d9a3ac50a9a11",
-                        "LOG_VaporizertempC.plotly.json:md5,b9b1424a883b3239abc0639328a3f91a"
+                        "EXTRA_IonInjectionTimemsMS1filtered.plotly.json:md5,c37e289f3874d7c2f188808d99e31679",
+                        "EXTRA_LMSearchWindowmmu.plotly.json:md5,9e06f86ba683c9c27efaa28b9a878e55",
+                        "EXTRA_LMSearchWindowppm.plotly.json:md5,303feaf8ffa10b7a7fcb72fbb986b849",
+                        "EXTRA_LMmzCorrectionppmLMCorrectionMS1filtered.plotly.json:md5,38976606be650ced1fe703b27179d006",
+                        "EXTRA_LastLockingsec.plotly.json:md5,f63975aa44709ed6eaf9d1d433e2dc05",
+                        "EXTRA_LockMass1mz.plotly.json:md5,e6635881f0d7e1e94d0cabfb5d1c6430",
+                        "EXTRA_LockMass2mz.plotly.json:md5,486fa722994056f224b53035d71fdd83",
+                        "EXTRA_LockMass3mz.plotly.json:md5,6e26720bf2e0ae86b3cc29bb0c1a21a7",
+                        "EXTRA_NumberofLockMasses.plotly.json:md5,26db1c8172931117e24161ecb86ed6ac",
+                        "LOG_AmbienttempC.plotly.json:md5,80a2f331a58dcf571e9d6ea31aff5806",
+                        "LOG_CPUcoretempC.plotly.json:md5,30b4720b7b501256590eaab0ddce3d6c",
+                        "LOG_DetectortempC.plotly.json:md5,aaaee5334aee060c1da9f4913458dfb3",
+                        "LOG_InnerElectrodeTempC.plotly.json:md5,5e17eca7092ce7d0ef772911f42119ed",
+                        "LOG_IonTransferTubeTemperatureC.plotly.json:md5,209f6875ad7e0f17cb35ab2e5dbb1ba9",
+                        "LOG_IontrtubetempC.plotly.json:md5,1d22347cadec5c4d2e51bc205224f43e",
+                        "LOG_MCBAmbientTempC.plotly.json:md5,34179ab98e23b82d10a4991133d1cf46",
+                        "LOG_MCBPCBTempC.plotly.json:md5,939f00c715efcc2263bafe86a13a88e8",
+                        "LOG_OrbitrapblocktempC.plotly.json:md5,445db079cdc9dbe7f32c6289f34df236",
+                        "LOG_OuterElectrode1TempC.plotly.json:md5,fa9a8951cacfe5b0f40e4b63dfa0e537",
+                        "LOG_OuterElectrode2TempC.plotly.json:md5,964d18f5c9624b2c8ee0a9540bb1d7d6",
+                        "LOG_PCBtempbottomC.plotly.json:md5,c1eec00c97c8b03e4da8b7cb12d8b141",
+                        "LOG_PCBtempcenterC.plotly.json:md5,a52813ab1a6c77ae106388279214f174",
+                        "LOG_PCBtemptopC.plotly.json:md5,a3a32fc0f999b8c47898d99c88d9304b",
+                        "LOG_TXPCBtemperatureC.plotly.json:md5,7739273bc4c57340dfd0a8ef5e05092b",
+                        "LOG_VaporizerTemperatureC.plotly.json:md5,19908565aff814d657f76c6f69266fd5",
+                        "LOG_VaporizertempC.plotly.json:md5,7649f8ab22bffe5c9fbd05143f83fc1a"
                     ]
                 ]
             ]
         ],
-        "timestamp": "2026-10-18T16:59:26.113637594",
+        "timestamp": "2026-12-14T16:33:44.637901661",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -101,13 +101,13 @@
                         "id": "test"
                     },
                     [
-                        "fig13_MS1_map_EXII01980std.png:md5,6810547a0c0e1d24d81723a95e284baf",
-                        "fig13_MS1_map_EXII01990std.png:md5,d964f66f890b321e9329375f50aa9d76"
+                        "fig13_MS1_map_EXII01980std.png:md5,981e52350935b12f2e9fa9b69200f9de",
+                        "fig13_MS1_map_EXII01990std.png:md5,39bcf7e4f6a36a810436f907b1648ac4"
                     ]
                 ]
             ]
         ],
-        "timestamp": "2026-10-15T14:01:34.806284333",
+        "timestamp": "2026-12-14T16:34:25.420121834",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -169,7 +169,7 @@
                     [
                         "QCVISUALIZATION",
                         "macproqc_helpers",
-                        "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ],
                 "additional_plots": [
@@ -225,12 +225,12 @@
                     [
                         "QCVISUALIZATION",
                         "macproqc_helpers",
-                        "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-09T04:06:58.910824191",
+        "timestamp": "2026-12-14T16:34:41.55382639",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

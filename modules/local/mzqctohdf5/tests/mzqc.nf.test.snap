@@ -181,12 +181,12 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-07T16:28:09.046876972",
+        "timestamp": "2026-12-14T16:31:18.20805566",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

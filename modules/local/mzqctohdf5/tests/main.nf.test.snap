@@ -14,7 +14,7 @@
                     [
                         "MZQCTOHDF5",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ],
                 "hdf5": [
@@ -29,12 +29,12 @@
                     [
                         "MZQCTOHDF5",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-07T16:00:04.369513223",
+        "timestamp": "2026-12-14T16:30:12.975332368",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -55,12 +55,12 @@
                     [
                         "MZQCTOHDF5",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-07T15:59:36.401944771",
+        "timestamp": "2026-12-14T16:29:42.365799833",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
