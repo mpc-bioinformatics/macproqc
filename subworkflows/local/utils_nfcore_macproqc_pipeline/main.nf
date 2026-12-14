@@ -37,7 +37,7 @@ workflow PIPELINE_INITIALISATION {
     skip_identification     // boolean: Skip the identification during the metrics extraction
     skip_mzqc_export        // boolean: Skip the mzQC export
     skip_visualization      // boolean: Skip the visualization
-    is_dia                  // boolean: Process the runs as DIA data (DIAuditor metrics only, no identification)
+    is_dia                  // boolean: Process the runs as DIA data (DIAuditor and mzML metrics, no identification)
     spike_ins_table   //  string: Path to the spike-ins table (only used, if the metrics extraction or visualization is performed, not for DIA)
     help             // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
@@ -241,13 +241,8 @@ def warnMissingRuns(ch_expected, ch_present, message) {
 def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia) {
     // for DIA data, the identification is always skipped (for now)
     def identification_skipped = skip_identification || is_dia
-    // for DIA data, the mzQC files are only written by DIAuditor during the metrics extraction
-    def mzqc_export_possible = !skip_mzqc_export && !(is_dia && skip_metrics_extraction)
 
-    if (skip_metrics_extraction && !mzqc_export_possible && skip_visualization) {
-        if (is_dia && !skip_mzqc_export) {
-            error("With --is_dia and --skip_metrics_extraction, no mzQC export is possible (the DIA mzQC files are only written during the metrics extraction) and --skip_visualization is given, nothing to do.")
-        }
+    if (skip_metrics_extraction && skip_mzqc_export && skip_visualization) {
         error("All pipeline steps are skipped (--skip_metrics_extraction, --skip_mzqc_export and --skip_visualization), nothing to do.")
     }
 
@@ -262,9 +257,6 @@ def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extractio
             error("Please provide a FASTA database with --fasta (or skip the identification with --skip_identification).")
         }
     } else {
-        if (is_dia && !skip_mzqc_export) {
-            log.warn("No mzQC export with --is_dia and --skip_metrics_extraction: the DIA mzQC files are only written by DIAuditor during the metrics extraction.")
-        }
         if (!input_hdf5_dir) {
             error("--skip_metrics_extraction requires the directory of earlier extracted HDF5 files given with --input_hdf5_dir.")
         }

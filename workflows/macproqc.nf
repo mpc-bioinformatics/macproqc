@@ -11,9 +11,7 @@ include { warnMissingRuns        } from '../subworkflows/local/utils_nfcore_macp
 include { PREPARE_SPECTRA } from '../subworkflows/local/prepare_spectra'
 include { IDENT_DDA } from '../subworkflows/local/ident_dda'
 include { COLLECT_METRICS } from '../subworkflows/local/collect_metrics'
-
-include { DIAUDITOR } from '../modules/local/diauditor'
-include { MZQCTOHDF5 } from '../modules/local/mzqctohdf5'
+include { COLLECT_METRICS_DIA } from '../subworkflows/local/collect_metrics_dia'
 
 include { HDF5TOMZQC } from '../modules/local/hdf5tomzqc'
 include { QCVISUALIZATION } from '../modules/local/qcvisualization'
@@ -33,9 +31,9 @@ workflow MACPROQC {
     skip_identification         // boolean: skip the identification (Comet + PIA) during the metrics extraction
     skip_mzqc_export            // boolean: skip the mzQC export
     skip_visualization          // boolean: skip the visualization
-    is_dia                      // boolean: process the runs as DIA data (DIAuditor metrics only, no identification)
+    is_dia                      // boolean: process the runs as DIA data (DIAuditor and mzML metrics, no identification)
     psi_ms_obo                  // val: path or URL of the PSI-MS controlled vocabulary (OBO), used for the metric names (currently only for DIA)
-    ignore_failed_runs          // boolean: failed tasks reading the raw files (and of the DIA metrics) are ignored, warn about the affected runs
+    ignore_failed_runs          // boolean: failed tasks reading the raw files (and of the DIA metrics and the mzQC export) are ignored, warn about the affected runs
     outdir
     spike_ins_table             // val: path to the spike-ins reference table (csv), or null to skip any spike in metric extraction
     fasta
@@ -64,31 +62,32 @@ workflow MACPROQC {
         def ch_run_results = channel.empty()
 
         if (is_dia) {
-            // DIA: only the DIAuditor metrics (no identification and no other metric extraction, for now)
-            // DIAuditor also writes the mzQC files (published directly as configured in modules.config)
-            DIAUDITOR(PREPARE_SPECTRA.out.mzmls)
-
-            // the ontology (by default a URL) is downloaded only once per run by Nextflow and linked into every task
-            MZQCTOHDF5(
-                DIAUDITOR.out.mzqc,
-                channel.value(file(psi_ms_obo, checkIfExists: true))
+            // DIA: the DIAuditor metrics and the ID-free mzML metrics (no identification, for now)
+            COLLECT_METRICS_DIA(
+                PREPARE_SPECTRA.out.mzmls,
+                psi_ms_obo
             )
 
-            ch_hdf5 = MZQCTOHDF5.out.hdf5
-            // the DIAuditor tables (and mzQC) are written, even if the conversion to HDF5 fails
-            ch_run_results = DIAUDITOR.out.report
+            ch_hdf5 = COLLECT_METRICS_DIA.out.hdf5
+            // the DIAuditor tables and mzQC are written, even if the HDF5 file fails
+            ch_run_results = COLLECT_METRICS_DIA.out.report
 
             if (ignore_failed_runs) {
-                // warn about runs with failed (and ignored) DIAuditor or HDF5 conversion
+                // warn about runs with failed (and ignored) DIAuditor, mzML metrics extraction or HDF5 files
                 warnMissingRuns(
                     PREPARE_SPECTRA.out.mzmls,
-                    DIAUDITOR.out.report,
+                    COLLECT_METRICS_DIA.out.report,
                     { meta, file -> "Run '${meta.id}' (${file.name}): DIAuditor failed, the DIA metrics are missing." }
                 )
                 warnMissingRuns(
-                    DIAUDITOR.out.mzqc,
-                    MZQCTOHDF5.out.hdf5,
-                    { meta, file -> "Run '${meta.id}' (${file.name}): the conversion of the DIAuditor mzQC to HDF5 failed, the run is missing in the visualization (the DIAuditor tables and mzQC are written)." }
+                    PREPARE_SPECTRA.out.mzmls,
+                    COLLECT_METRICS_DIA.out.mzml_metrics,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the mzML metrics extraction failed, the TIC, base peak and start time metrics are missing." }
+                )
+                warnMissingRuns(
+                    COLLECT_METRICS_DIA.out.mzqc,
+                    COLLECT_METRICS_DIA.out.hdf5,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the HDF5 file of the metrics could not be created, the run is missing in the visualization and the mzQC export (the DIAuditor tables and mzQC are written)." }
                 )
             }
         } else {
@@ -170,11 +169,20 @@ workflow MACPROQC {
         }
     }
 
-    if (!skip_mzqc_export && !is_dia) {
-        // export the metrics to mzQC format (for DIA, the mzQC files are written directly by DIAuditor)
+    if (!skip_mzqc_export) {
+        // export the metrics to mzQC format (for DIA, with the metadata of the DIAuditor mzQC)
         HDF5TOMZQC(
             ch_hdf5
         )
+
+        if (ignore_failed_runs) {
+            // warn about runs with failed (and ignored) mzQC export
+            warnMissingRuns(
+                ch_hdf5,
+                HDF5TOMZQC.out.mzqc,
+                { meta, file -> "Run '${meta.id}' (${file.name}): the mzQC export failed, the mzQC file is missing." }
+            )
+        }
     }
 
     if (!skip_visualization) {
