@@ -10,3 +10,4 @@ pia/*.{mzTab,csv}
 
 # mzQC contain creation timestamps -> do not test here
 metrics/mzqc/*.{mzqc}
+metrics/diauditor/*.mzQC
