@@ -9,7 +9,7 @@ process OPENMS_FEATUREFINDERMULTIPLEX {
 
     output:
     tuple val(meta), path("*.featureXML"), emit: featureXML
-    tuple val("${task.process}"), val('openms'), eval("FeatureFinderMultiplex --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'"), topic: versions, emit: versions_openms
+    tuple val("${task.process}"), val('openms'), eval("FeatureFinderMultiplex --help 2>&1 | sed -nE 's/^Version: ([0-9.]+).*/\\1/p'"), topic: versions, emit: versions_openms
 
     when:
     task.ext.when == null || task.ext.when
