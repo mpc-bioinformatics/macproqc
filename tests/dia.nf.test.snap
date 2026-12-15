@@ -46,22 +46,22 @@
         "content": [
             {
                 "COMBINEHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit LOCALDEV)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "DIAUDITOR": {
                     "openms": "3.6.0"
                 },
                 "HDF5TOMZQC": {
-                    "macproqc_helpers": "0.0.1 (commit LOCALDEV)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "MZMLMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit LOCALDEV)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "MZQCTOHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit LOCALDEV)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "QCVISUALIZATION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "THERMORAWFILEPARSER": {
                     "thermorawfileparser": "1.4.5"
@@ -91,8 +91,6 @@
                 "qcvisualization/00_table_summary.tsv",
                 "qcvisualization/99_hdf5_feature_table.tsv",
                 "qcvisualization/fig01_barplot_MS1_MS2.plotly.json",
-                "qcvisualization/fig02_barplot_PSMs_peptides_proteins.plotly.json",
-                "qcvisualization/fig03_barplot_features.plotly.json",
                 "qcvisualization/fig04_MS1_TIC_overlay.plotly.json",
                 "qcvisualization/fig11a_PCA_raw.plotly.json",
                 "qcvisualization/fig11b_Loadings_raw.plotly.json",
@@ -102,18 +100,14 @@
                 "qcvisualization/fig12c_table_loadings_all.tsv",
                 "qcvisualization/fig13_MS1_map",
                 "qcvisualization/fig13_MS1_map/fig13_MS1_map_sample_small_dia_raw.png",
-                "qcvisualization/fig16_additional_headers",
-                "qcvisualization/fig16_additional_headers/fig16_additional_headers.plotly.json",
                 "qcvisualization/metric_registry.json"
             ],
             [
                 "sample_small_dia_raw_report.tsv:md5,40fa65f1a312991536c7acd62e18ece8",
                 "sample_small_dia_raw_windows.tsv:md5,fc807ed0aeb01f7dc65cc61f11eb7267",
-                "00_table_summary.tsv:md5,99f527de344c96ad2fd9218cb3bd445e",
+                "00_table_summary.tsv:md5,4638f4595dc8091c731745f3f8b782a4",
                 "99_hdf5_feature_table.tsv:md5,e61839a2cf3f3fa7462b2d3afd6dcabf",
-                "fig01_barplot_MS1_MS2.plotly.json:md5,ceed73c196066f103165dd8d0a74e9bd",
-                "fig02_barplot_PSMs_peptides_proteins.plotly.json:md5,44c7819174c035e48ab0eb9a3c399be5",
-                "fig03_barplot_features.plotly.json:md5,c4994286ae5b3114daf7c56cf6a8b7a0",
+                "fig01_barplot_MS1_MS2.plotly.json:md5,e681575acee203375973c8a68e543b3f",
                 "fig04_MS1_TIC_overlay.plotly.json:md5,f1cbff05f2df25d0b2af16c599a039dc",
                 "fig11a_PCA_raw.plotly.json:md5,4d8518502571b94c21b1bb7908de4622",
                 "fig11b_Loadings_raw.plotly.json:md5,4d8518502571b94c21b1bb7908de4622",
@@ -121,12 +115,11 @@
                 "fig12a_PCA_all.plotly.json:md5,4d8518502571b94c21b1bb7908de4622",
                 "fig12b_Loadings_all.plotly.json:md5,4d8518502571b94c21b1bb7908de4622",
                 "fig12c_table_loadings_all.tsv:md5,ceb43c1760a747677ad1664900762801",
-                "fig13_MS1_map_sample_small_dia_raw.png:md5,cd54859f40b776fe0c7666350833c052",
-                "fig16_additional_headers.plotly.json:md5,93fcd045e3092d717d79f853af9d76ca",
-                "metric_registry.json:md5,c2b866d667daaed15354e13480dc51ca"
+                "fig13_MS1_map_sample_small_dia_raw.png:md5,e57e074578255c029e21a0edd4bb84a2",
+                "metric_registry.json:md5,f7b68bbd649a5a05f82c68a9ccb519e2"
             ]
         ],
-        "timestamp": "2026-12-14T14:34:31.436135211",
+        "timestamp": "2026-12-14T17:00:31.763938874",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
