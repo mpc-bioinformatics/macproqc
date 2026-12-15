@@ -1,0 +1,61 @@
+{
+    "featureXML + idXML - ids are mapped to features": {
+        "content": [
+            {
+                "versions_openms": [
+                    [
+                        "OPENMS_IDMAPPER",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:13:45.295693962",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "featureXML + idXML - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.idmapped.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "OPENMS_IDMAPPER",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ],
+                "featureXML": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.idmapped.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_openms": [
+                    [
+                        "OPENMS_IDMAPPER",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:34:39.939076941",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    }
+}

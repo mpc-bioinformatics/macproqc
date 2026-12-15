@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "openms_idmapper"
+description: Assigns peptide identifications to the features of a featureXML file with the OpenMS IDMapper
+keywords:
+  - proteomics
+  - mass spectrometry
+  - identification
+  - feature
+  - featurexml
+  - idxml
+tools:
+  - "openms":
+      description: "OpenMS is an open-source software C++ library for LC/MS data management and analyses"
+      homepage: "https://openms.de"
+      documentation: "https://openms.readthedocs.io/en/latest/about/index.html"
+      tool_dev_url: "https://github.com/OpenMS/OpenMS"
+      doi: "10.1038/s41592-024-02197-7"
+      licence: ["BSD-3-Clause"]
+      identifier: "biotools:openms"
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - featurexml:
+        type: file
+        description: Features of the run, e.g. from FeatureFinderMultiplex
+        pattern: "*.featureXML"
+        ontologies:
+          - edam: "http://edamontology.org/format_3833" # featureXML
+    - id:
+        type: file
+        description: Peptide identifications of the same run
+        pattern: "*.idXML"
+        ontologies:
+          - edam: "http://edamontology.org/format_3764" # idXML
+
+output:
+  featureXML:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "${prefix}.idmapped.featureXML":
+          type: file
+          description: The features annotated with the matching peptide identifications
+          pattern: "*.featureXML"
+          ontologies:
+            - edam: "http://edamontology.org/format_3833" # featureXML
+  versions_openms:
+    - - "${task.process}":
+          type: string
+          description: The name of the process
+      - "openms":
+          type: string
+          description: The name of the tool
+      - "IDMapper --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - openms:
+          type: string
+          description: The name of the tool
+      - "IDMapper --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'":
+          type: eval
+          description: The expression to obtain the version of the tool
+
+authors:
+  - "@di-hardt"
+maintainers:
+  - "@di-hardt"

@@ -1,0 +1,64 @@
+nextflow_process {
+
+    name "Test Process OPENMS_IDMAPPER"
+    script "../main.nf"
+    process "OPENMS_IDMAPPER"
+
+    tag "modules"
+    tag "modules_local"
+    tag "openms_idmapper"
+
+    test("featureXML + idXML - ids are mapped to features") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true),
+                    file(params.macproqc_testdata_base_path + 'identifications/OVEMB150205_12.comet.idXML', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            // IDMapper writes the mapped peptide identifications as <PeptideIdentification> elements
+            // (inside the features, or as unassigned identifications); the features themselves must be unchanged.
+            def mappedText = path(process.out.featureXML[0][1]).text
+            def featureCount = mappedText.findAll(~/<feature /).size()
+            def idCount      = mappedText.findAll(~/<PeptideIdentification /).size()
+            assertAll(
+                { assert process.success },
+                { assert featureCount == 1313 },
+                { assert idCount == 133 },
+                { assert snapshot(process.out.findAll { key, val -> key.startsWith("versions") }).match() }
+            )
+        }
+    }
+
+    test("featureXML + idXML - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true),
+                    file(params.macproqc_testdata_base_path + 'identifications/OVEMB150205_12.comet.idXML', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}
