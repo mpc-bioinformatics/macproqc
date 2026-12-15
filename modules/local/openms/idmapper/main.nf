@@ -9,7 +9,7 @@ process OPENMS_IDMAPPER {
 
     output:
     tuple val(meta), path("${prefix}.idmapped.featureXML"), emit: featureXML
-    tuple val("${task.process}"), val('openms'), eval("IDMapper --version 2>&1 | sed -n 's/^Version: \\([^ ]*\\).*/\\1/p'"), topic: versions, emit: versions_openms
+    tuple val("${task.process}"), val('openms'), eval("IDMapper --help 2>&1 | sed -nE 's/^Version: ([0-9.]+).*/\\1/p'"), topic: versions, emit: versions_openms
 
     when:
     task.ext.when == null || task.ext.when
