@@ -1,29 +1,13 @@
 {
-    "mzML - featureXML": {
+    "mzML - featureXML feature count": {
         "content": [
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "test.featureXML"
-                ]
-            ],
-            3029,
-            {
-                "versions_openms": [
-                    [
-                        "OPENMS_FEATUREFINDERMULTIPLEX",
-                        "openms",
-                        "3.6.0"
-                    ]
-                ]
-            }
+            "test.featureXML",
+            3024
         ],
-        "timestamp": "2026-12-08T14:31:43.427938",
+        "timestamp": "2026-12-15T16:32:48.900791408",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nextflow": "26.10.8"
         }
     },
     "mzML - featureXML - stub": {

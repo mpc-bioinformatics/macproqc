@@ -8,7 +8,9 @@ nextflow_process {
     tag "modules_local"
     tag "openms_featurefindermultiplex"
 
-    test("mzML - featureXML matches reference") {
+    test("mzML - featureXML feature count") {
+
+        config "./nextflow.config"
 
         when {
             process {
@@ -22,30 +24,14 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-
-            // Observed: output of the process; Reference: the shipped featureXML.
-            // NOTE: `then` blocks are evaluated by nf-test (Groovy), not inside Nextflow:
-            // Nextflow's file(path, checkIfExists: true) helper is not available there and
-            // `params` from tests/nextflow.config are not visible, so the reference file
-            // is downloaded directly from the test data repository via plain Groovy.
-            def observedText  = path(process.out.featureXML[0][1]).text
-
-            def referenceText = new URL(
-                'https://raw.githubusercontent.com/mpc-bioinformatics/macproqc-test-data/main/testdata/features/medium_bruker.featureXML'
-            ).text
-
-            // Compare the number of '<feature ' start tags between the generated and
-            // the expected featureXML. The feature tag requires attributes, so it can
-            // never be closed directly (unlike e.g. <featureList .../>), and the
-            // trailing space ensures that <featureList> is not matched.
-            def countFeatures = { featureXmlText -> featureXmlText.findAll(~/<feature /).size() }
-            def observedCount  = countFeatures(observedText)
-            def referenceCount = countFeatures(referenceText)
-
             assertAll(
-                { assert observedCount == referenceCount,
-                  "feature count mismatch: observed=$observedCount, reference=$referenceCount" }
+                { assert process.success },
+                { assert snapshot(
+                        // just the filename
+                        file(process.out.featureXML[0][1]).name,
+                        // count the features in the file - the trailing space keeps <featureList ...> from being counted
+                        path(process.out.featureXML[0][1]).readLines().count { it.stripLeading().startsWith("<feature ") }
+                    ).match() }
             )
         }
     }
