@@ -15,13 +15,11 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id:'test' ],
-                    file("/Users/webermac/Downloads/medium_bruker.filter.mzML2", checkIfExists: true)
-                    
-                    
+                    file(params.macproqc_testdata_base_path + 'msspectra/filtered/medium_bruker.filtered.mzML', checkIfExists: true)
                 ]
                 """
             }
-        }//params.macproqc_testdata_base_path + 'msspectra/filtered/medium_bruker.filtered.mzML', checkIfExists: true)
+        }
 
         then {
             assert process.success
@@ -32,8 +30,6 @@ nextflow_process {
             // `params` from tests/nextflow.config are not visible, so the reference file
             // is downloaded directly from the test data repository via plain Groovy.
             def observedText  = path(process.out.featureXML[0][1]).text
-
-            println observedText
 
             def referenceText = new URL(
                 'https://raw.githubusercontent.com/mpc-bioinformatics/macproqc-test-data/main/testdata/features/medium_bruker.featureXML'
