@@ -1,0 +1,61 @@
+{
+    "psmutils mzidtoidxml - comet mzid - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.idXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "PSMUTILS_MZIDTOIDXML",
+                        "psm-utils",
+                        "1.5.5"
+                    ]
+                ],
+                "idxml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.idXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_psmutils": [
+                    [
+                        "PSMUTILS_MZIDTOIDXML",
+                        "psm-utils",
+                        "1.5.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T11:32:36.61920488",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "psmutils mzidtoidxml - comet mzid": {
+        "content": [
+            {
+                "versions_psmutils": [
+                    [
+                        "PSMUTILS_MZIDTOIDXML",
+                        "psm-utils",
+                        "1.5.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T12:00:25.278479163",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    }
+}

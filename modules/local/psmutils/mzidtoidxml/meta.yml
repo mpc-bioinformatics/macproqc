@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "psmutils_mzidtoidxml"
+description: Convert an mzIdentML file (e.g. the PSM export of PIA) to an OpenMS idXML file with the psm-utils CLI
+keywords:
+  - proteomics
+  - mass spectrometry
+  - identification
+  - mzid
+  - idxml
+  - psm
+tools:
+  - "psmutils":
+      description: "Common utilities for parsing and handling peptide-spectrum matches and search engine results in Python"
+      homepage: "https://github.com/compomics/psm_utils"
+      documentation: "https://psm-utils.readthedocs.io"
+      tool_dev_url: "https://github.com/compomics/psm_utils"
+      doi: "10.1021/acs.jproteome.2c00609"
+      licence: ["Apache-2.0"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - mzid:
+        type: file
+        description: PSMs in mzIdentML format
+        pattern: "*.{mzid,mzIdentML}"
+        ontologies:
+          - edam: "http://edamontology.org/format_3247" # mzIdentML
+
+output:
+  idxml:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "${prefix}.idXML":
+          type: file
+          description: PSMs in OpenMS idXML format
+          pattern: "*.idXML"
+          ontologies:
+            - edam: "http://edamontology.org/format_3764" # idXML
+  versions_psmutils:
+    - - "${task.process}":
+          type: string
+          description: The name of the process
+      - "psm-utils":
+          type: string
+          description: The name of the tool
+      - "python -c 'import psm_utils; print(psm_utils.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - psm-utils:
+          type: string
+          description: The name of the tool
+      - "python -c 'import psm_utils; print(psm_utils.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+
+authors:
+  - "@di-hardt"
+maintainers:
+  - "@di-hardt"
