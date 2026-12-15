@@ -8,6 +8,7 @@ keywords:
   - feature
   - featurexml
   - idxml
+  - mzid
 tools:
   - "openms":
       description: "OpenMS is an open-source software C++ library for LC/MS data management and analyses"
@@ -32,10 +33,13 @@ input:
           - edam: "http://edamontology.org/format_3833" # featureXML
     - id:
         type: file
-        description: Peptide identifications of the same run
-        pattern: "*.idXML"
+        description: |
+          Peptide identifications of the same run, as idXML or mzIdentML (e.g. from Comet or PIA).
+          In mzIdentML files, some values are cleaned to make mapping safe.
+        pattern: "*.{idXML,mzid}"
         ontologies:
           - edam: "http://edamontology.org/format_3764" # idXML
+          - edam: "http://edamontology.org/format_3247" # mzIdentML
 
 output:
   featureXML:

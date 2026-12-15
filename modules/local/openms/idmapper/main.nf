@@ -18,9 +18,13 @@ process OPENMS_IDMAPPER {
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}"
     """
+    ## Some scores / values are wrongly encoded by some software (e.g. "number of matched peaks" (MS:1001121) as
+    ## decimal liek "13.0" in PIA). Remove these possibly erroneous values from the mzid file before mapping.
+    sed '/<cvParam .*accession="MS:1001121"/d' ${id} > ${id.baseName}.cleaned.${id.extension}
+
     IDMapper \\
         -in ${featurexml} \\
-        -id ${id} \\
+        -id ${id.baseName}.cleaned.${id.extension} \\
         -out ${prefix}.idmapped.featureXML \\
         -threads ${task.cpus} \\
         $args
