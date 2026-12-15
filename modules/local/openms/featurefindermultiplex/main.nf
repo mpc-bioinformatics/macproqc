@@ -2,7 +2,6 @@ process OPENMS_FEATUREFINDERMULTIPLEX {
     tag "$meta.id"
     label 'process_medium'
 
-    conda "${moduleDir}/environment.yml"
     container 'quay.io/biocontainers/openms:3.6.0--hc52dbad_0'
 
     input:
