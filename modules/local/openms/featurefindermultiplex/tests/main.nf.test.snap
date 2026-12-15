@@ -1,0 +1,54 @@
+{
+    "mzML - featureXML feature count": {
+        "content": [
+            "test.featureXML",
+            3024
+        ],
+        "timestamp": "2026-12-15T16:32:48.900791408",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "mzML - featureXML - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "OPENMS_FEATUREFINDERMULTIPLEX",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ],
+                "featureXML": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_openms": [
+                    [
+                        "OPENMS_FEATUREFINDERMULTIPLEX",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T14:31:49.307325",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.4"
+        }
+    }
+}

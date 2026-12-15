@@ -1,0 +1,61 @@
+nextflow_process {
+
+    name "Test Process OPENMS_FEATUREFINDERMULTIPLEX"
+    script "../main.nf"
+    process "OPENMS_FEATUREFINDERMULTIPLEX"
+
+    tag "modules"
+    tag "modules_local"
+    tag "openms_featurefindermultiplex"
+
+    test("mzML - featureXML feature count") {
+
+        config "./nextflow.config"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.macproqc_testdata_base_path + 'msspectra/filtered/medium_bruker.filtered.mzML', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                        // just the filename
+                        file(process.out.featureXML[0][1]).name,
+                        // count the features in the file - the trailing space keeps <featureList ...> from being counted
+                        path(process.out.featureXML[0][1]).readLines().count { it.stripLeading().startsWith("<feature ") }
+                    ).match() }
+            )
+        }
+    }
+
+    test("mzML - featureXML - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.macproqc_testdata_base_path + 'msspectra/filtered/medium_bruker.filtered.mzML', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}
