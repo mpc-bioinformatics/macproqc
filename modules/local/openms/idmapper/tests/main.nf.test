@@ -23,16 +23,49 @@ nextflow_process {
         }
 
         then {
-            // IDMapper writes the mapped peptide identifications as <PeptideIdentification> elements
-            // (inside the features, or as unassigned identifications); the features themselves must be unchanged.
-            def mappedText = path(process.out.featureXML[0][1]).text
-            def featureCount = mappedText.findAll(~/<feature /).size()
-            def idCount      = mappedText.findAll(~/<PeptideIdentification /).size()
+            assert process.success
+            def mappedLines = path(process.out.featureXML[0][1]).readLines()*.stripLeading()
             assertAll(
-                { assert process.success },
-                { assert featureCount == 1313 },
-                { assert idCount == 133 },
-                { assert snapshot(process.out.findAll { key, val -> key.startsWith("versions") }).match() }
+                { assert snapshot(
+                        // just the filename
+                        file(process.out.featureXML[0][1]).name,
+                        // count the features in the file - the trailing space keeps <featureList ...> from being counted
+                        mappedLines.count { it.startsWith("<feature ") },
+                        // count the identifications mapped to features - not mapped ones are <UnassignedPeptideIdentification ...>
+                        mappedLines.count { it.startsWith("<PeptideIdentification ") },
+                        process.out.findAll { key, val -> key.startsWith("versions") }
+                    ).match() }
+            )
+        }
+    }
+
+    test("featureXML + mzid - ids are mapped to features") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true),
+                    file(params.macproqc_testdata_base_path + 'identifications/OVEMB150205_12.comet.mzid', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def mappedLines = path(process.out.featureXML[0][1]).readLines()*.stripLeading()
+            assertAll(
+                { assert snapshot(
+                        // just the filename
+                        file(process.out.featureXML[0][1]).name,
+                        // count the features in the file - the trailing space keeps <featureList ...> from being counted
+                        mappedLines.count { it.startsWith("<feature ") },
+                        // count the identifications mapped to features - not mapped ones are <UnassignedPeptideIdentification ...>
+                        mappedLines.count { it.startsWith("<PeptideIdentification ") },
+                        process.out.findAll { key, val -> key.startsWith("versions") }
+                    ).match() }
             )
         }
     }

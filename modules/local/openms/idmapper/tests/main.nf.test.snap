@@ -1,6 +1,9 @@
 {
     "featureXML + idXML - ids are mapped to features": {
         "content": [
+            "test.idmapped.featureXML",
+            1313,
+            133,
             {
                 "versions_openms": [
                     [
@@ -11,10 +14,31 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-15T13:13:45.295693962",
+        "timestamp": "2026-12-15T19:58:04.945600731",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
+        }
+    },
+    "featureXML + mzid - ids are mapped to features": {
+        "content": [
+            "test.idmapped.featureXML",
+            1313,
+            133,
+            {
+                "versions_openms": [
+                    [
+                        "OPENMS_IDMAPPER",
+                        "openms",
+                        "3.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T19:57:24.743900455",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "featureXML + idXML - stub": {
