@@ -8,7 +8,8 @@ nextflow_pipeline {
 
         when {
             params {
-                outdir = "$outputDir"
+                outdir            = "$outputDir"
+                save_intermediate = true        // the mzMLs, Comet and PIA results are checked below
             }
         }
 

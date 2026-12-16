@@ -15,6 +15,8 @@ nextflow_pipeline {
         }
 
         then {
+            // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nf_core_macproqc_software_versions.yml")
             // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
             def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_content: All files in ${params.outdir}/ with stable content (are hash-checked)
@@ -23,31 +25,19 @@ nextflow_pipeline {
 
             assertAll(
                 { assert workflow.success },
-                // the runs were processed as DIA data: DIAuditor, no identification (comet and pia)
-                { assert new File("$outputDir/metrics/diauditor").isDirectory() },
-                { assert !new File("$outputDir/comet").exists() },
-                { assert !new File("$outputDir/pia").exists() },
+                // the runs were processed as DIA data, no identification was performed
+                { assert versions.containsKey('DIAUDITOR') },
+                { assert !versions.containsKey('COMET') },
+                // by default (without --save_intermediate), no intermediate files are saved
+                { assert !new File("$outputDir/mzmls").exists() },
+                { assert !new File("$outputDir/metrics/diauditor").exists() },
                 { assert snapshot(
-                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_macproqc_software_versions.yml"),
+                    versions,
                     // All stable path name, with a relative path
                     stable_path,
                     // All files with stable contents
                     stable_content
                 ).match() },
-                // testing the created mzML files (counting their spectra)
-                {
-                    assert snapshot(
-                        path("$outputDir/mzmls/").list()
-                        .sort { it.getFileName().toString() }
-                        .collect { mzml ->
-                            [
-                                mzml.getFileName().toString(),
-                                mzml.readLines().count { it.stripLeading().startsWith("<spectrum ") },
-                            ]
-                        }
-                    ).match("mzml-spectrum-counts")
-                },
                 // perform some checks in the mzQC files (number of runs and metrics, some values and the software)
                 {
                     def selectedAccessions = [

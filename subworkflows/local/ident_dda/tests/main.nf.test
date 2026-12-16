@@ -21,8 +21,9 @@ nextflow_workflow {
 
         when {
             params {
-                // set the output params.outdir for the test run (for some modules to work correctly)
-                outdir = "${outputDir}"
+                // save the Comet results, as their parameter files are checked below
+                outdir            = "${outputDir}"
+                save_intermediate = true
             }
 
             workflow {
@@ -145,8 +146,9 @@ nextflow_workflow {
 
         when {
             params {
-                // set the output params.outdir for the test run (for some modules to work correctly)
-                outdir = "${outputDir}"
+                // save the Comet results, as their parameter files are checked below
+                outdir            = "${outputDir}"
+                save_intermediate = true
             }
 
             workflow {

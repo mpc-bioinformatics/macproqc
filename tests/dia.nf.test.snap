@@ -27,21 +27,6 @@
             "nextflow": "26.10.0"
         }
     },
-    "mzml-spectrum-counts": {
-        "content": [
-            [
-                [
-                    "sample_small_dia_raw.mzML",
-                    5499
-                ]
-            ]
-        ],
-        "timestamp": "2026-12-14T14:34:31.725823844",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
-        }
-    },
     "-profile test_dia": {
         "content": [
             {
@@ -75,16 +60,10 @@
             },
             [
                 "metrics",
-                "metrics/diauditor",
-                "metrics/diauditor/sample_small_dia_raw.mzQC",
-                "metrics/diauditor/sample_small_dia_raw_report.tsv",
-                "metrics/diauditor/sample_small_dia_raw_windows.tsv",
                 "metrics/hdf5",
                 "metrics/hdf5/sample_small_dia_raw.hdf5",
                 "metrics/mzqc",
                 "metrics/mzqc/sample_small_dia_raw.mzqc",
-                "mzmls",
-                "mzmls/sample_small_dia_raw.mzML",
                 "pipeline_info",
                 "pipeline_info/nf_core_macproqc_software_versions.yml",
                 "qcvisualization",
@@ -103,8 +82,6 @@
                 "qcvisualization/metric_registry.json"
             ],
             [
-                "sample_small_dia_raw_report.tsv:md5,40fa65f1a312991536c7acd62e18ece8",
-                "sample_small_dia_raw_windows.tsv:md5,fc807ed0aeb01f7dc65cc61f11eb7267",
                 "00_table_summary.tsv:md5,4638f4595dc8091c731745f3f8b782a4",
                 "99_hdf5_feature_table.tsv:md5,e61839a2cf3f3fa7462b2d3afd6dcabf",
                 "fig01_barplot_MS1_MS2.plotly.json:md5,e681575acee203375973c8a68e543b3f",
@@ -119,10 +96,10 @@
                 "metric_registry.json:md5,f7b68bbd649a5a05f82c68a9ccb519e2"
             ]
         ],
-        "timestamp": "2026-12-14T17:00:31.763938874",
+        "timestamp": "2026-12-16T12:46:24.334133566",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     }
 }
