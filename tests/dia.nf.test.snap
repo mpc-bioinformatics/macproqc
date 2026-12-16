@@ -31,22 +31,22 @@
         "content": [
             {
                 "COMBINEHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "DIAUDITOR": {
                     "openms": "3.6.0"
                 },
                 "HDF5TOMZQC": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "MZMLMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "MZQCTOHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "QCVISUALIZATION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "THERMORAWFILEPARSER": {
                     "thermorawfileparser": "1.4.5"
@@ -96,7 +96,7 @@
                 "metric_registry.json:md5,f7b68bbd649a5a05f82c68a9ccb519e2"
             ]
         ],
-        "timestamp": "2026-12-16T12:46:24.334133566",
+        "timestamp": "2026-12-16T14:50:47.222464169",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

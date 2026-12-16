@@ -7,7 +7,7 @@ process SPIKEINMETRICSEXTRACTION {
     tag "${meta.id}"
     label 'process_single'
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
     tuple val(meta), path(xic_json), path(identifications)

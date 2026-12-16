@@ -7,7 +7,7 @@ process THERMOMETRICSEXTRACTION {
 
     stageInMode 'copy'  // needed due to mono
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
     tuple val(meta), file(raw_thermo_file)

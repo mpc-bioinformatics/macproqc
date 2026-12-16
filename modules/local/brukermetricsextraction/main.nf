@@ -7,7 +7,7 @@ process BRUKERMETRICSEXTRACTION {
 
     stageInMode 'copy'  // needed due to pyopenms
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
     tuple val(meta), path(dotd_bruker_folder)

@@ -7,14 +7,14 @@
                         "id": "test_idfree",
                         "report_up_to_charge": 3
                     },
-                    "test_idfree.featurexml_metrics.hdf5:md5,755a561a2401cfd3057248a9ee0836fe"
+                    "test_idfree.featurexml_metrics.hdf5:md5,af56b7ad3f453f3041a8062cc100fa74"
                 ],
                 [
                     {
                         "id": "test_ids",
                         "report_up_to_charge": 5
                     },
-                    "test_ids.featurexml_metrics.hdf5:md5,b16737ceb683db060594d7f5024af723"
+                    "test_ids.featurexml_metrics.hdf5:md5,7c2df8c7de0a40147b57bb90e476187b"
                 ]
             ],
             {
@@ -22,17 +22,17 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-16T09:21:27.700354656",
+        "timestamp": "2026-12-16T14:37:39.411651514",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -61,12 +61,12 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ],
                 "hdf5": [
@@ -89,17 +89,17 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-16T09:21:40.889364981",
+        "timestamp": "2026-12-16T14:37:54.514250862",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

@@ -5,7 +5,7 @@ process MZMLMETRICSEXTRACTION {
     tag "${meta.id}"
     label 'process_low'
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
     tuple val(meta), path(mzml_file)

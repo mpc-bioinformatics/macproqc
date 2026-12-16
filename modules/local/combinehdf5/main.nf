@@ -5,7 +5,7 @@ process COMBINEHDF5 {
     tag "${meta.id}"
     label 'process_single'
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
     // staged into a subdirectory: the combined (output) file never clashes with an input file of the same name

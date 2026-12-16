@@ -80,17 +80,17 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-16T09:26:08.438838431",
+        "timestamp": "2026-12-16T14:38:35.469907778",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
