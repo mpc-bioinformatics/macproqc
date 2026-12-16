@@ -1,0 +1,121 @@
+nextflow_workflow {
+
+    name "Test Subworkflow FEATUREDETECTION_DDA"
+    script "../main.nf"
+    workflow "FEATUREDETECTION_DDA"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/featuredetection_dda"
+
+    tag "openms/filefilter"
+    tag "openms_featurefindermultiplex"
+    tag "openms_idmapper"
+
+    // The settings of the modules are taken from conf/modules.config. The number of features depends on the
+    // number of threads, so the feature finder is limited to one CPU in conf/test.config.
+
+    test("mzML - runs with and without PSMs") {
+
+        when {
+            workflow {
+                """
+                def mzml = file(params.modules_testdata_base_path + 'proteomics/msspectra/OVEMB150205_12.mzML', checkIfExists: true)
+                input[0] = channel.of(
+                    [ [ id:'with_psms' ], mzml ],
+                    [ [ id:'without_psms' ], mzml ]
+                )
+                // the second run has no results, the last one has no mzML (e.g. a failed run) and must be ignored
+                input[1] = channel.of(
+                    [ [ id:'with_psms' ], file(params.macproqc_testdata_base_path + 'identifications/OVEMB150205_12.comet.mzid', checkIfExists: true) ],
+                    [ [ id:'without_psms' ], [] ],
+                    [ [ id:'without_mzml' ], [] ]
+                )
+                """
+            }
+        }
+
+        then {
+            def results = workflow.out.featurexml
+                .sort { it[0].id }
+                .collect { meta, featurexml ->
+                    def lines = path(featurexml).readLines()*.stripLeading()
+                    [
+                        id: meta.id,
+                        name: file(featurexml).name,
+                        // the trailing space keeps <featureList ...> from being counted
+                        features: lines.count { it.startsWith("<feature ") },
+                        // identifications mapped to features - not mapped ones are <UnassignedPeptideIdentification ...>
+                        mapped_ids: lines.count { it.startsWith("<PeptideIdentification ") },
+                        charges: lines.findAll { it.startsWith("<charge>") }.countBy { it.replaceAll("[^0-9]", "") }.sort()
+                    ]
+                }
+            assertAll(
+                { assert workflow.success },
+                { assert results*.id == [ 'with_psms', 'without_psms' ] },
+                // the same features are found, independent of the PSMs
+                { assert results[0].features == results[1].features },
+                { assert results[0].mapped_ids > 0 },
+                { assert results[1].mapped_ids == 0 },
+                // the default charge range
+                { assert results.every { it.charges.keySet() == [ '2', '3', '4', '5' ].toSet() } },
+                { assert snapshot(results).match() }
+            )
+        }
+    }
+
+    test("mzML - no identification") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.modules_testdata_base_path + 'proteomics/msspectra/OVEMB150205_12.mzML', checkIfExists: true)
+                ])
+                input[1] = channel.empty()
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.trace.succeeded().size() == 2 },      // no mapping
+                { assert snapshot(
+                    workflow.out.featurexml.collect { meta, featurexml ->
+                        [ meta.id, file(featurexml).name, path(featurexml).readLines().count { it.stripLeading().startsWith("<feature ") } ]
+                    }
+                ).match() }
+            )
+        }
+    }
+
+    test("mzML - runs with and without PSMs - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def mzml = file(params.modules_testdata_base_path + 'proteomics/msspectra/OVEMB150205_12.mzML', checkIfExists: true)
+                input[0] = channel.of(
+                    [ [ id:'with_psms' ], mzml ],
+                    [ [ id:'without_psms' ], mzml ]
+                )
+                input[1] = channel.of(
+                    [ [ id:'with_psms' ], file(params.macproqc_testdata_base_path + 'identifications/OVEMB150205_12.comet.mzid', checkIfExists: true) ],
+                    [ [ id:'without_psms' ], [] ]
+                )
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out.featurexml.sort { it[0].id }).match() }
+            )
+        }
+    }
+}

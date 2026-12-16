@@ -97,7 +97,7 @@ nextflow_pipeline {
                         }
                     ).match("pia-proteins-results")
                 },
-                // perform some count checks in the mzQC files (number of runs and metrics, spectra counts and ID counts)
+                // perform some count checks in the mzQC files (number of runs and metrics, spectra, ID and feature counts)
                 {
                     def countAccessions = [
                         'MS:4000059',   // number of MS1 spectra
@@ -105,6 +105,8 @@ nextflow_pipeline {
                         'MS:1003250',   // count of identified peptidoforms
                         'MS:1003251',   // count of identified spectra
                         'MS:1003327',   // number of identified protein groups
+                        'MS:4000102',   // number of features
+                        'MS:4000103',   // number of identified features
                     ]
                     assert snapshot(
                         path("$outputDir/metrics/mzqc/").list()

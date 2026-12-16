@@ -5,33 +5,37 @@
                 [
                     "sample_one_raw.mzqc",
                     1,
-                    32,
+                    36,
                     {
                         "MS:1003250": 117,
                         "MS:1003251": 126,
                         "MS:1003327": 41,
                         "MS:4000059": 158,
-                        "MS:4000060": 1035
+                        "MS:4000060": 1035,
+                        "MS:4000102": 788,
+                        "MS:4000103": 98
                     }
                 ],
                 [
                     "sample_two_d.mzqc",
                     1,
-                    32,
+                    36,
                     {
                         "MS:1003250": 7,
                         "MS:1003251": 60,
                         "MS:1003327": 2,
                         "MS:4000059": 2055,
-                        "MS:4000060": 4794
+                        "MS:4000060": 4794,
+                        "MS:4000102": 685,
+                        "MS:4000103": 7
                     }
                 ]
             ]
         ],
-        "timestamp": "2026-10-16T14:17:18.970704169",
+        "timestamp": "2026-12-16T16:23:45.481628342",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "mzid-filename-and-elementcount": {
@@ -86,6 +90,9 @@
                 "COMETCONFIG_LABELLED": {
                     "python": "3.14.3"
                 },
+                "FEATUREXMLMETRICSEXTRACTION": {
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
+                },
                 "HDF5TOMZQC": {
                     "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
@@ -97,6 +104,15 @@
                 },
                 "OPENMS_DECOYDATABASE": {
                     "openms": "3.5.0"
+                },
+                "OPENMS_FEATUREFINDERMULTIPLEX": {
+                    "openms": "3.6.0"
+                },
+                "OPENMS_FILEFILTER": {
+                    "openms": "3.6.0"
+                },
+                "OPENMS_IDMAPPER": {
+                    "openms": "3.6.0"
                 },
                 "PIA_ANALYSIS": {
                     "pia": "1.5.9"
@@ -182,6 +198,7 @@
                 "qcvisualization/99_hdf5_feature_table.tsv",
                 "qcvisualization/fig01_barplot_MS1_MS2.plotly.json",
                 "qcvisualization/fig02_barplot_PSMs_peptides_proteins.plotly.json",
+                "qcvisualization/fig03_barplot_features.plotly.json",
                 "qcvisualization/fig04_MS1_TIC_overlay.plotly.json",
                 "qcvisualization/fig05_barplot_TIC_quartiles.plotly.json",
                 "qcvisualization/fig06_barplot_MS1_TIC_quartiles.plotly.json",
@@ -223,12 +240,13 @@
                 "sample_two_d-labelled.comet.params:md5,a645febc1c3465cc8e53744e66720d41",
                 "sample_two_d-unlabelled.comet.params:md5,b3f418de6d83c8346fc69289eebd2d60",
                 "yeast_UPS_decoy.fasta:md5,96c0295f69e0cb92b705ca4c33e6f047",
-                "sample_one_raw.hdf5:md5,4e5ffd8c7d8d334ccde5504eb8699d2e",
-                "sample_two_d.hdf5:md5,58ad7ac1c3d6935a49b64ecd115663f2",
-                "00_table_summary.tsv:md5,5819f2cc18a0239dee32d7d8252cec36",
-                "99_hdf5_feature_table.tsv:md5,122833501446599e295f75f0588c421b",
+                "sample_one_raw.hdf5:md5,d7bf55e7fda03c05eaac7590a85f5e4e",
+                "sample_two_d.hdf5:md5,72dbd99934ead59247c6133e017c9136",
+                "00_table_summary.tsv:md5,cd071b92de1133370ee4652bcacf67a8",
+                "99_hdf5_feature_table.tsv:md5,149df270fa4601f11f639b9a43b0da4f",
                 "fig01_barplot_MS1_MS2.plotly.json:md5,d0289dba682d207a24e956c8c77b7210",
                 "fig02_barplot_PSMs_peptides_proteins.plotly.json:md5,290e8dea69eeb753170079d037fb0f72",
+                "fig03_barplot_features.plotly.json:md5,82d061705e3d86de3f1817eb97ee501c",
                 "fig04_MS1_TIC_overlay.plotly.json:md5,f5c6056861d84e3824a086ba2d66110c",
                 "fig05_barplot_TIC_quartiles.plotly.json:md5,6fbc1d4a7ab35876ecbd910b10e1afe5",
                 "fig06_barplot_MS1_TIC_quartiles.plotly.json:md5,9632d1472c233ac91199fa0084ae3717",
@@ -239,9 +257,9 @@
                 "fig11a_PCA_raw.plotly.json:md5,b01874716872bf9e2c23e6ec83c5bfcb",
                 "fig11b_Loadings_raw.plotly.json:md5,ffcd7b7e2e1c5346cdf23f95c4d340de",
                 "fig11c_table_loadings_raw.tsv:md5,4db28b82c02709c0dc6ea6fa081d705d",
-                "fig12a_PCA_all.plotly.json:md5,a335a1464869de79ef5a03af29b079d7",
-                "fig12b_Loadings_all.plotly.json:md5,9928f318577e8f4790ed72aeb5bba72d",
-                "fig12c_table_loadings_all.tsv:md5,31baf32e307f13e68b9e05a46ec8bf2d",
+                "fig12a_PCA_all.plotly.json:md5,c0fe126bed69a948b40ba0b7b5518443",
+                "fig12b_Loadings_all.plotly.json:md5,6691a53ec442677c79f8276ac02abdca",
+                "fig12c_table_loadings_all.tsv:md5,b4b55805a624c8d02deff342db9f165f",
                 "fig13_MS1_map_sample_one_raw.png:md5,c32a2c1c203535b873feccb1154b9594",
                 "fig13_MS1_map_sample_two_d.png:md5,3c97a2c9fb17672ee56e6fe0963cc4ad",
                 "fig15_PSM_error_boxplots.plotly.json:md5,35af65d837306c5514b1e74a9cb13ffc",
@@ -259,10 +277,10 @@
                 "fig17b_Calibrant_ionmobility1.plotly.json:md5,abf32244a5cc0feb56037871ea36d864",
                 "fig17b_Calibrant_ionmobility2.plotly.json:md5,15ac8541070c4fe7f3ec8cd04fdc9281",
                 "fig17b_Calibrant_ionmobility3.plotly.json:md5,e3a05f7057f8a80deee9cb8c52fb4f72",
-                "metric_registry.json:md5,ba97f5ddc221c24aa089663326088043"
+                "metric_registry.json:md5,c8c0d51610df8060cbf123ffb328b49d"
             ]
         ],
-        "timestamp": "2026-12-16T15:58:46.806408887",
+        "timestamp": "2026-12-16T16:19:15.247871366",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
