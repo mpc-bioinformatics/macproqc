@@ -1,0 +1,80 @@
+nextflow_process {
+
+    name "Test Process FEATUREXMLMETRICSEXTRACTION via mzQC export"
+    script "../../hdf5tomzqc/main.nf"
+    process "HDF5TOMZQC"
+
+    tag "modules"
+    tag "modules_"
+    tag "featurexmlmetricsextraction"
+    tag "hdf5tomzqc"
+
+    setup {
+        run("FEATUREXMLMETRICSEXTRACTION") {
+            script "../main.nf"
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'test_ids', report_up_to_charge:5 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'test_idfree', report_up_to_charge:3 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+    }
+
+    test("featurexmlmetricsextraction - metrics in mzQC") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = FEATUREXMLMETRICSEXTRACTION.out.hdf5
+                """
+            }
+        }
+
+        then {
+            def featureMetricAccessions = [
+                'MS:4000102',   // number of detected quantification data points (features)
+                'MS:4000103',   // number of identified quantification data points (features)
+                'MS:4000207',   // detected quantification data points charges fractions
+                'MS:4000208',   // identified quantification data points charges fractions (NaN without identifications)
+            ]
+
+            // run id -> [ accession -> value ]
+            def featureMetrics = new TreeMap()
+            if (process.success) {
+                process.out.mzqc.each { meta, mzqcFile ->
+                    // LAX parser, as the mzQC may contain NaN values (not valid in strict JSON)
+                    def mzqc = new groovy.json.JsonSlurper().setType(groovy.json.JsonParserType.LAX).parse(new File(mzqcFile.toString())).mzQC
+                    featureMetrics[meta.id] = new TreeMap(
+                        mzqc.runQualities[0].qualityMetrics
+                            .findAll { it.accession in featureMetricAccessions }
+                            .collectEntries { [ it.accession, it.value ] }
+                    )
+                }
+            }
+
+            assertAll(
+                { assert process.success },
+                { assert featureMetrics.keySet() == [ 'test_ids', 'test_idfree' ].toSet() },
+                { assert featureMetrics.values().every { it.keySet() == featureMetricAccessions.toSet() } },
+                { assert snapshot(
+                    featureMetrics,
+                    process.out.findAll { key, val -> key.startsWith("versions") }
+                ).match() }
+            )
+        }
+
+    }
+
+}

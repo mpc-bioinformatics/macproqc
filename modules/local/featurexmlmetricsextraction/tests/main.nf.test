@@ -16,16 +16,23 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = [
-                    [ id:'test' ],
-                    file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
-                ]
+                input[0] = channel.of(
+                    [
+                        [ id:'test_ids', report_up_to_charge:5 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'test_idfree', report_up_to_charge:3 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true)
+                    ]
+                )
                 """
             }
         }
 
         then {
-            // the hdf5 is checked by its md5 (stable across runs, independent of the input's timestamp)
+            // the hdf5 is checked by its md5 here (stable across runs, independent of the input's timestamp);
+            // its metric values are additionally checked via the mzQC export in mzqc.nf.test
             assertAll(
                 { assert process.success },
                 { assert snapshot(
@@ -46,10 +53,16 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = [
-                    [ id:'test' ],
-                    file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
-                ]
+                input[0] = channel.of(
+                    [
+                        [ id:'test_ids', report_up_to_charge:5 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'test_idfree', report_up_to_charge:3 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true)
+                    ]
+                )
                 """
             }
         }
