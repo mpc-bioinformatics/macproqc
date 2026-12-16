@@ -22,17 +22,17 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-16T08:49:32.924902104",
+        "timestamp": "2026-12-16T09:21:27.700354656",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -61,12 +61,12 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ]
                 ],
                 "hdf5": [
@@ -89,17 +89,17 @@
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ],
                     [
                         "FEATUREXMLMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit LOCALDEV)"
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-16T08:49:48.612772535",
+        "timestamp": "2026-12-16T09:21:40.889364981",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

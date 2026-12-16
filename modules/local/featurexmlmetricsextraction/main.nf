@@ -6,7 +6,7 @@ process FEATUREXMLMETRICSEXTRACTION {
     tag "${meta.id}"
     label 'process_single'
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:dev"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-e3ba57a"
 
     input:
     tuple val(meta), path(featurexml)
