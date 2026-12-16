@@ -35,6 +35,7 @@ workflow PIPELINE_INITIALISATION {
     fasta             //  string: Path to the FASTA database (only used, if the identification is performed)
     skip_metrics_extraction // boolean: Skip the metrics extraction (requires input_hdf5_dir)
     skip_identification     // boolean: Skip the identification during the metrics extraction
+    skip_feature_detection  // boolean: Skip the feature detection during the metrics extraction
     skip_mzqc_export        // boolean: Skip the mzQC export
     skip_visualization      // boolean: Skip the visualization
     is_dia                  // boolean: Process the runs as DIA data (DIAuditor and mzML metrics, no identification)
@@ -111,7 +112,7 @@ workflow PIPELINE_INITIALISATION {
     //
     // Check the combination of input parameters and pipeline steps
     //
-    validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia)
+    validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_feature_detection, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia)
 
     //
     // Validate the spike-ins table (only if it is used by the metrics extraction or visualization, never for DIA)
@@ -238,7 +239,7 @@ def warnMissingRuns(ch_expected, ch_present, message) {
 // Check the combination of input parameters and enabled pipeline steps
 // (--input and --input_hdf5_dir are mutually exclusive, depending on the metrics extraction)
 //
-def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia) {
+def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_feature_detection, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia) {
     // for DIA data, the identification is always skipped (for now)
     def identification_skipped = skip_identification || is_dia
 
@@ -266,6 +267,10 @@ def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extractio
         if (skip_identification) {
             log.warn("--skip_identification has no effect, as the metrics extraction is skipped.")
         }
+    }
+
+    if (skip_feature_detection && (skip_metrics_extraction || is_dia)) {
+        log.warn("--skip_feature_detection has no effect, as ${skip_metrics_extraction ? 'the metrics extraction is skipped' : 'no feature detection is performed for DIA data (--is_dia)'}.")
     }
 
     if (fasta && (skip_metrics_extraction || identification_skipped)) {

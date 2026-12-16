@@ -1,5 +1,6 @@
 include { IDMETRICSEXTRACTION }    from '../../../modules/local/idmetricsextraction/main'
 include { MZMLMETRICSEXTRACTION }    from '../../../modules/local/mzmlmetricsextraction/main'
+include { FEATUREXMLMETRICSEXTRACTION } from '../../../modules/local/featurexmlmetricsextraction/main'
 include { THERMOMETRICSEXTRACTION }  from '../../../modules/local/thermometricsextraction/main'
 include { BRUKERMETRICSEXTRACTION }  from '../../../modules/local/brukermetricsextraction/main'
 include { XICEXTRACTIONCONFIG }      from '../../../modules/local/xicextractionconfig/main'
@@ -14,6 +15,7 @@ workflow COLLECT_METRICS {
     ch_raw                      // channel: [ val(meta), path(spectra_file) ] - all uncompressed spectra files, meta.vendor in ['thermo', 'bruker', 'mzml', ...] (only thermo/bruker get metrics from here)
     ch_unlabelled_pia_results   // channel: [ val(meta), path(pia_psms), path(pia_peptides), path(pia_proteins) ] - the (unlabelled) ID results, may be empty (no ID metrics)
     ch_labelled_psm_mztab       // channel: [ val(meta), path(psm_mztab_file) ] - only consumed when spike_ins_table is given, may be empty (spike-ins use only the table RT windows)
+    ch_featurexml               // channel: [ val(meta), path(featurexml) ] - the detected features with mapped identifications, may be empty (no feature metrics)
     spike_ins_table             // val: path to the spike-ins reference table (csv), or null to skip the spike-in XIC metrics chain
 
     main:
@@ -24,6 +26,10 @@ workflow COLLECT_METRICS {
     // Perform ID based metric extraction (if identification data is provided, if channel is empty, it will be skipped)
     IDMETRICSEXTRACTION(ch_unlabelled_pia_results)
     ch_all_hdf5 = ch_all_hdf5.mix(IDMETRICSEXTRACTION.out.hdf5)
+
+    // feature based metrics (if the feature detection is performed, if channel is empty, it will be skipped)
+    FEATUREXMLMETRICSEXTRACTION(ch_featurexml)
+    ch_all_hdf5 = ch_all_hdf5.mix(FEATUREXMLMETRICSEXTRACTION.out.hdf5)
 
     // mzML-based metrics (MS1/MS2 counts, TIC, RT, precursor charge, ...)
     // TODO: check the meta.params for the MZMLMETRICSEXTRACTION, nothing is forwarded right now! Add these as params!
@@ -129,7 +135,8 @@ workflow COLLECT_METRICS {
     COMBINEHDF5(ch_grouped_hdf5)
 
     emit:
-    hdf5           = COMBINEHDF5.out.hdf5   // channel: [ val(meta), path(hdf5) ]
-    vendor_metrics = THERMOMETRICSEXTRACTION.out.hdf5.mix(BRUKERMETRICSEXTRACTION.out.hdf5)   // channel: [ val(meta), path(hdf5) ] - the Thermo/Bruker header metrics
-    xic            = ch_xics                // channel: [ val(meta), path(xic) ] - the spike-in XIC extraction results (empty without spike-ins table)
+    hdf5            = COMBINEHDF5.out.hdf5  // channel: [ val(meta), path(hdf5) ]
+    vendor_metrics  = THERMOMETRICSEXTRACTION.out.hdf5.mix(BRUKERMETRICSEXTRACTION.out.hdf5)   // channel: [ val(meta), path(hdf5) ] - the Thermo/Bruker header metrics
+    feature_metrics = FEATUREXMLMETRICSEXTRACTION.out.hdf5  // channel: [ val(meta), path(hdf5) ] - the feature metrics (empty without feature detection)
+    xic             = ch_xics               // channel: [ val(meta), path(xic) ] - the spike-in XIC extraction results (empty without spike-ins table)
 }

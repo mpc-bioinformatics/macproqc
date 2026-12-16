@@ -63,7 +63,7 @@ The spectra are prepared as for DDA data (decompression and conversion to mzML).
 
 Like for DDA data, the metrics are exported into one mzQC file per MS run (see the [output documentation](output.md#mzqc-output)), also from the HDF5 files of an earlier run given with `--input_hdf5_dir`.
 
-The sections on the protein sequence database, the peptide identification, the spike-ins and the FDR filtering below only apply to DDA data.
+The sections on the protein sequence database, the peptide identification, the spike-ins, the FDR filtering and the feature detection below only apply to DDA data.
 
 ### PSI-MS controlled vocabulary
 
@@ -224,6 +224,22 @@ If a run has no (FDR-valid) identifications, e.g. because the search finds no PS
 
 Labelled search results (produced when `--label_modifications` is set, mainly used for spike-in peptides) only ever receive a PSM-level export - protein and peptide inference is not meaningful for the labelled search channel, so both are skipped, and no pre-filtering is applied to labelled results either.
 
+## Feature detection
+
+Peptide features are detected in the MS1 spectra with the OpenMS `FeatureFinderMultiplex`, and the FDR-filtered PSMs of the unlabelled search are mapped to them (see the [output documentation](output.md#feature-detection)). This requires centroided spectra. The step is performed by default for DDA data and can be disabled with `--skip_feature_detection`.
+
+Features with the charges 2 to 5 are detected, using the precursor tolerance of the search (`--peptide_mass_tolerance_upper` and `--peptide_mass_units`) as m/z tolerance. To change this, override the arguments of the module in a custom config file, given with `-c <file>`. This replaces all arguments, so also the unchanged ones have to be given, e.g. for the charges 1 to 7:
+
+```groovy title="custom.config"
+process {
+    withName: '.*FEATUREDETECTION_DDA:OPENMS_FEATUREFINDERMULTIPLEX' {
+        ext.args = '-algorithm:labels "" -algorithm:charge 1:7 -algorithm:spectrum_type centroid -algorithm:mz_tolerance 5 -algorithm:mz_unit ppm'
+    }
+}
+```
+
+In the charge fraction metrics, all charges above 5 are summarized.
+
 ## Visualization
 
 The visualization creates plots and a summary table over all MS runs (see the [output documentation](output.md#visualization)). Their formats can be set with:
@@ -237,13 +253,13 @@ The visualization creates plots and a summary table over all MS runs (see the [o
 
 The pipeline consists of three main steps, which are all executed by default and can each be disabled:
 
-| Parameter                   | Step                                                                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `--skip_metrics_extraction` | Metrics extraction: preparation of the spectra, identification and collection of all metrics into one HDF5 file per run (`metrics/hdf5`) |
-| `--skip_mzqc_export`        | Export of the metrics into mzQC files (`metrics/mzqc`)                                                                                   |
-| `--skip_visualization`      | Visualization of the metrics (`qcvisualization`)                                                                                         |
+| Parameter                   | Step                                                                                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--skip_metrics_extraction` | Metrics extraction: preparation of the spectra, identification, feature detection and collection of all metrics into one HDF5 file per run (`metrics/hdf5`) |
+| `--skip_mzqc_export`        | Export of the metrics into mzQC files (`metrics/mzqc`)                                                                                                      |
+| `--skip_visualization`      | Visualization of the metrics (`qcvisualization`)                                                                                                            |
 
-Additionally, the identification can be skipped within the metrics extraction with `--skip_identification`. Then no identification based metrics are collected, no `--fasta` is needed, and spike-in metrics (if `--spike_ins_table` is given) only use the retention time windows of the table.
+Additionally, the identification can be skipped within the metrics extraction with `--skip_identification`. Then no identification based metrics are collected, no `--fasta` is needed, and spike-in metrics (if `--spike_ins_table` is given) only use the retention time windows of the table. Likewise, the [feature detection](#feature-detection) can be skipped with `--skip_feature_detection`, then no feature based metrics are collected.
 
 If the metrics extraction is skipped, the HDF5 files of an earlier run have to be given with `--input_hdf5_dir` instead of a samplesheet with `--input` (both cannot be combined). This allows e.g. to re-create the visualization with other settings, without repeating the identification:
 
@@ -277,15 +293,16 @@ The generated decoy database has its own parameter, [`--save_decoy_database`](#d
 
 ## Handling broken input files
 
-By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the mzQC export) are ignored instead, and all other runs are processed as usual:
+By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the feature detection and the mzQC export) are ignored instead, and all other runs are processed as usual:
 
-| Failing step                                                      | Effect on the affected run                                                    |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Decompression (gzip, tar, zip)                                    | Missing in all results                                                        |
-| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                | No mzML and identification metrics; header and spike-in metrics are collected |
-| Instrument header metrics extraction (Thermo `.raw`, Bruker `.d`) | No instrument header metrics                                                  |
-| XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)     | No spike-in metrics                                                           |
-| mzQC export                                                       | No mzQC file                                                                  |
+| Failing step                                                          | Effect on the affected run                                                             |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Decompression (gzip, tar, zip)                                        | Missing in all results                                                                 |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                    | No mzML, identification and feature metrics; header and spike-in metrics are collected |
+| Instrument header metrics extraction (Thermo `.raw`, Bruker `.d`)     | No instrument header metrics                                                           |
+| Feature detection, mapping of the PSMs and feature metrics extraction | No feature metrics                                                                     |
+| XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)         | No spike-in metrics                                                                    |
+| mzQC export                                                           | No mzQC file                                                                           |
 
 If all of these steps fail for a run, it is missing in all results. A warning is shown for each affected run, and a summary of the failed tasks at the end of the pipeline. Details of the failed tasks (status `FAILED`) are found in the execution report and trace in `<OUTDIR>/pipeline_info/`. Failures in any other step (e.g. the identification or the visualization) still stop the pipeline.
 

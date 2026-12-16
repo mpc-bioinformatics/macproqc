@@ -22,6 +22,7 @@ keywords:
   - HDF5
 components:
   - idmetricsextraction
+  - featurexmlmetricsextraction
   - mzmlmetricsextraction
   - thermometricsextraction
   - brukermetricsextraction
@@ -66,6 +67,14 @@ input:
         retention time windows of the spike-ins table.
         Structure: [ val(meta), path(psm_mztab_file) ]
       pattern: "*.mzTab"
+  - ch_featurexml:
+      type: channel
+      description: |
+        Channel of the detected features with their mapped identifications (e.g. from
+        FEATUREDETECTION_DDA) to extract the feature metrics from. May be empty or miss runs, then
+        no feature metrics are collected.
+        Structure: [ val(meta), path(featurexml) ]
+      pattern: "*.featureXML"
   - spike_ins_table:
       type: value
       description: |
@@ -87,6 +96,13 @@ output:
       description: |
         Channel of the Thermo/Bruker instrument header metrics HDF5 files, one per successfully
         processed Thermo/Bruker run (used to report runs with failed and ignored extractions).
+        Structure: [ val(meta), path(hdf5) ]
+      pattern: "*.hdf5"
+  - feature_metrics:
+      type: channel
+      description: |
+        Channel of the feature metrics HDF5 files, one per run in ch_featurexml (used to report
+        runs with failed and ignored extractions).
         Structure: [ val(meta), path(hdf5) ]
       pattern: "*.hdf5"
   - xic:

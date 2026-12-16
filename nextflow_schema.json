@@ -230,6 +230,12 @@
                     "help_text": "No identification based metrics are collected and no --fasta is needed. Spike-in metrics (if --spike_ins_table is given) use only the retention time windows of the table.",
                     "fa_icon": "fas fa-forward"
                 },
+                "skip_feature_detection": {
+                    "type": "boolean",
+                    "description": "Skip the feature detection (OpenMS) during the metrics extraction.",
+                    "help_text": "No feature based metrics (number and charges of the features and identified features) are collected. It is never performed for DIA data (--is_dia).",
+                    "fa_icon": "fas fa-forward"
+                },
                 "skip_mzqc_export": {
                     "type": "boolean",
                     "description": "Skip the export of the metrics to mzQC.",

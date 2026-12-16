@@ -10,6 +10,7 @@ include { warnMissingRuns        } from '../subworkflows/local/utils_nfcore_macp
 
 include { PREPARE_SPECTRA } from '../subworkflows/local/prepare_spectra'
 include { IDENT_DDA } from '../subworkflows/local/ident_dda'
+include { FEATUREDETECTION_DDA } from '../subworkflows/local/featuredetection_dda'
 include { COLLECT_METRICS } from '../subworkflows/local/collect_metrics'
 include { COLLECT_METRICS_DIA } from '../subworkflows/local/collect_metrics_dia'
 
@@ -29,6 +30,7 @@ workflow MACPROQC {
     ch_input_hdf5               // channel: [ val(meta), path(hdf5) ] from --input_hdf5_dir (empty, if the metrics extraction is performed)
     skip_metrics_extraction     // boolean: skip the metrics extraction (spectra preparation, identification, metric collection) and use ch_input_hdf5
     skip_identification         // boolean: skip the identification (Comet + PIA) during the metrics extraction
+    skip_feature_detection      // boolean: skip the feature detection (and its metrics) during the metrics extraction
     skip_mzqc_export            // boolean: skip the mzQC export
     skip_visualization          // boolean: skip the visualization
     is_dia                      // boolean: process the runs as DIA data (DIAuditor and mzML metrics, no identification)
@@ -91,6 +93,7 @@ workflow MACPROQC {
 
             // without identification, no ID metrics are collected and the spike-in metrics use only the RT windows of the table
             def ch_pia_results = channel.empty()
+            def ch_pia_psms = channel.empty()
             def ch_labelled_psm_mztab = channel.empty()
 
             if (!skip_identification) {
@@ -109,22 +112,44 @@ workflow MACPROQC {
                     decoy_string
                 )
 
-                ch_pia_results = IDENT_DDA.out.pia_psms
+                ch_pia_psms = IDENT_DDA.out.pia_psms
+                ch_pia_results = ch_pia_psms
                     .join(IDENT_DDA.out.pia_peptides)
                     .join(IDENT_DDA.out.pia_proteins)
                 ch_labelled_psm_mztab = IDENT_DDA.out.pia_labelled_psms
             }
 
-            // collect all metrics (from mzML, raw, and PIA results) and optionally also the spike-in XIC metrics
+            // detect the features and map the (FDR-filtered) PSMs to them
+            def ch_featurexml = channel.empty()
+            if (!skip_feature_detection) {
+                FEATUREDETECTION_DDA(
+                    PREPARE_SPECTRA.out.mzmls,
+                    ch_pia_psms
+                )
+                ch_featurexml = FEATUREDETECTION_DDA.out.featurexml
+            }
+
+            // collect all metrics (from mzML, raw, PIA results and features) and optionally also the spike-in XIC metrics
             COLLECT_METRICS(
                 PREPARE_SPECTRA.out.mzmls,
                 PREPARE_SPECTRA.out.uncompressed,
                 ch_pia_results,
                 ch_labelled_psm_mztab,
+                ch_featurexml,
                 spike_ins_table
             )
 
             ch_hdf5 = COLLECT_METRICS.out.hdf5
+
+            if (!skip_feature_detection) {
+                // always warn about runs without feature metrics: besides failed (and ignored) tasks, this also happens without
+                // an error for mzML files with another extension than ".mzML" (e.g. ".mzml"), which OPENMS_FILEFILTER does not return
+                warnMissingRuns(
+                    PREPARE_SPECTRA.out.mzmls,
+                    COLLECT_METRICS.out.feature_metrics,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the feature metrics are missing, as the feature detection failed or the file extension is not '.mzML'." }
+                )
+            }
 
             if (ignore_failed_runs) {
                 // warn about runs with failed (and ignored) vendor specific extractions, which only run on (uncompressed) Thermo/Bruker files
@@ -146,7 +171,7 @@ workflow MACPROQC {
 
         if (ignore_failed_runs) {
             // warn about runs with failed (and ignored) decompression / mzML conversion, or without any results
-            def missing_metrics = is_dia ? 'the DIA metrics are missing' : 'mzML and identification metrics are missing'
+            def missing_metrics = is_dia ? 'the DIA metrics are missing' : 'mzML, identification and feature metrics are missing'
             warnMissingRuns(
                 ch_samplesheet,
                 PREPARE_SPECTRA.out.uncompressed,
