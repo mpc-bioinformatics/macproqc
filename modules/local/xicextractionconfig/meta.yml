@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "xicextractionconfig"
-description: Creates a ThermoRawFileParser (also alphatims-compatible) XIC extraction configuration file, based on a spike-ins CSV and optionally a PSM mzTab file.
+description: Creates a ThermoRawFileParser (also alphatims-compatible) XIC extraction configuration file, based on a spike-ins CSV and optionally PSM files (mzid and/or mzTab).
 keywords:
   - proteomics
   - xic
@@ -22,14 +22,16 @@ input:
         description: |
           Groovy Map containing sample information
           e.g. `[ id:'sample1' ]`
-    - psm_mztab_file:
+    - psm_files:
         type: file
         description: |
-          mzTab file containing peptide-spectrum matches (PSMs), used to refine the retention time windows
-          and to record which spike-ins were identified. Optional: pass [] to use only the retention time
-          windows of the spike-ins table (no spike-in is then marked as identified).
-        pattern: "*.{mzTab}"
+          One or more PSM exports of PIA (mzIdentML and mzTab can be combined, the format is selected by the
+          file extension), used to refine the retention time windows and to record which spike-ins were
+          identified. Optional: pass [] to use only the retention time windows of the spike-ins table
+          (no spike-in is then marked as identified).
+        pattern: "*.{mzid,mzTab}"
         ontologies:
+          - edam: "http://edamontology.org/format_3247" # mzIdentML
           - edam: "http://edamontology.org/format_3681" # mzTab
   - - spike_ins:
         type: file
@@ -53,22 +55,28 @@ output:
           type: file
           description: CSV file listing the identifications matched to spike-ins (header only, if no PSM file is given)
           pattern: "*.ident.csv"
-  versions_xicextractionconfig:
+  versions_macproqc_helpers:
     - - "${task.process}":
           type: string
           description: The name of the process
-      - "macproqc-helpers":
+      - "macproqc_helpers":
           type: string
           description: The name of the tool
-      - "sha-914105c":
+      - eval('macproqc-helpers --version | sed "s;^macproqc-helpers ;;"'):
           type: eval
-          description: The hardcoded value (fixed in docker)
+          description: The expression to obtain the version of the tool
 
 topics:
   versions:
     - - ${task.process}:
           type: string
-          description: The version/tag of the container image
+          description: The name of the process
+      - macproqc_helpers:
+          type: string
+          description: The name of the tool
+      - eval('macproqc-helpers --version | sed "s;^macproqc-helpers ;;"'):
+          type: eval
+          description: The expression to obtain the version of the tool
 
 authors:
   - "@di-hardt"

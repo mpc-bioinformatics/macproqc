@@ -1,6 +1,6 @@
 /*
  * Create a ThermoRawFileParser (also alphatims-compatible) XIC extraction config
- * from a spike-ins CSV and (optionally) a PSM mzTab file to refine the RT windows
+ * from a spike-ins CSV and (optionally) PSM files (mzid and/or mzTab) to refine the RT windows
  **/
 process XICEXTRACTIONCONFIG {
     tag "${meta.id}"
@@ -9,7 +9,7 @@ process XICEXTRACTIONCONFIG {
     container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9"
 
     input:
-    tuple val(meta), path(psm_mztab_files)   // psm_mztab_files: one or more PSM mzTab files, or [] to use only the RT windows of the spike-ins table
+    tuple val(meta), path(psm_files)   // psm_files: one or more PSM files of PIA (mzid and/or mzTab), or [] to use only the RT windows of the spike-ins table
     path spike_ins
 
     output:
@@ -22,7 +22,7 @@ process XICEXTRACTIONCONFIG {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
-    def idents_arg = psm_mztab_files.collect { mztab -> "-mztab ${mztab}" }.join(' ')   // empty for []
+    def idents_arg = psm_files.collect { psms -> "${psms.name.endsWith('.mzid') ? '-mzid' : '-mztab'} ${psms}" }.join(' ')   // empty for []
 
     """
     python -m macproqc_helpers create_thermorawfileparser_xic_config \\
