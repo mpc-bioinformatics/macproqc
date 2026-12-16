@@ -661,24 +661,36 @@
     "labelled-and-unlabelled-comet-params-file": {
         "content": [
             [
-                "test-mzmlraw-labelled.comet.params:md5,4e513d5872c1d4ccf375995b85cb30b4",
-                "test-mzmlraw-unlabelled.comet.params:md5,7822f70c1989221693a4903e7f9a3b6b"
+                "test-mzmlraw-labelled.comet.params:md5,a645febc1c3465cc8e53744e66720d41",
+                "test-mzmlraw-unlabelled.comet.params:md5,da8e3ffeb0380b315abb1ae82592d5d4"
             ]
         ],
-        "timestamp": "2026-11-11T10:38:55.332324909",
+        "timestamp": "2026-12-16T13:55:17.075042738",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "comet-params-file": {
         "content": [
-            "test-mzmlraw-unlabelled.comet.params:md5,7822f70c1989221693a4903e7f9a3b6b"
+            "test-mzmlraw-unlabelled.comet.params:md5,da8e3ffeb0380b315abb1ae82592d5d4"
         ],
-        "timestamp": "2026-11-11T10:38:14.22070183",
+        "timestamp": "2026-12-16T13:54:14.760776933",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
+        }
+    },
+    "other-decoy-string-counts": {
+        "content": [
+            127,
+            117,
+            41
+        ],
+        "timestamp": "2026-12-16T13:51:58.01716014",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "labelled-and-unlabelled-mzid-filename-and-elementcount": {
