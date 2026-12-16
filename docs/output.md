@@ -90,7 +90,7 @@ The PSM results are compiled into a [PIA](https://github.com/medbioinf/pia) (PIA
 <summary>Output files</summary>
 
 - `pia/` (only with `--save_intermediate`)
-  - `*-unlabelled.piaExport-PSMs.mzTab` - PSM-level results of the unlabelled search, filtered at `--pia_fdr_threshold`
+  - `*-unlabelled.piaExport-PSMs.mzid` - PSM-level results of the unlabelled search, filtered at `--pia_fdr_threshold`
   - `*-unlabelled.piaExport-peptides.csv` - inferred peptides for the unlabelled search
   - `*-unlabelled.piaExport-proteins.mzTab` - inferred protein groups for the unlabelled search
   - `*-labelled.piaExport-PSMs.mzTab` - PSM-level results of the labelled search (only present when `--label_modifications` is set); no peptide- or protein-level export is produced for the labelled search
