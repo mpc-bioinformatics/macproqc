@@ -64,6 +64,30 @@ nextflow_process {
         }
 
     }
+
+    test("pia-configure - other decoy string") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    id: 'pia-test',
+                    decoy_string: 'rev_'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert !path(process.out.pia_json[0][1]).text.contains('DECOY_') },
+                { assert snapshot(process.out.pia_json[0][1]).match() }
+            )
+        }
+
+    }
+
     test("pia_configure - stub") {
 
         options "-stub"
