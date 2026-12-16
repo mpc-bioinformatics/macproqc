@@ -3,8 +3,8 @@ name: "idmetricsextraction"
 description: |
   Extract the identification QC metrics of a single MS run from the PIA exports and store them in
   an hdf5 file.
-  The PSMs must be exported as mzTab including the decoy column. Decoys are removed and a PSM-level
-  FDR of 0.01 is applied by the extraction itself.
+  All exports must already be filtered by PIA (FDR and decoys). For the PSMs, only the items passing
+  the threshold of the mzid and no decoys are counted, no further FDR filtering is performed.
 keywords:
   - proteomics
   - mass spectrometry
@@ -30,10 +30,10 @@ input:
           e.g. `[ id:'sample1' ]`
     - psms:
         type: file
-        description: PSM export of PIA in mzTab format (must contain the decoy column), or [] if there are no results (counted as 0)
-        pattern: "*.mzTab"
+        description: PSM export of PIA in mzIdentML format, or [] if there are no results (counted as 0)
+        pattern: "*.mzid"
         ontologies:
-          - edam: "http://edamontology.org/format_3681" # mzTab
+          - edam: "http://edamontology.org/format_3247" # mzIdentML
     - peptides:
         type: file
         description: Peptide export of PIA in CSV format, or [] if there are no results (counted as 0)

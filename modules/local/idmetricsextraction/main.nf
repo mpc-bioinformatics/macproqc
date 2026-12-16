@@ -2,7 +2,7 @@ process IDMETRICSEXTRACTION {
     tag "$meta.id"
     label 'process_single'
 
-    container 'ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959'
+    container 'ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-93250e9'
 
     input:
     tuple val(meta), path(psms), path(peptides), path(proteins)
@@ -18,7 +18,7 @@ process IDMETRICSEXTRACTION {
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}"
     // missing PIA results ([]) are replaced by empty files, which ultimately returns 0 identifications
-    def psms_file     = psms     ?: 'no_results.piaExport-PSMs.mzTab'
+    def psms_file     = psms     ?: 'no_results.piaExport-PSMs.mzid'
     def peptides_file = peptides ?: 'no_results.piaExport-peptides.csv'
     def proteins_file = proteins ?: 'no_results.piaExport-proteins.mzTab'
     def empty_files   = [ psms ? null : psms_file, peptides ? null : peptides_file, proteins ? null : proteins_file ].findAll()
