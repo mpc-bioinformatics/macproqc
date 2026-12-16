@@ -55,23 +55,23 @@ workflow COLLECT_METRICS {
         // the spike-in XIC extraction is only available for raw data (no XICs for mzML-only runs)
         ch_vendor_raw = ch_raw.filter { meta, _raw -> meta.vendor in ['thermo', 'bruker'] }
 
-        // all PSM mzTabs per run (labelled and unlabelled), sorted for a stable order
-        ch_psm_mztabs_per_run = ch_labelled_psm_mztab
+        // all PSM files per run (labelled as mzTab and unlabelled as mzid), sorted for a stable order
+        ch_psms_per_run = ch_labelled_psm_mztab
             .mix(ch_unlabelled_pia_results.map { meta, psms, _peptides, _proteins -> [ meta, psms ] })
-            .filter { _meta, psm_mztab -> psm_mztab }   // runs without PSMs, given as [], are dropped here and get [] from the join below
-            .map { meta, psm_mztab -> [ meta.id, psm_mztab ] }
+            .filter { _meta, psms -> psms }   // runs without PSMs, given as [], are dropped here and get [] from the join below
+            .map { meta, psms -> [ meta.id, psms ] }
             .groupTuple(by: 0, sort: { a, b -> a.name <=> b.name })
 
         // now join with the meta.id from raw, and make sure to have an input for all files (even if it is empty an [])
-        ch_xic_input_mztab = ch_vendor_raw
+        ch_xic_input_psms = ch_vendor_raw
             .map { meta, _raw -> [ meta.id, meta ] }
-            .join(ch_psm_mztabs_per_run, by: 0, remainder: true)
-            .filter { _id, meta, _psm_mztabs -> meta != null }   // drops the PSMs of mzML-only runs
-            .map { _id, meta, psm_mztabs -> [ meta, psm_mztabs ?: [] ] }
+            .join(ch_psms_per_run, by: 0, remainder: true)
+            .filter { _id, meta, _psms -> meta != null }   // drops the PSMs of mzML-only runs
+            .map { _id, meta, psms -> [ meta, psms ?: [] ] }
 
         // create the XIC extraction config and the identifications matched to the spike-ins
         XICEXTRACTIONCONFIG(
-            ch_xic_input_mztab,
+            ch_xic_input_psms,
             ch_spike_ins_table
         )
 

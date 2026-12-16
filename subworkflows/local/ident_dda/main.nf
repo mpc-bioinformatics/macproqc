@@ -107,11 +107,11 @@ workflow IDENT_DDA {
             psm_export: true,
             peptide_export: true,
             protein_export: true,
-            fdr_filter: true,
+            fdr_filter: true,                   // the filters must stay on: all PSMs in the mzid are used for the metrics
             remove_decoys: true,
             decoy_string: decoy_string,
             fdr_threshold: pia_fdr_threshold,
-            psm_export_format: 'mzTab'
+            psm_export_format: 'mzid'           // the m/z values in PIA's mzTab are incorrect
         ]
     )
 

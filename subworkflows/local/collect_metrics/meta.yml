@@ -50,11 +50,13 @@ input:
   - ch_unlabelled_pia_results:
       type: channel
       description: |
-        Channel of the (unlabelled) PIA identification results to extract the ID metrics from.
+        Channel of the (unlabelled) PIA identification results to extract the ID metrics from (PSMs
+        as mzIdentML, peptides as csv, proteins as mzTab). With `spike_ins_table`, the PSMs are also
+        used for the spike-ins, like the ones in ch_labelled_psm_mztab.
         May be empty (e.g. when the identification is skipped), then no ID metrics are collected.
         Single files may be given as [] (no results for the run), which results in 0 identifications.
         Structure: [ val(meta), path(pia_psms), path(pia_peptides), path(pia_proteins) ]
-      pattern: "*.{mzTab,csv}"
+      pattern: "*.{mzid,mzTab,csv}"
   - ch_labelled_psm_mztab:
       type: channel
       description: |

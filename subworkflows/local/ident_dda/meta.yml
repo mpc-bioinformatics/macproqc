@@ -79,11 +79,12 @@ output:
   - pia_psms:
       type: channel
       description: |
-        Channel of the PIA PSM exports (mzTab) of the unlabelled search, one per input spectrum
-        file (the id is reverted to the sample id). If the search found no PSM at all or PIA found
-        no (FDR-valid) results for a run, the file is given as [], which results in 0 identifications.
+        Channel of the PIA PSM exports (mzIdentML) of the unlabelled search, filtered by FDR and
+        without decoys, one per input spectrum file (the id is reverted to the sample id). If the
+        search found no PSM at all or PIA found no (FDR-valid) results for a run, the file is given
+        as [], which results in 0 identifications.
         Structure: [ val(meta), path(psms) ]
-      pattern: "*.piaExport-PSMs.mzTab"
+      pattern: "*.piaExport-PSMs.mzid"
   - pia_peptides:
       type: channel
       description: |
