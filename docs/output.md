@@ -16,6 +16,8 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes m
 - [Visualization](#visualization) - graphical visualizations of QC metrics using interactive plotly plots
 - [Pipeline information](#pipeline-information) - reports from Nextflow itself
 
+By default, only the final results are written: the QC metrics (`metrics/`), the visualization (`qcvisualization/`) and the pipeline information. The converted mzML files, the Comet and PIA results and the original DIAuditor results are only written with [`--save_intermediate`](usage.md#saving-intermediate-files), which is noted at the respective output files below.
+
 Depending on the skipped steps (see the [usage documentation](usage.md#running-only-parts-of-the-pipeline)), some of these outputs are not created. When the metrics extraction is skipped and the HDF5 files of an earlier run are given with `--input_hdf5_dir`, only the mzQC and/or visualization outputs are written.
 
 ---
@@ -27,7 +29,7 @@ Raw vendor files are decompressed (if necessary) and converted to the open mzML 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `mzmls/`
+- `mzmls/` (only with `--save_intermediate`)
   - `<sample>.mzML` - mzML files converted from Thermo `.raw` and Bruker `.d` input files (input files already given as mzML are not copied here)
 
 </details>
@@ -56,7 +58,7 @@ The decoy database file is an intermediate used downstream for FDR estimation. I
 
 Before the database search, the pipeline generates a Comet parameter file by taking a template (either the built-in default at `assets/default_configs/comet.params` or a user-supplied file via `--comet_config_template`) and overwriting the search settings (mass tolerances, fragment ion parameters, modifications, and output format flags) with the pipeline parameter values.
 
-The adjusted parameter file is written next to the search results (see below), to document the settings of each search.
+With `--save_intermediate`, the adjusted parameter file is written next to the search results (see below), to document the settings of each search.
 
 ### Comet PSMs
 
@@ -70,7 +72,7 @@ When `--label_modifications` is set, two searches are run per spectrum file - on
 <details markdown="1">
 <summary>Output files</summary>
 
-- `comet/`
+- `comet/` (only with `--save_intermediate`)
   - `*-unlabelled.mzid` - PSM results from the unlabelled search
   - `*-unlabelled.comet.params` - the adjusted Comet parameter file used for the unlabelled search
   - `*-labelled.mzid` - PSM results from the labelled search (only present when `--label_modifications` is set)
@@ -87,7 +89,7 @@ The PSM results are compiled into a [PIA](https://github.com/medbioinf/pia) (PIA
 <details markdown="1">
 <summary>Output files</summary>
 
-- `pia/`
+- `pia/` (only with `--save_intermediate`)
   - `*-unlabelled.piaExport-PSMs.mzTab` - PSM-level results of the unlabelled search, filtered at `--pia_fdr_threshold`
   - `*-unlabelled.piaExport-peptides.csv` - inferred peptides for the unlabelled search
   - `*-unlabelled.piaExport-proteins.mzTab` - inferred protein groups for the unlabelled search
@@ -120,7 +122,7 @@ The per-step HDF5 files are intermediates, only the combined file is written to 
 
 ## DIA metrics
 
-With `--is_dia` (see the [usage documentation](usage.md#dia-data)), the QC metrics of each MS run are computed by OpenMS DIAuditor from the mzML file, instead of the identification and the QC metrics described above. DIAuditor computes metrics for the whole MS run (e.g. the numbers of MS1 and MS2 spectra and the acquisition cycle times) and for each DIA isolation window. It writes them as tables and as an mzQC file.
+With `--is_dia` (see the [usage documentation](usage.md#dia-data)), the QC metrics of each MS run are computed by OpenMS DIAuditor from the mzML file, instead of the identification and the QC metrics described above. DIAuditor computes metrics for the whole MS run (e.g. the numbers of MS1 and MS2 spectra and the acquisition cycle times) and for each DIA isolation window. It writes them as tables and as an mzQC file (kept with `--save_intermediate`).
 
 Additionally, the ID-free mzML metrics not computed by DIAuditor are collected (as for DDA data): the MS1 and MS2 total ion current (TIC) over time and its area, the maxima of the base peak intensity and the TIC (overall and per time range), the start time of the acquisition and the data for the MS1 maps.
 
@@ -129,7 +131,7 @@ The metrics of the DIAuditor mzQC file (named by the PSI-MS controlled vocabular
 <details markdown="1">
 <summary>Output files</summary>
 
-- `metrics/diauditor/`
+- `metrics/diauditor/` (only with `--save_intermediate`)
   - `<sample>_report.tsv` - the DIAuditor metrics of the whole MS run
   - `<sample>_windows.tsv` - the DIAuditor metrics of each isolation window
   - `<sample>.mzQC` - the DIAuditor metrics of the MS run in mzQC format, as written by DIAuditor

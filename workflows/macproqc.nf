@@ -58,9 +58,6 @@ workflow MACPROQC {
             ch_samplesheet.map { meta, spectrum_file -> [meta, spectrum_file] }
         )
 
-        // runs with any results
-        def ch_run_results = channel.empty()
-
         if (is_dia) {
             // DIA: the DIAuditor metrics and the ID-free mzML metrics (no identification, for now)
             COLLECT_METRICS_DIA(
@@ -69,8 +66,6 @@ workflow MACPROQC {
             )
 
             ch_hdf5 = COLLECT_METRICS_DIA.out.hdf5
-            // the DIAuditor tables and mzQC are written, even if the HDF5 file fails
-            ch_run_results = COLLECT_METRICS_DIA.out.report
 
             if (ignore_failed_runs) {
                 // warn about runs with failed (and ignored) DIAuditor, mzML metrics extraction or HDF5 files
@@ -87,7 +82,7 @@ workflow MACPROQC {
                 warnMissingRuns(
                     COLLECT_METRICS_DIA.out.mzqc,
                     COLLECT_METRICS_DIA.out.hdf5,
-                    { meta, file -> "Run '${meta.id}' (${file.name}): the HDF5 file of the metrics could not be created, the run is missing in the visualization and the mzQC export (the DIAuditor tables and mzQC are written)." }
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the HDF5 file of the metrics could not be created, all metrics are missing." }
                 )
             }
         } else {
@@ -128,7 +123,6 @@ workflow MACPROQC {
             )
 
             ch_hdf5 = COLLECT_METRICS.out.hdf5
-            ch_run_results = ch_hdf5
 
             if (ignore_failed_runs) {
                 // warn about runs with failed (and ignored) vendor specific extractions, which only run on (uncompressed) Thermo/Bruker files
@@ -163,7 +157,7 @@ workflow MACPROQC {
             )
             warnMissingRuns(
                 ch_samplesheet,
-                ch_run_results,
+                ch_hdf5,
                 { meta, file -> "!!! Run '${meta.id}' (${file}) could not be processed and is MISSING IN ALL RESULTS !!!" }
             )
         }

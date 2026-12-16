@@ -46,6 +46,12 @@
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
                 },
+                "save_intermediate": {
+                    "type": "boolean",
+                    "description": "Also save the intermediate files: converted mzML files, Comet and PIA results and the original DIAuditor results.",
+                    "help_text": "By default, only the metrics (HDF5 and mzQC files) and the visualization are written to the output directory. The intermediate files can be much larger than these results. To get them for a finished run without computing everything again, add this parameter and -resume (as long as the work directory still exists).",
+                    "fa_icon": "fas fa-save"
+                },
                 "email": {
                     "type": "string",
                     "description": "Email address for completion summary.",
@@ -232,7 +238,7 @@
                 "is_dia": {
                     "type": "boolean",
                     "description": "Process the runs as DIA data (metrics computed by OpenMS DIAuditor and from the mzML files) instead of DDA.",
-                    "help_text": "The DIAuditor metrics and the ID-free metrics of the mzML files (TIC, base peak intensities and start time) are collected: no identification (no --fasta needed), no spike-in and no instrument header metrics. The names of the DIAuditor metrics are taken from the PSI-MS ontology given with --psi_ms_obo. The metrics are exported to mzQC like for DDA data, keeping the metadata of the DIAuditor mzQC files (which are also written to the DIAuditor results).",
+                    "help_text": "The DIAuditor metrics and the ID-free metrics of the mzML files (TIC, base peak intensities and start time) are collected: no identification (no --fasta needed), no spike-in and no instrument header metrics. The names of the DIAuditor metrics are taken from the PSI-MS ontology given with --psi_ms_obo. The metrics are exported to mzQC like for DDA data, keeping the metadata of the DIAuditor mzQC files (the original files are only saved with --save_intermediate).",
                     "fa_icon": "fas fa-layer-group"
                 },
                 "ignore_failed_runs": {

@@ -168,7 +168,7 @@ Example for spike-ins labelled with heavy lysine (K+8) and arginine (R+10):
 --label_modifications  "'add_K_lysine = 8.014199;add_R_arginine = 10.008269'"
 ```
 
-Each spectrum file produces two result files: one from the unlabelled search and one from the labelled search. Both are written to the `comet/` output directory.
+Each spectrum file produces two result files: one from the unlabelled search and one from the labelled search. With [`--save_intermediate`](#saving-intermediate-files), both are written to the `comet/` output directory.
 
 ### Spike-ins
 
@@ -258,6 +258,22 @@ nextflow run nf-core/macproqc \
 
 All files ending with `.hdf5` in this directory are used, the run names are taken from the file names.
 
+## Saving intermediate files
+
+By default, only the metrics (HDF5 and mzQC files) and the visualization are written to the output directory. The files created on the way can be much larger than these results and are only saved with `--save_intermediate`:
+
+| Folder               | Content                                                                      |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `mzmls/`             | mzML files converted from the Thermo `.raw` and Bruker `.d` files            |
+| `comet/`             | Comet search results (mzid) and the used Comet parameter files               |
+| `pia/`               | PSMs, peptides and protein groups exported by PIA                            |
+| `metrics/diauditor/` | Original tables and mzQC files of DIAuditor (only for [DIA data](#dia-data)) |
+
+The generated decoy database has its own parameter, [`--save_decoy_database`](#decoy-database-generation).
+
+> [!TIP]
+> To get the intermediate files of a finished run, start it again with the same parameters and additionally `-resume --save_intermediate`. The files are then written without repeating the calculations, as long as the work directory still exists.
+
 ## Handling broken input files
 
 By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the mzQC export) are ignored instead, and all other runs are processed as usual:
@@ -274,14 +290,14 @@ If all of these steps fail for a run, it is missing in all results. A warning is
 
 For DIA data (`--is_dia`), the following steps are covered:
 
-| Failing step                                                             | Effect on the affected run                                                                          |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| Decompression (gzip, tar, zip)                                           | Missing in all results                                                                              |
-| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                       | Missing in all results                                                                              |
-| DIAuditor                                                                | Missing in all results                                                                              |
-| mzML metrics extraction                                                  | No total ion current, base peak and start time metrics                                              |
-| Creation of the HDF5 file (from the DIAuditor mzQC and the mzML metrics) | Missing in the visualization and the mzQC export (the DIAuditor tables and mzQC file are available) |
-| mzQC export                                                              | No mzQC file (the DIAuditor tables and mzQC file are available)                                     |
+| Failing step                                                             | Effect on the affected run                             |
+| ------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Decompression (gzip, tar, zip)                                           | Missing in all results                                 |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                       | Missing in all results                                 |
+| DIAuditor                                                                | Missing in all results                                 |
+| mzML metrics extraction                                                  | No total ion current, base peak and start time metrics |
+| Creation of the HDF5 file (from the DIAuditor mzQC and the mzML metrics) | Missing in all results                                 |
+| mzQC export                                                              | No mzQC file                                           |
 
 ## Running the pipeline
 

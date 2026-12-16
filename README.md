@@ -77,9 +77,13 @@ The main results are written to the following folders of the output directory:
 
 - `metrics/hdf5/` - one HDF5 file per MS run with all collected QC metrics
 - `metrics/mzqc/` - the QC metrics of each MS run in the mzQC format
-- `metrics/diauditor/` - the DIAuditor tables and mzQC file of each MS run (only for DIA data, `--is_dia`)
 - `qcvisualization/` - plots and summary table over all MS runs
-- `mzmls/`, `comet/`, `pia/` - the converted spectra and the identification results
+
+With `--save_intermediate`, also the intermediate files are written:
+
+- `mzmls/` - the converted spectra
+- `comet/`, `pia/` - the identification results
+- `metrics/diauditor/` - the original DIAuditor tables and mzQC file of each MS run (only for DIA data, `--is_dia`)
 
 For more details about the output files and reports, please refer to the [output documentation](https://mpc-bioinformatics.github.io/macproqc/output/).
 
