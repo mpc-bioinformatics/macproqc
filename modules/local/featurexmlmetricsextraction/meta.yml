@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "featurexmlmetricsextraction"
+description: |
+  Extract the feature QC metrics of a single MS run from a featureXML file and store them in an hdf5 file.
+  The featureXML should already have the peptide identifications annotated (e.g. by OpenMS IDMapper).
+  The metrics are the number of features, the number of identified features and their charge state distributions.
+keywords:
+  - proteomics
+  - mass spectrometry
+  - quality control
+  - feature
+  - featurexml
+  - hdf5
+tools:
+  - "macproqc_helpers":
+      description: "Helper scripts for the macproqc pipeline, used here to collect the feature metrics from a featureXML."
+      homepage: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      documentation: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      tool_dev_url: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      doi: ""
+      licence: ["BSD-3-Clause"]
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1', report_up_to_charge: 5 ]`
+          `report_up_to_charge` (optional, default 5) is the highest charge state reported separately,
+          higher charge states are summarised in one bin.
+    - featurexml:
+        type: file
+        description: featureXML with annotated peptide identifications
+        pattern: "*.featureXML"
+        ontologies:
+          - edam: "http://edamontology.org/format_3833" # featureXML
+
+output:
+  hdf5:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "${prefix}.featurexml_metrics.hdf5":
+          type: file
+          description: Hdf5 file containing the feature QC metrics of the run
+          pattern: "*.featurexml_metrics.hdf5"
+          ontologies:
+            - edam: "http://edamontology.org/format_3590" # HDF5
+  versions_macproqc_helpers:
+    - - "${task.process}":
+          type: string
+          description: The name of the process
+      - "macproqc_helpers":
+          type: string
+          description: The name of the tool
+      - "macproqc-helpers --version":
+          type: eval
+          description: The expression to obtain the version of the tool (including the commit hash)
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - macproqc_helpers:
+          type: string
+          description: The name of the tool
+      - macproqc-helpers --version:
+          type: eval
+          description: The expression to obtain the version of the tool (including the commit hash)
+
+authors:
+  - "@di-hardt"
+maintainers:
+  - "@di-hardt"

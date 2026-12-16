@@ -1,0 +1,78 @@
+nextflow_process {
+
+    name "Test Process FEATUREXMLMETRICSEXTRACTION"
+    script "../main.nf"
+    process "FEATUREXMLMETRICSEXTRACTION"
+
+    tag "modules"
+    tag "modules_"
+    tag "featurexmlmetricsextraction"
+
+    test("featurexmlmetricsextraction - featureXML with identifications") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'test_ids', report_up_to_charge:5 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'test_idfree', report_up_to_charge:3 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            // the hdf5 is checked by its md5 here (stable across runs, independent of the input's timestamp);
+            // its metric values are additionally checked via the mzQC export in mzqc.nf.test
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.hdf5,
+                    process.out.findAll { key, val -> key.startsWith("versions") }
+                ).match() }
+            )
+        }
+    }
+
+    test("featurexmlmetricsextraction - featureXML with identifications - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'test_ids', report_up_to_charge:5 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.idmapped.featureXML', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'test_idfree', report_up_to_charge:3 ],
+                        file(params.macproqc_testdata_base_path + 'features/OVEMB150205_12.featureXML', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

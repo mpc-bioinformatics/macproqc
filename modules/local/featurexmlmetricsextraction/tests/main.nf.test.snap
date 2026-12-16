@@ -1,0 +1,108 @@
+{
+    "featurexmlmetricsextraction - featureXML with identifications": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test_idfree",
+                        "report_up_to_charge": 3
+                    },
+                    "test_idfree.featurexml_metrics.hdf5:md5,755a561a2401cfd3057248a9ee0836fe"
+                ],
+                [
+                    {
+                        "id": "test_ids",
+                        "report_up_to_charge": 5
+                    },
+                    "test_ids.featurexml_metrics.hdf5:md5,b16737ceb683db060594d7f5024af723"
+                ]
+            ],
+            {
+                "versions_macproqc_helpers": [
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ],
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-16T09:21:27.700354656",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "featurexmlmetricsextraction - featureXML with identifications - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test_idfree",
+                            "report_up_to_charge": 3
+                        },
+                        "test_idfree.featurexml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test_ids",
+                            "report_up_to_charge": 5
+                        },
+                        "test_ids.featurexml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ],
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ]
+                ],
+                "hdf5": [
+                    [
+                        {
+                            "id": "test_idfree",
+                            "report_up_to_charge": 3
+                        },
+                        "test_idfree.featurexml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test_ids",
+                            "report_up_to_charge": 5
+                        },
+                        "test_ids.featurexml_metrics.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_macproqc_helpers": [
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ],
+                    [
+                        "FEATUREXMLMETRICSEXTRACTION",
+                        "macproqc_helpers",
+                        "0.0.1 (commit e3ba57a4998dcf3c6672d5a19cde6a226abf0451)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-16T09:21:40.889364981",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}
