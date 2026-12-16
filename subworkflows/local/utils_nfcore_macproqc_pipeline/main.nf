@@ -37,7 +37,8 @@ workflow PIPELINE_INITIALISATION {
     skip_identification     // boolean: Skip the identification during the metrics extraction
     skip_mzqc_export        // boolean: Skip the mzQC export
     skip_visualization      // boolean: Skip the visualization
-    spike_ins_table   //  string: Path to the spike-ins table (only used, if the metrics extraction or visualization is performed)
+    is_dia                  // boolean: Process the runs as DIA data (DIAuditor and mzML metrics, no identification)
+    spike_ins_table   //  string: Path to the spike-ins table (only used, if the metrics extraction or visualization is performed, not for DIA)
     help             // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
     show_hidden       // boolean: Show hidden parameters in the help message
@@ -110,12 +111,12 @@ workflow PIPELINE_INITIALISATION {
     //
     // Check the combination of input parameters and pipeline steps
     //
-    validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table)
+    validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia)
 
     //
-    // Validate the spike-ins table (only if it is used by the metrics extraction or visualization)
+    // Validate the spike-ins table (only if it is used by the metrics extraction or visualization, never for DIA)
     //
-    if (spike_ins_table && !(skip_metrics_extraction && skip_visualization)) {
+    if (spike_ins_table && !is_dia && !(skip_metrics_extraction && skip_visualization)) {
         samplesheetToList(spike_ins_table, "${projectDir}/assets/schema_spike_ins.json")
     }
 
@@ -237,7 +238,10 @@ def warnMissingRuns(ch_expected, ch_present, message) {
 // Check the combination of input parameters and enabled pipeline steps
 // (--input and --input_hdf5_dir are mutually exclusive, depending on the metrics extraction)
 //
-def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table) {
+def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extraction, skip_identification, skip_mzqc_export, skip_visualization, spike_ins_table, is_dia) {
+    // for DIA data, the identification is always skipped (for now)
+    def identification_skipped = skip_identification || is_dia
+
     if (skip_metrics_extraction && skip_mzqc_export && skip_visualization) {
         error("All pipeline steps are skipped (--skip_metrics_extraction, --skip_mzqc_export and --skip_visualization), nothing to do.")
     }
@@ -249,7 +253,7 @@ def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extractio
         if (input_hdf5_dir) {
             error("--input_hdf5_dir can only be used together with --skip_metrics_extraction (and without --input).")
         }
-        if (!skip_identification && !fasta) {
+        if (!identification_skipped && !fasta) {
             error("Please provide a FASTA database with --fasta (or skip the identification with --skip_identification).")
         }
     } else {
@@ -264,11 +268,13 @@ def validateInputParameters(input, input_hdf5_dir, fasta, skip_metrics_extractio
         }
     }
 
-    if (fasta && (skip_metrics_extraction || skip_identification)) {
-        log.warn("--fasta is ignored, as the identification is not performed.")
+    if (fasta && (skip_metrics_extraction || identification_skipped)) {
+        log.warn("--fasta is ignored, as the identification is not performed${is_dia ? ' (not available for DIA data, --is_dia)' : ''}.")
     }
 
-    if (spike_ins_table && skip_metrics_extraction && skip_visualization) {
+    if (spike_ins_table && is_dia) {
+        log.warn("--spike_ins_table is ignored, as no spike-in metrics are collected for DIA data (--is_dia).")
+    } else if (spike_ins_table && skip_metrics_extraction && skip_visualization) {
         log.warn("--spike_ins_table is ignored, as neither the metrics extraction nor the visualization is performed.")
     }
 }

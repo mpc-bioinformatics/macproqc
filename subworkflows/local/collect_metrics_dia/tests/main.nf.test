@@ -1,0 +1,104 @@
+nextflow_workflow {
+
+    name "Test Subworkflow COLLECT_METRICS_DIA"
+    script "../main.nf"
+    workflow "COLLECT_METRICS_DIA"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/collect_metrics_dia"
+
+    tag "untar"
+    tag "thermorawfileparser"
+    tag "diauditor"
+    tag "mzqctohdf5"
+    tag "mzmlmetricsextraction"
+    tag "combinehdf5"
+
+    setup {
+        // the small Thermo DIA run, converted to mzML
+        run("UNTAR") {
+            script "../../../../modules/nf-core/untar/main.nf"
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'sample_small_raw' ],
+                        file(params.macproqc_testdata_base_path + 'msspectra/small_DIA/Evosep_WLBSC2_104_032724.raw.tar.bz2', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        run("THERMORAWFILEPARSER") {
+            script "../../../../modules/nf-core/thermorawfileparser/main.nf"
+            process {
+                """
+                input[0] = UNTAR.out.untar
+                    .map { meta, dir -> [ meta, dir.listFiles().find { f -> f.name.endsWith('.raw') } ] }
+                """
+            }
+        }
+    }
+
+    test("small DIA raw - hdf5") {
+
+        when {
+            params {
+                outdir = "${outputDir}"
+            }
+            workflow {
+                """
+                input[0] = THERMORAWFILEPARSER.out.spectra
+                // a fixed ontology release (remote file, staged by Nextflow), so the metric names are stable
+                input[1] = 'https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo'
+                """
+            }
+        }
+
+        then {
+            // the files are not checked by md5: the HDF5 and mzQC contain creation dates and paths
+            // (see mzqc.nf.test for the collected metrics)
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.hdf5.size() == 1 },
+                { assert workflow.out.report.size() == 1 },
+                { assert workflow.out.mzqc.size() == 1 },
+                { assert workflow.out.mzml_metrics.size() == 1 },
+                { assert snapshot(
+                    workflow.out.findAll { key, val -> !key.isInteger() }
+                        .collectEntries { key, val -> [ key, val.collect { meta, f -> [ meta, file(f).name ] } ] },
+                    file("${outputDir}/metrics").list().sort(),
+                    file("${outputDir}/metrics/diauditor").list().sort(),
+                    file("${outputDir}/metrics/hdf5").list().sort()
+                ).match() }
+            )
+        }
+    }
+
+    test("small DIA raw - hdf5 - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "${outputDir}"
+            }
+            workflow {
+                """
+                input[0] = THERMORAWFILEPARSER.out.spectra
+                input[1] = 'https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+}

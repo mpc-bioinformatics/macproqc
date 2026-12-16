@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "collect_metrics_dia"
+description: |
+  Collects the QC metrics of DIA runs and stores them in one HDF5 file per run. The DIA metrics
+  (per run and per isolation window) are computed by OpenMS DIAuditor, which writes them as
+  tables and mzQC. The mzQC is converted to HDF5 (metric names from the PSI-MS ontology,
+  keeping the mzQC metadata). Additionally, the ID-free metrics of the mzML file that DIAuditor
+  does not compute (e.g. TIC, base peak intensities and start time) are collected; which ones is
+  configured by the `-accessions` argument of MZMLMETRICSEXTRACTION (see modules.config).
+  Both HDF5 files of a run are merged into one. Runs without DIAuditor metrics get no HDF5 file,
+  runs without mzML metrics get only the DIAuditor metrics.
+keywords:
+  - proteomics
+  - mass spectrometry
+  - quality control
+  - DIA
+  - mzQC
+  - HDF5
+components:
+  - diauditor
+  - mzqctohdf5
+  - mzmlmetricsextraction
+  - combinehdf5
+input:
+  - ch_mzml:
+      type: channel
+      description: |
+        Channel of the mzML files of the DIA runs.
+        Structure: [ val(meta), path(mzml) ]
+      pattern: "*.mzML"
+  - psi_ms_obo:
+      type: value
+      description: |
+        Path or URL of the PSI-MS controlled vocabulary (OBO), used for the names of the
+        DIAuditor metrics in the HDF5 files. Staged only once per pipeline run.
+      pattern: "*.obo"
+output:
+  - hdf5:
+      type: channel
+      description: |
+        Channel of the combined HDF5 files, one per run with DIAuditor metrics, containing the
+        DIAuditor and (if available) the mzML metrics, and the metadata of the DIAuditor mzQC.
+        Structure: [ val(meta), path(hdf5) ]
+      pattern: "*.hdf5"
+  - report:
+      type: channel
+      description: |
+        Channel of the DIAuditor tables with the metrics of the whole run, one per successfully
+        processed run.
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*_report.tsv"
+  - mzqc:
+      type: channel
+      description: |
+        Channel of the mzQC files written by DIAuditor, one per successfully processed run.
+        Structure: [ val(meta), path(mzQC) ]
+      pattern: "*.mzQC"
+  - mzml_metrics:
+      type: channel
+      description: |
+        Channel of the HDF5 files with the mzML metrics, one per successfully processed run
+        (used to report runs with failed and ignored extractions).
+        Structure: [ val(meta), path(hdf5) ]
+      pattern: "*.hdf5"
+authors:
+  - "@julianu"
+maintainers:
+  - "@julianu"

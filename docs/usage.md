@@ -43,9 +43,41 @@ The pipeline auto-detects the instrument vendor and compression type from the fi
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
+## DIA data
+
+By default, the MS runs are processed as data-dependent acquisition (DDA) data. Runs acquired with data-independent acquisition (DIA) are processed with `--is_dia`:
+
+```bash
+nextflow run nf-core/macproqc \
+   --is_dia \
+   --input samplesheet.csv \
+   --outdir ./results \
+   -profile docker
+```
+
+The spectra are prepared as for DDA data (decompression and conversion to mzML). Then, the QC metrics are computed by OpenMS DIAuditor, per MS run and per isolation window. Additionally, the ID-free metrics of the mzML files not computed by DIAuditor are collected, e.g. the total ion current, the base peak intensities and the start time (see the [output documentation](output.md#dia-metrics)). For now, no identification is performed, so:
+
+- no `--fasta` is needed (it is ignored, if given), and `--skip_identification` is implied
+- a spike-ins table (`--spike_ins_table`) is ignored
+- no instrument header metrics are collected
+
+Like for DDA data, the metrics are exported into one mzQC file per MS run (see the [output documentation](output.md#mzqc-output)), also from the HDF5 files of an earlier run given with `--input_hdf5_dir`.
+
+The sections on the protein sequence database, the peptide identification, the spike-ins and the FDR filtering below only apply to DDA data.
+
+### PSI-MS controlled vocabulary
+
+The DIAuditor metrics are stored together with the mzML metrics in one HDF5 file per MS run (like the DDA metrics), which is used for the visualization and the mzQC export. The names of the metrics in these files are taken from the PSI-MS controlled vocabulary, an OBO file given with `--psi_ms_obo`. By default, the current version is downloaded from the [psi-ms-CV repository](https://github.com/HUPO-PSI/psi-ms-CV) on GitHub, once per pipeline run.
+
+Without network access, the pipeline fails with this default. To use a fixed version of the vocabulary or if no internet connection is possible, download the file beforehand and give its local path (the file name must end with `.obo`).
+
+```bash
+--psi_ms_obo ./psi-ms.obo
+```
+
 ## Protein sequence database
 
-The pipeline requires a protein sequence database in FASTA format for peptide identification. A single database is applied globally to all MS runs listed in the samplesheet. If the identification is skipped (see [Running only parts of the pipeline](#running-only-parts-of-the-pipeline)), no database is needed.
+The pipeline requires a protein sequence database in FASTA format for peptide identification. A single database is applied globally to all MS runs listed in the samplesheet. If the identification is skipped (see [Running only parts of the pipeline](#running-only-parts-of-the-pipeline)) or DIA data is processed (see [DIA data](#dia-data)), no database is needed.
 
 ```bash
 --fasta '[path to FASTA file]'
@@ -228,7 +260,7 @@ All files ending with `.hdf5` in this directory are used, the run names are take
 
 ## Handling broken input files
 
-By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files are ignored instead, and all other runs are processed as usual:
+By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the mzQC export) are ignored instead, and all other runs are processed as usual:
 
 | Failing step                                                      | Effect on the affected run                                                    |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -236,8 +268,20 @@ By default, the pipeline stops as soon as a step fails for a single MS run, e.g.
 | Conversion to mzML (ThermoRawFileParser, tdf2mzml)                | No mzML and identification metrics; header and spike-in metrics are collected |
 | Instrument header metrics extraction (Thermo `.raw`, Bruker `.d`) | No instrument header metrics                                                  |
 | XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)     | No spike-in metrics                                                           |
+| mzQC export                                                       | No mzQC file                                                                  |
 
 If all of these steps fail for a run, it is missing in all results. A warning is shown for each affected run, and a summary of the failed tasks at the end of the pipeline. Details of the failed tasks (status `FAILED`) are found in the execution report and trace in `<OUTDIR>/pipeline_info/`. Failures in any other step (e.g. the identification or the visualization) still stop the pipeline.
+
+For DIA data (`--is_dia`), the following steps are covered:
+
+| Failing step                                                             | Effect on the affected run                                                                          |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Decompression (gzip, tar, zip)                                           | Missing in all results                                                                              |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                       | Missing in all results                                                                              |
+| DIAuditor                                                                | Missing in all results                                                                              |
+| mzML metrics extraction                                                  | No total ion current, base peak and start time metrics                                              |
+| Creation of the HDF5 file (from the DIAuditor mzQC and the mzML metrics) | Missing in the visualization and the mzQC export (the DIAuditor tables and mzQC file are available) |
+| mzQC export                                                              | No mzQC file (the DIAuditor tables and mzQC file are available)                                     |
 
 ## Running the pipeline
 
@@ -324,6 +368,9 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 
 - `test`
   - A profile with a complete configuration for automated testing
+  - Includes links to test data so needs no other parameters
+- `test_dia`
+  - A profile with a complete configuration for automated testing of DIA data (`--is_dia`)
   - Includes links to test data so needs no other parameters
 - `docker`
   - A generic configuration profile to be used with [Docker](https://docker.com/)

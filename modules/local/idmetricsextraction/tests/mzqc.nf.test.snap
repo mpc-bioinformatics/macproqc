@@ -53,12 +53,12 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-09T04:04:14.733785231",
+        "timestamp": "2026-12-14T16:28:05.099410886",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

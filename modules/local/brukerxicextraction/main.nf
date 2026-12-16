@@ -8,7 +8,7 @@ process BRUKERXICEXTRACTION {
 
     stageInMode 'copy'  // needed due to alphatims
 
-    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-ccb2100"
+    container "ghcr.io/mpc-bioinformatics/macproqc-helpers:sha-99fd959"
 
     input:
     tuple val(meta), path(d_folder), path(xic_config)

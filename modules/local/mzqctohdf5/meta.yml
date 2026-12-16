@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "mzqctohdf5"
+description: Convert the QC metrics of a single run from the HUPO-PSI mzQC format (e.g. created by DIAuditor) into the HDF5 format of the macproqc pipeline.
+keywords:
+  - proteomics
+  - mass spectrometry
+  - quality control
+  - mzqc
+  - hdf5
+tools:
+  - "macproqc_helpers":
+      description: "Helper scripts for the macproqc pipeline, used here to convert the QC metrics from mzQC into hdf5."
+      homepage: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      documentation: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      tool_dev_url: "https://github.com/mpc-bioinformatics/macproqc-helpers"
+      doi: ""
+      licence: ["BSD-3-Clause"]
+      identifier: null
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - mzqc:
+        type: file
+        description: mzQC file containing the QC metrics of exactly one run
+        pattern: "*.{mzQC,mzqc}"
+        ontologies:
+          - edam: "http://edamontology.org/format_3464" # JSON
+  - obo:
+      type: file
+      description: |
+        The PSI-MS ontology (OBO), used for the metric and column names.
+        Give [] to let the script download the current ontology (or use its bundled copy, if offline).
+      pattern: "*.obo"
+      ontologies:
+        - edam: "http://edamontology.org/format_2549" # OBO format
+
+output:
+  hdf5:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "${prefix}.hdf5":
+          type: file
+          description: HDF5 file containing the QC metrics of the run (keys "ACCESSION ! short_name")
+          pattern: "*.hdf5"
+          ontologies:
+            - edam: "http://edamontology.org/format_3590" # HDF5
+  versions_macproqc_helpers:
+    - - "${task.process}":
+          type: string
+          description: The name of the process
+      - "macproqc_helpers":
+          type: string
+          description: The name of the tool
+      - "macproqc-helpers --version":
+          type: eval
+          description: The expression to obtain the version of the tool (including the commit hash)
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - macproqc_helpers:
+          type: string
+          description: The name of the tool
+      - macproqc-helpers --version:
+          type: eval
+          description: The expression to obtain the version of the tool (including the commit hash)
+
+authors:
+  - "@julianu"
+maintainers:
+  - "@julianu"

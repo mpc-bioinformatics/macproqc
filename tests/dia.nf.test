@@ -1,0 +1,85 @@
+nextflow_pipeline {
+
+    name "Test macproqc pipeline with DIA data"
+    script "../main.nf"
+    tag "pipeline"
+    // replaces the profile "test" of nf-test.config (the container profile is added with --profile +docker etc.)
+    profile "test_dia"
+
+    test("-profile test_dia") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // stable_content: All files in ${params.outdir}/ with stable content (are hash-checked)
+            // the DIA HDF5 contains the metadata of DIAuditor's mzQC (with its creation date) -> tested via the exported mzQC
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore', ignore: ['metrics/hdf5/*.hdf5'])
+
+            assertAll(
+                { assert workflow.success },
+                // the runs were processed as DIA data: DIAuditor, no identification (comet and pia)
+                { assert new File("$outputDir/metrics/diauditor").isDirectory() },
+                { assert !new File("$outputDir/comet").exists() },
+                { assert !new File("$outputDir/pia").exists() },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_macproqc_software_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_path,
+                    // All files with stable contents
+                    stable_content
+                ).match() },
+                // testing the created mzML files (counting their spectra)
+                {
+                    assert snapshot(
+                        path("$outputDir/mzmls/").list()
+                        .sort { it.getFileName().toString() }
+                        .collect { mzml ->
+                            [
+                                mzml.getFileName().toString(),
+                                mzml.readLines().count { it.stripLeading().startsWith("<spectrum ") },
+                            ]
+                        }
+                    ).match("mzml-spectrum-counts")
+                },
+                // perform some checks in the mzQC files (number of runs and metrics, some values and the software)
+                {
+                    def selectedAccessions = [
+                        'MS:4000059',   // number of MS1 spectra (DIAuditor)
+                        'MS:4000060',   // number of MS2 spectra (DIAuditor)
+                        'MS:4000029',   // area under TIC in MS1 (mzML metrics)
+                        'MS:4000030',   // area under TIC in MS2 (mzML metrics)
+                    ]
+                    assert snapshot(
+                        path("$outputDir/metrics/mzqc/").list()
+                        .findAll { it.getFileName().toString().endsWith(".mzqc") }
+                        .sort { it.getFileName().toString() }
+                        .collect { mzqcFile ->
+                            // LAX parser, as the mzQC may contain NaN values (not valid in strict JSON)
+                            def mzqc = new groovy.json.JsonSlurper().setType(groovy.json.JsonParserType.LAX).parse(mzqcFile.toFile()).mzQC
+                            def metrics = mzqc.runQualities[0].qualityMetrics
+                            [
+                                mzqcFile.getFileName().toString(),
+                                mzqc.runQualities.size(),
+                                metrics.size(),
+                                new TreeMap(
+                                    metrics
+                                    .findAll { it.accession in selectedAccessions }
+                                    .collectEntries { [ it.accession, it.value ] }
+                                ),
+                                // custom software is named by its value (e.g. DIAuditor, macproqc-helpers)
+                                (mzqc.runQualities[0].metadata.analysisSoftware ?: []).collect { it.value ?: it.name }.sort(),
+                            ]
+                        }
+                    ).match("mzqc-filename-and-elementcount")
+                }
+            )
+        }
+    }
+}

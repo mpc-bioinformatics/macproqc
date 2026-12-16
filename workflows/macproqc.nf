@@ -11,6 +11,7 @@ include { warnMissingRuns        } from '../subworkflows/local/utils_nfcore_macp
 include { PREPARE_SPECTRA } from '../subworkflows/local/prepare_spectra'
 include { IDENT_DDA } from '../subworkflows/local/ident_dda'
 include { COLLECT_METRICS } from '../subworkflows/local/collect_metrics'
+include { COLLECT_METRICS_DIA } from '../subworkflows/local/collect_metrics_dia'
 
 include { HDF5TOMZQC } from '../modules/local/hdf5tomzqc'
 include { QCVISUALIZATION } from '../modules/local/qcvisualization'
@@ -30,7 +31,9 @@ workflow MACPROQC {
     skip_identification         // boolean: skip the identification (Comet + PIA) during the metrics extraction
     skip_mzqc_export            // boolean: skip the mzQC export
     skip_visualization          // boolean: skip the visualization
-    ignore_failed_runs          // boolean: failed tasks reading the raw files are ignored, warn about the affected runs
+    is_dia                      // boolean: process the runs as DIA data (DIAuditor and mzML metrics, no identification)
+    psi_ms_obo                  // val: path or URL of the PSI-MS controlled vocabulary (OBO), used for the metric names (currently only for DIA)
+    ignore_failed_runs          // boolean: failed tasks reading the raw files (and of the DIA metrics and the mzQC export) are ignored, warn about the affected runs
     outdir
     spike_ins_table             // val: path to the spike-ins reference table (csv), or null to skip any spike in metric extraction
     fasta
@@ -55,44 +58,99 @@ workflow MACPROQC {
             ch_samplesheet.map { meta, spectrum_file -> [meta, spectrum_file] }
         )
 
-        // without identification, no ID metrics are collected and the spike-in metrics use only the RT windows of the table
-        def ch_pia_results = channel.empty()
-        def ch_labelled_psm_mztab = channel.empty()
+        // runs with any results
+        def ch_run_results = channel.empty()
 
-        if (!skip_identification) {
-            // enable "label search" if the user has specified any label modifications (see also modules.config)
-            def search_label_modifications = label_modifications?.trim() ? true : false
-
-            // perform DDA identification and extract the respective metrics
-            IDENT_DDA(
-                fasta,
-                skip_decoy_generation,
-                comet_config_template,
-                search_label_modifications,
+        if (is_dia) {
+            // DIA: the DIAuditor metrics and the ID-free mzML metrics (no identification, for now)
+            COLLECT_METRICS_DIA(
                 PREPARE_SPECTRA.out.mzmls,
-                pia_fdr_threshold,
-                pia_prefilter_threshold
+                psi_ms_obo
             )
 
-            ch_pia_results = IDENT_DDA.out.pia_psms
-                .join(IDENT_DDA.out.pia_peptides)
-                .join(IDENT_DDA.out.pia_proteins)
-            ch_labelled_psm_mztab = IDENT_DDA.out.pia_labelled_psms
+            ch_hdf5 = COLLECT_METRICS_DIA.out.hdf5
+            // the DIAuditor tables and mzQC are written, even if the HDF5 file fails
+            ch_run_results = COLLECT_METRICS_DIA.out.report
+
+            if (ignore_failed_runs) {
+                // warn about runs with failed (and ignored) DIAuditor, mzML metrics extraction or HDF5 files
+                warnMissingRuns(
+                    PREPARE_SPECTRA.out.mzmls,
+                    COLLECT_METRICS_DIA.out.report,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): DIAuditor failed, the DIA metrics are missing." }
+                )
+                warnMissingRuns(
+                    PREPARE_SPECTRA.out.mzmls,
+                    COLLECT_METRICS_DIA.out.mzml_metrics,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the mzML metrics extraction failed, the TIC, base peak and start time metrics are missing." }
+                )
+                warnMissingRuns(
+                    COLLECT_METRICS_DIA.out.mzqc,
+                    COLLECT_METRICS_DIA.out.hdf5,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the HDF5 file of the metrics could not be created, the run is missing in the visualization and the mzQC export (the DIAuditor tables and mzQC are written)." }
+                )
+            }
+        } else {
+            // DDA: identification (unless skipped) and all metric extractions
+
+            // without identification, no ID metrics are collected and the spike-in metrics use only the RT windows of the table
+            def ch_pia_results = channel.empty()
+            def ch_labelled_psm_mztab = channel.empty()
+
+            if (!skip_identification) {
+                // enable "label search" if the user has specified any label modifications (see also modules.config)
+                def search_label_modifications = label_modifications?.trim() ? true : false
+
+                // perform DDA identification and extract the respective metrics
+                IDENT_DDA(
+                    fasta,
+                    skip_decoy_generation,
+                    comet_config_template,
+                    search_label_modifications,
+                    PREPARE_SPECTRA.out.mzmls,
+                    pia_fdr_threshold,
+                    pia_prefilter_threshold
+                )
+
+                ch_pia_results = IDENT_DDA.out.pia_psms
+                    .join(IDENT_DDA.out.pia_peptides)
+                    .join(IDENT_DDA.out.pia_proteins)
+                ch_labelled_psm_mztab = IDENT_DDA.out.pia_labelled_psms
+            }
+
+            // collect all metrics (from mzML, raw, and PIA results) and optionally also the spike-in XIC metrics
+            COLLECT_METRICS(
+                PREPARE_SPECTRA.out.mzmls,
+                PREPARE_SPECTRA.out.uncompressed,
+                ch_pia_results,
+                ch_labelled_psm_mztab,
+                spike_ins_table
+            )
+
+            ch_hdf5 = COLLECT_METRICS.out.hdf5
+            ch_run_results = ch_hdf5
+
+            if (ignore_failed_runs) {
+                // warn about runs with failed (and ignored) vendor specific extractions, which only run on (uncompressed) Thermo/Bruker files
+                def ch_vendor_raw = PREPARE_SPECTRA.out.uncompressed.filter { meta, _file -> meta.vendor in ['thermo', 'bruker'] }
+                warnMissingRuns(
+                    ch_vendor_raw,
+                    COLLECT_METRICS.out.vendor_metrics,
+                    { meta, file -> "Run '${meta.id}' (${file.name}): the instrument header metrics extraction failed, these metrics are missing." }
+                )
+                if (spike_ins_table) {
+                    warnMissingRuns(
+                        ch_vendor_raw,
+                        COLLECT_METRICS.out.xic,
+                        { meta, file -> "Run '${meta.id}' (${file.name}): the spike-in XIC extraction failed, spike-in metrics are missing." }
+                    )
+                }
+            }
         }
-
-        // collect all metrics (from mzML, raw, and PIA results) and optionally also the spike-in XIC metrics
-        COLLECT_METRICS(
-            PREPARE_SPECTRA.out.mzmls,
-            PREPARE_SPECTRA.out.uncompressed,
-            ch_pia_results,
-            ch_labelled_psm_mztab,
-            spike_ins_table
-        )
-
-        ch_hdf5 = COLLECT_METRICS.out.hdf5
 
         if (ignore_failed_runs) {
             // warn about runs with failed (and ignored) decompression / mzML conversion, or without any results
+            def missing_metrics = is_dia ? 'the DIA metrics are missing' : 'mzML and identification metrics are missing'
             warnMissingRuns(
                 ch_samplesheet,
                 PREPARE_SPECTRA.out.uncompressed,
@@ -101,35 +159,30 @@ workflow MACPROQC {
             warnMissingRuns(
                 PREPARE_SPECTRA.out.uncompressed,
                 PREPARE_SPECTRA.out.mzmls,
-                { meta, file -> "Run '${meta.id}' (${file.name}) could not be converted to mzML: mzML and identification metrics are missing." }
+                { meta, file -> "Run '${meta.id}' (${file.name}) could not be converted to mzML: ${missing_metrics}." }
             )
-            // the vendor specific extractions only run on (uncompressed) Thermo/Bruker files
-            def ch_vendor_raw = PREPARE_SPECTRA.out.uncompressed.filter { meta, _file -> meta.vendor in ['thermo', 'bruker'] }
-            warnMissingRuns(
-                ch_vendor_raw,
-                COLLECT_METRICS.out.vendor_metrics,
-                { meta, file -> "Run '${meta.id}' (${file.name}): the instrument header metrics extraction failed, these metrics are missing." }
-            )
-            if (spike_ins_table) {
-                warnMissingRuns(
-                    ch_vendor_raw,
-                    COLLECT_METRICS.out.xic,
-                    { meta, file -> "Run '${meta.id}' (${file.name}): the spike-in XIC extraction failed, spike-in metrics are missing." }
-                )
-            }
             warnMissingRuns(
                 ch_samplesheet,
-                ch_hdf5,
+                ch_run_results,
                 { meta, file -> "!!! Run '${meta.id}' (${file}) could not be processed and is MISSING IN ALL RESULTS !!!" }
             )
         }
     }
 
     if (!skip_mzqc_export) {
-        // export the metrics to mzQC format
+        // export the metrics to mzQC format (for DIA, with the metadata of the DIAuditor mzQC)
         HDF5TOMZQC(
             ch_hdf5
         )
+
+        if (ignore_failed_runs) {
+            // warn about runs with failed (and ignored) mzQC export
+            warnMissingRuns(
+                ch_hdf5,
+                HDF5TOMZQC.out.mzqc,
+                { meta, file -> "Run '${meta.id}' (${file.name}): the mzQC export failed, the mzQC file is missing." }
+            )
+        }
     }
 
     if (!skip_visualization) {
@@ -141,7 +194,7 @@ workflow MACPROQC {
                 .map { hdf5_files -> [ [ id: 'qc_visualization' ], hdf5_files ] },
             output_table_type,
             figure_format,
-            spike_ins_table ? file(spike_ins_table, checkIfExists: true) : []   // [] = no spike-ins table
+            (spike_ins_table && !is_dia) ? file(spike_ins_table, checkIfExists: true) : []   // [] = no spike-ins table (never for DIA)
         )
     }
 

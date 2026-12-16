@@ -1,0 +1,69 @@
+{
+    "small DIA raw - mzqc obo - hdf5 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    ]
+                ],
+                "hdf5": [
+                    [
+                        {
+                            "id": "sample_small_raw"
+                        },
+                        "sample_small_raw.hdf5:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_macproqc_helpers": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T16:30:12.975332368",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "small DIA raw - mzqc obo - hdf5": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "sample_small_raw"
+                    },
+                    "sample_small_raw.hdf5"
+                ]
+            ],
+            {
+                "versions_macproqc_helpers": [
+                    [
+                        "MZQCTOHDF5",
+                        "macproqc_helpers",
+                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T16:29:42.365799833",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}

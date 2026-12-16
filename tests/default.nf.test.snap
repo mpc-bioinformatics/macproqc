@@ -69,13 +69,13 @@
         "content": [
             {
                 "BRUKERMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "BRUKERXICEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "COMBINEHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "COMET": {
                     "comet": "2026.01 rev. 1 (e4f767c)"
@@ -87,13 +87,13 @@
                     "python": "3.14.3"
                 },
                 "HDF5TOMZQC": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "IDMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "MZMLMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "OPENMS_DECOYDATABASE": {
                     "openms": "3.5.0"
@@ -117,16 +117,16 @@
                     "pia": "1.5.9"
                 },
                 "QCVISUALIZATION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "SPIKEINMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "TDF2MZML": {
                     "tdf2mzml": "0.6.1"
                 },
                 "THERMOMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 },
                 "THERMORAWFILEPARSER": {
                     "thermorawfileparser": "1.4.5"
@@ -141,7 +141,7 @@
                     "nf-core/macproqc": "v1.0.0dev"
                 },
                 "XICEXTRACTIONCONFIG": {
-                    "macproqc_helpers": "0.0.1 (commit ccb210017d737e08d8050b0367effc74056dc56f)"
+                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
                 }
             },
             [
@@ -182,7 +182,6 @@
                 "qcvisualization/99_hdf5_feature_table.tsv",
                 "qcvisualization/fig01_barplot_MS1_MS2.plotly.json",
                 "qcvisualization/fig02_barplot_PSMs_peptides_proteins.plotly.json",
-                "qcvisualization/fig03_barplot_features.plotly.json",
                 "qcvisualization/fig04_MS1_TIC_overlay.plotly.json",
                 "qcvisualization/fig05_barplot_TIC_quartiles.plotly.json",
                 "qcvisualization/fig06_barplot_MS1_TIC_quartiles.plotly.json",
@@ -224,17 +223,16 @@
                 "sample_two_d-labelled.comet.params:md5,4e513d5872c1d4ccf375995b85cb30b4",
                 "sample_two_d-unlabelled.comet.params:md5,88be13163b840fb754296dc46d157e38",
                 "yeast_UPS_decoy.fasta:md5,96c0295f69e0cb92b705ca4c33e6f047",
-                "sample_one_raw.hdf5:md5,9a7da54d32181392f960b19cc11f0239",
-                "sample_two_d.hdf5:md5,6dfb231524dbf765bed4b29ea4aca365",
-                "00_table_summary.tsv:md5,e7f2442233e142a2b005488799105ab5",
+                "sample_one_raw.hdf5:md5,054a3f1233fa561eaad42588b70f935c",
+                "sample_two_d.hdf5:md5,bc8ec71f247ee68e45ec0092e065b3c8",
+                "00_table_summary.tsv:md5,5819f2cc18a0239dee32d7d8252cec36",
                 "99_hdf5_feature_table.tsv:md5,122833501446599e295f75f0588c421b",
                 "fig01_barplot_MS1_MS2.plotly.json:md5,d0289dba682d207a24e956c8c77b7210",
                 "fig02_barplot_PSMs_peptides_proteins.plotly.json:md5,290e8dea69eeb753170079d037fb0f72",
-                "fig03_barplot_features.plotly.json:md5,c4994286ae5b3114daf7c56cf6a8b7a0",
                 "fig04_MS1_TIC_overlay.plotly.json:md5,f5c6056861d84e3824a086ba2d66110c",
-                "fig05_barplot_TIC_quartiles.plotly.json:md5,e5889e7ab9388082989ebdef6eb2a3c2",
-                "fig06_barplot_MS1_TIC_quartiles.plotly.json:md5,ba5150664dc85d506c221f8e2d958af4",
-                "fig07_barplot_MS2_TIC_quartiles.plotly.json:md5,12c0a9e87d967f42471ffbad80203112",
+                "fig05_barplot_TIC_quartiles.plotly.json:md5,6fbc1d4a7ab35876ecbd910b10e1afe5",
+                "fig06_barplot_MS1_TIC_quartiles.plotly.json:md5,9632d1472c233ac91199fa0084ae3717",
+                "fig07_barplot_MS2_TIC_quartiles.plotly.json:md5,8fe6ee508a67f1d623ec9196d34eec7a",
                 "fig08_barplot_precursor_charge.plotly.json:md5,92efab46f5a71321e91b24a98287d7a3",
                 "fig09_barplot_PSM_charge.plotly.json:md5,ad1edb0fdc51b19376036a1a01f82821",
                 "fig10_barplot_PSM_missedcleavages.plotly.json:md5,20ea55c1ebf97cfd9aa7c0199d58ab5e",
@@ -244,27 +242,27 @@
                 "fig12a_PCA_all.plotly.json:md5,a335a1464869de79ef5a03af29b079d7",
                 "fig12b_Loadings_all.plotly.json:md5,9928f318577e8f4790ed72aeb5bba72d",
                 "fig12c_table_loadings_all.tsv:md5,31baf32e307f13e68b9e05a46ec8bf2d",
-                "fig13_MS1_map_sample_one_raw.png:md5,b57289372fc24faa3c3ec382d39d0564",
-                "fig13_MS1_map_sample_two_d.png:md5,5fe3d08efb55cfc3452759ecb5178221",
+                "fig13_MS1_map_sample_one_raw.png:md5,c32a2c1c203535b873feccb1154b9594",
+                "fig13_MS1_map_sample_two_d.png:md5,3c97a2c9fb17672ee56e6fe0963cc4ad",
                 "fig15_PSM_error_boxplots.plotly.json:md5,6982fddf67cc6d5581bc740d981055c1",
-                "Digitizer_CurrentTemp.plotly.json:md5,c2473519ab7faf3024477ba37ddd0e1f",
-                "EXTRA_IonInjectionTimemsMS1filtered.plotly.json:md5,8e0abdfbecb6a35f9d69d920d0533bd0",
-                "Pressure.plotly.json:md5,52bc94e5635fca261c8bd42bd8aed271",
-                "TOF_DeviceTempCurrentValue1.plotly.json:md5,6fb393750981730bb2cdf5f71be33969",
-                "TOF_DeviceTempCurrentValue2.plotly.json:md5,64d075ae05c37a7d5ba14860efb9f111",
-                "Vacuum_CurrentFore.plotly.json:md5,68713005e7900d560b9a33028633cc69",
-                "Vacuum_CurrentFunnel.plotly.json:md5,454b175ea83c20398c0ef559f80ef127",
-                "Vacuum_CurrentHigh.plotly.json:md5,71c637ddeaadf90aa4c10d0bc2d5d466",
-                "fig17a_Calibrant_mz_1.plotly.json:md5,4822fc19ec45941e0c029fdb72f37b70",
-                "fig17a_Calibrant_mz_2.plotly.json:md5,b86ad01712106fa05f4e3b28d32749ab",
-                "fig17a_Calibrant_mz_3.plotly.json:md5,67604d6b37582a2774480b21bb5b00ba",
-                "fig17b_Calibrant_ionmobility1.plotly.json:md5,f2f60d17327897c39f2928dd2f411e2e",
-                "fig17b_Calibrant_ionmobility2.plotly.json:md5,1dfe49dd0794457a8fb1856961c0ea9a",
-                "fig17b_Calibrant_ionmobility3.plotly.json:md5,4ed60123e26b2d4d21c1d8ea03b6c10a",
-                "metric_registry.json:md5,e7269e1eed00123904132b29a2ddf1bf"
+                "Digitizer_CurrentTemp.plotly.json:md5,56b1b08018dd74098a1d838f7bd56827",
+                "EXTRA_IonInjectionTimemsMS1filtered.plotly.json:md5,a579d0f3df8aa515e1167b64d5481028",
+                "Pressure.plotly.json:md5,dd18f189a2604c51e98b96762c2c66ce",
+                "TOF_DeviceTempCurrentValue1.plotly.json:md5,d042ea65b6d0e2b042acd98f858fa78c",
+                "TOF_DeviceTempCurrentValue2.plotly.json:md5,503d35f6916dff8fa81ec41b657ff27d",
+                "Vacuum_CurrentFore.plotly.json:md5,036e7cc4009314224b3ff002a060d146",
+                "Vacuum_CurrentFunnel.plotly.json:md5,4c7c2627139ffdb6b16854420de1ad07",
+                "Vacuum_CurrentHigh.plotly.json:md5,213b20288e9d11c6e1d27ad89b750f50",
+                "fig17a_Calibrant_mz_1.plotly.json:md5,c2c5083d1a9497221041c586e64b8811",
+                "fig17a_Calibrant_mz_2.plotly.json:md5,6bcadc96c1edd0acdb4191baa15f5245",
+                "fig17a_Calibrant_mz_3.plotly.json:md5,5920856b04c84d7d2ca1e5e96bc736b4",
+                "fig17b_Calibrant_ionmobility1.plotly.json:md5,abf32244a5cc0feb56037871ea36d864",
+                "fig17b_Calibrant_ionmobility2.plotly.json:md5,15ac8541070c4fe7f3ec8cd04fdc9281",
+                "fig17b_Calibrant_ionmobility3.plotly.json:md5,e3a05f7057f8a80deee9cb8c52fb4f72",
+                "metric_registry.json:md5,ba97f5ddc221c24aa089663326088043"
             ]
         ],
-        "timestamp": "2026-11-09T04:11:29.657193214",
+        "timestamp": "2026-12-14T20:20:18.966672706",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -283,10 +281,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-07-17T09:32:50.629102663",
+        "timestamp": "2026-12-14T20:20:19.216996636",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.0"
         }
     },
     "pia-peptides-results": {

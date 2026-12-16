@@ -1,0 +1,132 @@
+nextflow_process {
+
+    name "Test Subworkflow COLLECT_METRICS_DIA via mzQC export"
+    script "../../../../modules/local/hdf5tomzqc/main.nf"
+    process "HDF5TOMZQC"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/collect_metrics_dia"
+
+    tag "untar"
+    tag "thermorawfileparser"
+    tag "diauditor"
+    tag "mzqctohdf5"
+    tag "mzmlmetricsextraction"
+    tag "combinehdf5"
+    tag "hdf5tomzqc"
+
+    setup {
+        // the small Thermo DIA run, converted to mzML
+        run("UNTAR") {
+            script "../../../../modules/nf-core/untar/main.nf"
+            process {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'sample_small_raw' ],
+                        file(params.macproqc_testdata_base_path + 'msspectra/small_DIA/Evosep_WLBSC2_104_032724.raw.tar.bz2', checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        run("THERMORAWFILEPARSER") {
+            script "../../../../modules/nf-core/thermorawfileparser/main.nf"
+            process {
+                """
+                input[0] = UNTAR.out.untar
+                    .map { meta, dir -> [ meta, dir.listFiles().find { f -> f.name.endsWith('.raw') } ] }
+                """
+            }
+        }
+
+        run("COLLECT_METRICS_DIA") {
+            script "../main.nf"
+            workflow {
+                """
+                input[0] = THERMORAWFILEPARSER.out.spectra
+                // a fixed ontology release (remote file, staged by Nextflow), so the metric names are stable
+                input[1] = 'https://github.com/HUPO-PSI/psi-ms-CV/releases/download/v4.2.18/psi-ms.obo'
+                """
+            }
+        }
+    }
+
+    test("collect_metrics_dia - all DIA metrics in mzQC") {
+
+        when {
+            params {
+                outdir = "${outputDir}"
+            }
+            process {
+                """
+                input[0] = COLLECT_METRICS_DIA.out.hdf5
+                """
+            }
+        }
+
+        then {
+            // the metrics computed by DIAuditor
+            def diauditorAccessions = [
+                'MS:4000059', 'MS:4000060', 'MS:4000061', 'MS:4000062', 'MS:4000067', 'MS:4000069',
+                'MS:4000070', 'MS:4000190', 'MS:4000191', 'MS:4000192', 'MS:4000193', 'MS:4000194',
+                'MS:4000195', 'MS:4000196', 'MS:4000197', 'MS:4000198', 'MS:4000199',
+            ]
+            // the metrics of the mzML, selected for DIA in modules.config (LOCAL:startTime is a property of the input file)
+            def mzmlAccessions = [
+                'MS:4000029',   // area under TIC in MS1
+                'MS:4000030',   // area under TIC in MS2
+                'MS:4000202',   // base peak intensity maximum
+                'MS:4000203',   // base peak intensity maxima per time ranges
+                'MS:4000204',   // total ion current maximum
+                'MS:4000205',   // total ion current maxima per time ranges
+                'MS:4000211',   // MS1 total ion current
+                'MS:4000212',   // MS2 total ion current
+            ]
+
+            // long tables (e.g. the TIC with one row per spectrum) are summarized per column, to keep the snapshot small
+            def summarize = { value ->
+                def isLongTable = value instanceof Map && value && value.values().every { it instanceof List } && value.values().first().size() > 100
+                isLongTable
+                    ? value.collectEntries { column, values -> [ column, [ rows: values.size(), min: values.min(), max: values.max(), sum: values.sum() ] ] }
+                    : value
+            }
+
+            // accession -> [ name, value, unit ] (the names come from the given ontology, the unit is the complete mzQC unit object)
+            def metrics = [:]
+            def metadata = [:]
+            if (process.success) {
+                def mzqc = new groovy.json.JsonSlurper().parse(new File(process.out.mzqc[0][1].toString())).mzQC
+                def run = mzqc.runQualities[0]
+                metrics = new TreeMap(run.qualityMetrics.collectEntries { [ it.accession, [ it.name, summarize(it.value), it.unit ] ] })
+                metadata = run.metadata
+            }
+            def inputFile = metadata.inputFiles ? metadata.inputFiles[0] : [:]
+            // the start time of the acquisition (from the raw file); the SHA-1 is not stable, the mzML contains the work directory
+            def startTime = inputFile.fileProperties?.find { it.accession == 'MS:1002435' }?.value
+            // custom software is named by its value (e.g. DIAuditor, macproqc-helpers)
+            def software = (metadata.analysisSoftware ?: []).collect { it.value ?: it.name }.sort()
+
+            assertAll(
+                { assert process.success },
+                { assert metrics.keySet() == (diauditorAccessions + mzmlAccessions).toSet() },
+                // the metadata of DIAuditor's mzQC is kept, the start time is added
+                { assert metadata.label == 'sample_small_raw' },
+                { assert inputFile.name == 'sample_small_raw.mzML' },
+                { assert inputFile.fileProperties*.accession.contains('MS:1000569') },   // SHA-1
+                { assert startTime },
+                { assert software == [ 'DIAuditor', 'OpenMS', 'ThermoRawFileParser', 'macproqc-helpers' ] },
+                { assert snapshot(
+                    metrics,
+                    startTime,
+                    software,
+                    process.out.findAll { key, val -> key.startsWith("versions") }
+                ).match() }
+            )
+        }
+
+    }
+
+}
