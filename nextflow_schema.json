@@ -72,9 +72,10 @@
                     "format": "file-path",
                     "exists": true,
                     "fa_icon": "fas fa-file",
-                    "pattern": "^\\S+\\.(fasta|fa|fas|faa)(.gz)?$",
+                    "pattern": "^\\S+\\.(fasta|fa|fas|faa)$",
+                    "errorMessage": "The protein database must be an uncompressed FASTA file (.fasta, .fa, .fas or .faa) and its path cannot contain spaces",
                     "description": "Global input FASTA protein database",
-                    "help_text": "Path to a single protein database file applied to all MS runs. Whether the file already contains decoys is controlled by --skip_decoy_generation."
+                    "help_text": "Path to a single, uncompressed protein database file applied to all MS runs. Whether the file already contains decoys is controlled by --skip_decoy_generation."
                 },
                 "skip_decoy_generation": {
                     "type": "boolean",
@@ -85,9 +86,11 @@
                 "decoy_string": {
                     "type": "string",
                     "default": "DECOY_",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*$",
+                    "errorMessage": "The decoy string can only contain letters, digits, '_' and '-' (and not start with '-')",
                     "fa_icon": "fas fa-text-width",
                     "description": "String that is combined with the accession of the protein identifier to indicate a decoy protein.",
-                    "help_text": "This is passed to the decoy generation as well as to tools using this. Usually, this is a prefix of the protein accession."
+                    "help_text": "It must be a prefix of the protein accession and is used for the decoy generation, Comet and PIA. With --skip_decoy_generation, set it to the prefix of the decoys in your FASTA file."
                 },
                 "decoy_method": {
                     "type": "string",
@@ -192,9 +195,11 @@
                     "type": "number",
                     "default": 0.01,
                     "fa_icon": "fas fa-percentage",
-                    "minimum": 0,
+                    "exclusiveMinimum": 0,
                     "maximum": 1,
-                    "description": "FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering."
+                    "errorMessage": "The FDR threshold must be greater than 0 and at most 1 (use 1 to switch off the FDR filtering)",
+                    "description": "FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering.",
+                    "help_text": "To switch off the FDR filtering, set this to 1 and --pia_prefilter_threshold to 0. Decoys are still removed."
                 },
                 "pia_prefilter_threshold": {
                     "type": "number",

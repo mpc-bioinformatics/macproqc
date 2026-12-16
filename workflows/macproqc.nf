@@ -38,6 +38,7 @@ workflow MACPROQC {
     spike_ins_table             // val: path to the spike-ins reference table (csv), or null to skip any spike in metric extraction
     fasta
     skip_decoy_generation
+    decoy_string                // val: prefix of the decoy accessions (default 'DECOY_')
     comet_config_template       // val: path to comet config template, or null to use created default config
     label_modifications
     pia_fdr_threshold           // number: pia fdr threshold (default 0.01)
@@ -104,7 +105,8 @@ workflow MACPROQC {
                     search_label_modifications,
                     PREPARE_SPECTRA.out.mzmls,
                     pia_fdr_threshold,
-                    pia_prefilter_threshold
+                    pia_prefilter_threshold,
+                    decoy_string
                 )
 
                 ch_pia_results = IDENT_DDA.out.pia_psms

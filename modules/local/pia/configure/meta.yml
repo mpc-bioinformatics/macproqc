@@ -30,7 +30,8 @@ input:
         - `peptide_export` (true): infer and export the peptides
         - `protein_export` (true): infer (spectrum extractor) and export the proteins
         - `fdr_filter` (true): filter PSMs, peptides and proteins by FDR / q-value
-        - `remove_decoys` (true): remove decoys (accessions starting with `DECOY_`) when FDR filtering
+        - `decoy_string` ('DECOY_'): prefix of the decoy accessions, used as regular expression by PIA
+        - `remove_decoys` (true): remove decoys (accessions starting with `decoy_string`) when FDR filtering
         - `fdr_threshold` (0.01): threshold for the FDR filtering and protein inference
         - `psm_export_format` ('mzTab'): format of the PSM export, either `mzTab` or `mzid`
         e.g. `[ id:'analysis1', fdr_threshold:0.05, psm_export_format:'mzid' ]`

@@ -7,7 +7,7 @@
                         {
                             "id": "default-params-file"
                         },
-                        "default-params-file.comet.params:md5,78787a7920831e45fdce26d9d9e76fa1"
+                        "default-params-file.comet.params:md5,eeea5d0bcf5f47e46057ecf2d483eaaa"
                     ]
                 ],
                 "1": [
@@ -18,7 +18,7 @@
                         {
                             "id": "default-params-file"
                         },
-                        "default-params-file.comet.params:md5,78787a7920831e45fdce26d9d9e76fa1"
+                        "default-params-file.comet.params:md5,eeea5d0bcf5f47e46057ecf2d483eaaa"
                     ]
                 ],
                 "versions": [
@@ -26,10 +26,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-02T14:54:06.395881189",
+        "timestamp": "2026-12-16T13:45:24.26268636",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.10.8"
         }
     },
     "cometconfig - stub": {

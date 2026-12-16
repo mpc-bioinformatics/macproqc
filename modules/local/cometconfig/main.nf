@@ -28,6 +28,7 @@ process COMETCONFIG {
     //   -fragment_bin_offset          <float>  (default: 0.0)    0.0–1.0
     //   -theoretical_fragment_ions    <int>    (default: 0)      0=flanking peaks, 1=M peak only
     //   -psms_per_spectrum            <int>    (default: 5)      maps to num_output_lines
+    //   -decoy_prefix                 <string> (default: DECOY_) prefix of the decoy accessions
     //   -variable_modifications       <string> (default: "")     semicolon-separated Comet variable_modXX entries
     //   -static_modifications         <string> (default: "")     semicolon-separated Comet add_XX entries
     def prefix = task.ext.prefix ?: "${meta.id}"

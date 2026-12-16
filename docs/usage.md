@@ -83,7 +83,7 @@ The pipeline requires a protein sequence database in FASTA format for peptide id
 --fasta '[path to FASTA file]'
 ```
 
-Accepted file extensions: `.fasta`, `.fa`, `.fas`, `.faa` — optionally gzip-compressed (`.gz`).
+Accepted file extensions: `.fasta`, `.fa`, `.fas`, `.faa`. The file must not be compressed.
 
 ### Decoy database generation
 
@@ -91,8 +91,8 @@ By default, the pipeline appends reversed decoy sequences to the target database
 
 | Parameter                 | Default   | Description                                                                                                                                                                                  |
 | ------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--skip_decoy_generation` | `false`   | Skip decoy generation. Use this when your FASTA already contains decoy sequences (labelled with the string defined by `--decoy_string`).                                                     |
-| `--decoy_string`          | `DECOY_`  | String that is combined with the accession of the protein identifier to indicate a decoy protein. Used also later by tools to estimate the FDR.                                              |
+| `--skip_decoy_generation` | `false`   | Skip decoy generation. Use this when your FASTA already contains decoy sequences. Their prefix must be given with `--decoy_string`, the pipeline stops if there are no such decoys.          |
+| `--decoy_string`          | `DECOY_`  | Prefix of the protein accessions, which indicates a decoy protein (letters, digits, `_` and `-`). Used for the decoy generation, by Comet and by PIA to estimate the FDR.                    |
 | `--decoy_method`          | `reverse` | Method by which decoy sequences are generated from target sequences. Valid parameters are 'reverse' and 'shuffle'.                                                                           |
 | `--save_decoy_database`   | `false`   | Write the generated target-decoy FASTA to `<outdir>/decoy_database/`. Useful for archiving the exact database used in a run or for reuse in a subsequent run with `--skip_decoy_generation`. |
 
@@ -132,6 +132,7 @@ The pipeline always enforces the following settings regardless of what is set in
 
 - Output format is set to mzIdentML (all other Comet output formats are disabled).
 - Internal decoy search is disabled (`decoy_search = 0`); decoys are handled externally by the pipeline.
+- `decoy_prefix` is set to the value of `--decoy_string`.
 - `max_duplicate_proteins = -1` to report all protein matches per PSM.
 - `equal_I_and_L = 0` (isoleucine and leucine are treated as distinct).
 
@@ -212,10 +213,10 @@ Without identifications (e.g. with `--skip_identification`), only the retention 
 
 The PSM results are processed with [PIA](https://github.com/medbioinf/pia) (PIA - Protein Inference Algorithms) for FDR filtering and peptide/protein inference.
 
-| Parameter                   | Default | Description                                                                                                                                                                    |
-| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--pia_fdr_threshold`       | `0.01`  | FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering.                                                                                            |
-| `--pia_prefilter_threshold` | `0.05`  | FDR threshold for an optional PSM-level pre-filtering pass, run before the final `--pia_fdr_threshold` analysis on the unlabelled search. Set to `0` to disable pre-filtering. |
+| Parameter                   | Default | Description                                                                                                                                                                                                             |
+| --------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--pia_fdr_threshold`       | `0.01`  | FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering (greater than `0`). To switch off the FDR filtering, set it to `1` and `--pia_prefilter_threshold` to `0`; decoys are still removed. |
+| `--pia_prefilter_threshold` | `0.05`  | FDR threshold for an optional PSM-level pre-filtering pass, run before the final `--pia_fdr_threshold` analysis on the unlabelled search. Set to `0` (in a [params file](#params-file)) to disable pre-filtering.       |
 
 When `--pia_prefilter_threshold` is greater than `0`, the unlabelled search's PSMs are first filtered on this looser threshold and recompiled, before the final analysis (at `--pia_fdr_threshold`) runs on the reduced PSM set - this speeds up inference on large searches.
 
@@ -324,7 +325,10 @@ work/               # Directory containing the Nextflow working files
 
 ### Params file
 
-If you wish to repeatedly use the same parameters for multiple runs, rather than specifying each flag in the command, you can specify them in a YAML or JSON params file via `-params-file <file>`.
+It is recommended to specify all pipeline parameters in a YAML or JSON params file via `-params-file <file>`, rather than on the command line. This also makes it easy to repeat a run with the same parameters.
+
+> [!WARNING]
+> With Nextflow 26.04 or later, values given on the command line are passed on as text instead of numbers or `true`/`false`, and some of them are misinterpreted. For example, `--skip_visualization false` skips the visualization, and `--pia_prefilter_threshold 0` does not disable the pre-filtering, but removes all identifications. Values in a params file are read correctly.
 
 > [!WARNING]
 > Do not use `-c <file>` to specify parameters as this will result in errors. Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).

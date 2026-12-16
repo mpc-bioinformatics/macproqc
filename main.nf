@@ -51,6 +51,7 @@ workflow NFCORE_MACPROQC {
         params.spike_ins_table,
         params.fasta,
         params.skip_decoy_generation,
+        params.decoy_string,
         params.comet_config_template,
         params.label_modifications,
         params.pia_fdr_threshold,
