@@ -61,12 +61,14 @@ nextflow_pipeline {
                 {
                     assert snapshot(
                         path("$outputDir/pia/").list()
-                        .findAll { it.getFileName().toString().endsWith(".piaExport-PSMs.mzTab") }
+                        .findAll { it.getFileName().toString().contains(".piaExport-PSMs.") }
                         .sort { it.getFileName().toString() }
-                        .collect { mztab ->
+                        .collect { psms ->
+                            // the PSMs of the unlabelled search are exported as mzid, of the labelled search as mzTab
+                            def psmStart = psms.getFileName().toString().endsWith(".mzid") ? "<SpectrumIdentificationItem " : "PSM"
                             [
-                                mztab.getFileName().toString(),
-                                mztab.readLines().count { it.stripLeading().startsWith("PSM") },
+                                psms.getFileName().toString(),
+                                psms.readLines().count { it.stripLeading().startsWith(psmStart) },
                             ]
                         }
                     ).match("pia-psms-results")

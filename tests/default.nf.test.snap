@@ -69,13 +69,13 @@
         "content": [
             {
                 "BRUKERMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "BRUKERXICEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "COMBINEHDF5": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "COMET": {
                     "comet": "2026.01 rev. 1 (e4f767c)"
@@ -87,13 +87,13 @@
                     "python": "3.14.3"
                 },
                 "HDF5TOMZQC": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "IDMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "MZMLMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "OPENMS_DECOYDATABASE": {
                     "openms": "3.5.0"
@@ -117,16 +117,16 @@
                     "pia": "1.5.9"
                 },
                 "QCVISUALIZATION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "SPIKEINMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "TDF2MZML": {
                     "tdf2mzml": "0.6.1"
                 },
                 "THERMOMETRICSEXTRACTION": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "THERMORAWFILEPARSER": {
                     "thermorawfileparser": "1.4.5"
@@ -141,7 +141,7 @@
                     "nf-core/macproqc": "v1.0.0dev"
                 },
                 "XICEXTRACTIONCONFIG": {
-                    "macproqc_helpers": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                    "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 }
             },
             [
@@ -168,11 +168,11 @@
                 "mzmls/sample_two_d.mzML",
                 "pia",
                 "pia/sample_one_raw-labelled.piaExport-PSMs.mzTab",
-                "pia/sample_one_raw-unlabelled.piaExport-PSMs.mzTab",
+                "pia/sample_one_raw-unlabelled.piaExport-PSMs.mzid",
                 "pia/sample_one_raw-unlabelled.piaExport-peptides.csv",
                 "pia/sample_one_raw-unlabelled.piaExport-proteins.mzTab",
                 "pia/sample_two_d-labelled.piaExport-PSMs.mzTab",
-                "pia/sample_two_d-unlabelled.piaExport-PSMs.mzTab",
+                "pia/sample_two_d-unlabelled.piaExport-PSMs.mzid",
                 "pia/sample_two_d-unlabelled.piaExport-peptides.csv",
                 "pia/sample_two_d-unlabelled.piaExport-proteins.mzTab",
                 "pipeline_info",
@@ -218,13 +218,13 @@
                 "qcvisualization/metric_registry.json"
             ],
             [
-                "sample_one_raw-labelled.comet.params:md5,4e513d5872c1d4ccf375995b85cb30b4",
-                "sample_one_raw-unlabelled.comet.params:md5,88be13163b840fb754296dc46d157e38",
-                "sample_two_d-labelled.comet.params:md5,4e513d5872c1d4ccf375995b85cb30b4",
-                "sample_two_d-unlabelled.comet.params:md5,88be13163b840fb754296dc46d157e38",
+                "sample_one_raw-labelled.comet.params:md5,a645febc1c3465cc8e53744e66720d41",
+                "sample_one_raw-unlabelled.comet.params:md5,b3f418de6d83c8346fc69289eebd2d60",
+                "sample_two_d-labelled.comet.params:md5,a645febc1c3465cc8e53744e66720d41",
+                "sample_two_d-unlabelled.comet.params:md5,b3f418de6d83c8346fc69289eebd2d60",
                 "yeast_UPS_decoy.fasta:md5,96c0295f69e0cb92b705ca4c33e6f047",
-                "sample_one_raw.hdf5:md5,054a3f1233fa561eaad42588b70f935c",
-                "sample_two_d.hdf5:md5,bc8ec71f247ee68e45ec0092e065b3c8",
+                "sample_one_raw.hdf5:md5,4e5ffd8c7d8d334ccde5504eb8699d2e",
+                "sample_two_d.hdf5:md5,58ad7ac1c3d6935a49b64ecd115663f2",
                 "00_table_summary.tsv:md5,5819f2cc18a0239dee32d7d8252cec36",
                 "99_hdf5_feature_table.tsv:md5,122833501446599e295f75f0588c421b",
                 "fig01_barplot_MS1_MS2.plotly.json:md5,d0289dba682d207a24e956c8c77b7210",
@@ -244,7 +244,7 @@
                 "fig12c_table_loadings_all.tsv:md5,31baf32e307f13e68b9e05a46ec8bf2d",
                 "fig13_MS1_map_sample_one_raw.png:md5,c32a2c1c203535b873feccb1154b9594",
                 "fig13_MS1_map_sample_two_d.png:md5,3c97a2c9fb17672ee56e6fe0963cc4ad",
-                "fig15_PSM_error_boxplots.plotly.json:md5,6982fddf67cc6d5581bc740d981055c1",
+                "fig15_PSM_error_boxplots.plotly.json:md5,35af65d837306c5514b1e74a9cb13ffc",
                 "Digitizer_CurrentTemp.plotly.json:md5,56b1b08018dd74098a1d838f7bd56827",
                 "EXTRA_IonInjectionTimemsMS1filtered.plotly.json:md5,a579d0f3df8aa515e1167b64d5481028",
                 "Pressure.plotly.json:md5,dd18f189a2604c51e98b96762c2c66ce",
@@ -262,10 +262,10 @@
                 "metric_registry.json:md5,ba97f5ddc221c24aa089663326088043"
             ]
         ],
-        "timestamp": "2026-12-14T20:20:18.966672706",
+        "timestamp": "2026-12-16T15:58:46.806408887",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "mzml-spectrum-counts": {
@@ -337,23 +337,23 @@
                     579
                 ],
                 [
-                    "sample_one_raw-unlabelled.piaExport-PSMs.mzTab",
-                    127
+                    "sample_one_raw-unlabelled.piaExport-PSMs.mzid",
+                    126
                 ],
                 [
                     "sample_two_d-labelled.piaExport-PSMs.mzTab",
                     4192
                 ],
                 [
-                    "sample_two_d-unlabelled.piaExport-PSMs.mzTab",
+                    "sample_two_d-unlabelled.piaExport-PSMs.mzid",
                     60
                 ]
             ]
         ],
-        "timestamp": "2026-10-01T14:54:56.830366824",
+        "timestamp": "2026-12-16T15:58:47.416716897",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.8"
         }
     }
 }
