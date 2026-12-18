@@ -37,7 +37,7 @@
                     },
                     "unzip": {
                         "branch": "master",
-                        "git_sha": "1c43a7e22f04cf19c9f9d3de7e7e5a3addd9382a",
+                        "git_sha": "281ff6b648a2e59364036dafc818914fc0441a0d",
                         "installed_by": ["modules"]
                     }
                 }
