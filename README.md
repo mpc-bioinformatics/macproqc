@@ -19,7 +19,7 @@
 
 ## Introduction
 
-**nf-core/macproqc** (**Ma**ss **C**entric **Pro**teomics **Q**uality **C**ontrol) is a bioinformatics pipeline for comprehensive quality control of mass spectrometry-based proteomics experiments. It accepts raw instrument files from Thermo Fisher (`.raw`) and Bruker (`.d`) instruments as well as pre-converted mzML files and produces a rich set of QC metrics, interactive visualisations, and standardised [mzQC](https://hupo-psi.github.io/mzQC/) output.
+**macproqc** (**Ma**ss **C**entric **Pro**teomics **Q**uality **C**ontrol) is a bioinformatics pipeline for comprehensive quality control of mass spectrometry-based proteomics experiments. It accepts raw instrument files from Thermo Fisher (`.raw`) and Bruker (`.d`) instruments as well as pre-converted mzML files and produces a rich set of QC metrics, interactive visualisations, and standardised [mzQC](https://hupo-psi.github.io/mzQC/) output.
 
 The pipeline performs the following main steps:
 
@@ -60,7 +60,7 @@ Each row represents one MS run. The `spectrum_file` column accepts Thermo `.raw`
 Now, you can run the pipeline using:
 
 ```bash
-nextflow run nf-core/macproqc \
+nextflow run macproqc \
    -profile docker \
    --input samplesheet.csv \
    --fasta database.fasta \
@@ -90,7 +90,7 @@ For more details about the output files and reports, please refer to the [output
 
 ## Credits
 
-nf-core/macproqc was originally written by Julian Uszkoreit, Dirk Winkelhardt, Karin Schork, Maike Weber, and Dominik Lux at the Ruhr University Bochum.
+macproqc was originally written by Julian Uszkoreit, Dirk Winkelhardt, Karin Schork, Maike Weber, and Dominik Lux at the Ruhr University Bochum.
 
 We thank the following people for their extensive assistance in the development of this pipeline:
 
