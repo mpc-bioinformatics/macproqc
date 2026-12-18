@@ -52,7 +52,7 @@
                     "thermorawfileparser": "1.4.5"
                 },
                 "UNTAR": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/macproqc": "v1.0.0dev"
@@ -96,7 +96,7 @@
                 "metric_registry.json:md5,f7b68bbd649a5a05f82c68a9ccb519e2"
             ]
         ],
-        "timestamp": "2026-12-16T14:50:47.222464169",
+        "timestamp": "2026-12-18T14:03:49.251355286",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

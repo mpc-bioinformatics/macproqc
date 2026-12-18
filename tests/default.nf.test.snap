@@ -103,7 +103,7 @@
                     "macproqc_helpers": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                 },
                 "OPENMS_DECOYDATABASE": {
-                    "openms": "3.5.0"
+                    "openms": "3.6.0"
                 },
                 "OPENMS_FEATUREFINDERMULTIPLEX": {
                     "openms": "3.6.0"
@@ -151,7 +151,7 @@
                     "thermorawfileparser": "1.4.5"
                 },
                 "UNTAR": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/macproqc": "v1.0.0dev"
@@ -280,7 +280,7 @@
                 "metric_registry.json:md5,c8c0d51610df8060cbf123ffb328b49d"
             ]
         ],
-        "timestamp": "2026-12-16T16:19:15.247871366",
+        "timestamp": "2026-12-18T14:02:15.329558886",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
