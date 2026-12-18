@@ -63,7 +63,7 @@ The spectra are prepared as for DDA data (decompression and conversion to mzML).
 
 Like for DDA data, the metrics are exported into one mzQC file per MS run (see the [output documentation](output.md#mzqc-output)), also from the HDF5 files of an earlier run given with `--input_hdf5_dir`.
 
-The sections on the protein sequence database, the peptide identification, the spike-ins and the FDR filtering below only apply to DDA data.
+The sections on the protein sequence database, the peptide identification, the spike-ins, the FDR filtering and the feature detection below only apply to DDA data.
 
 ### PSI-MS controlled vocabulary
 
@@ -83,7 +83,7 @@ The pipeline requires a protein sequence database in FASTA format for peptide id
 --fasta '[path to FASTA file]'
 ```
 
-Accepted file extensions: `.fasta`, `.fa`, `.fas`, `.faa` — optionally gzip-compressed (`.gz`).
+Accepted file extensions: `.fasta`, `.fa`, `.fas`, `.faa`. The file must not be compressed.
 
 ### Decoy database generation
 
@@ -91,8 +91,8 @@ By default, the pipeline appends reversed decoy sequences to the target database
 
 | Parameter                 | Default   | Description                                                                                                                                                                                  |
 | ------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--skip_decoy_generation` | `false`   | Skip decoy generation. Use this when your FASTA already contains decoy sequences (labelled with the string defined by `--decoy_string`).                                                     |
-| `--decoy_string`          | `DECOY_`  | String that is combined with the accession of the protein identifier to indicate a decoy protein. Used also later by tools to estimate the FDR.                                              |
+| `--skip_decoy_generation` | `false`   | Skip decoy generation. Use this when your FASTA already contains decoy sequences. Their prefix must be given with `--decoy_string`, the pipeline stops if there are no such decoys.          |
+| `--decoy_string`          | `DECOY_`  | Prefix of the protein accessions, which indicates a decoy protein (letters, digits, `_` and `-`). Used for the decoy generation, by Comet and by PIA to estimate the FDR.                    |
 | `--decoy_method`          | `reverse` | Method by which decoy sequences are generated from target sequences. Valid parameters are 'reverse' and 'shuffle'.                                                                           |
 | `--save_decoy_database`   | `false`   | Write the generated target-decoy FASTA to `<outdir>/decoy_database/`. Useful for archiving the exact database used in a run or for reuse in a subsequent run with `--skip_decoy_generation`. |
 
@@ -132,6 +132,7 @@ The pipeline always enforces the following settings regardless of what is set in
 
 - Output format is set to mzIdentML (all other Comet output formats are disabled).
 - Internal decoy search is disabled (`decoy_search = 0`); decoys are handled externally by the pipeline.
+- `decoy_prefix` is set to the value of `--decoy_string`.
 - `max_duplicate_proteins = -1` to report all protein matches per PSM.
 - `equal_I_and_L = 0` (isoleucine and leucine are treated as distinct).
 
@@ -168,7 +169,7 @@ Example for spike-ins labelled with heavy lysine (K+8) and arginine (R+10):
 --label_modifications  "'add_K_lysine = 8.014199;add_R_arginine = 10.008269'"
 ```
 
-Each spectrum file produces two result files: one from the unlabelled search and one from the labelled search. Both are written to the `comet/` output directory.
+Each spectrum file produces two result files: one from the unlabelled search and one from the labelled search. With [`--save_intermediate`](#saving-intermediate-files), both are written to the `comet/` output directory.
 
 ### Spike-ins
 
@@ -212,16 +213,32 @@ Without identifications (e.g. with `--skip_identification`), only the retention 
 
 The PSM results are processed with [PIA](https://github.com/medbioinf/pia) (PIA - Protein Inference Algorithms) for FDR filtering and peptide/protein inference.
 
-| Parameter                   | Default | Description                                                                                                                                                                    |
-| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--pia_fdr_threshold`       | `0.01`  | FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering.                                                                                            |
-| `--pia_prefilter_threshold` | `0.05`  | FDR threshold for an optional PSM-level pre-filtering pass, run before the final `--pia_fdr_threshold` analysis on the unlabelled search. Set to `0` to disable pre-filtering. |
+| Parameter                   | Default | Description                                                                                                                                                                                                             |
+| --------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--pia_fdr_threshold`       | `0.01`  | FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering (greater than `0`). To switch off the FDR filtering, set it to `1` and `--pia_prefilter_threshold` to `0`; decoys are still removed. |
+| `--pia_prefilter_threshold` | `0.05`  | FDR threshold for an optional PSM-level pre-filtering pass, run before the final `--pia_fdr_threshold` analysis on the unlabelled search. Set to `0` (in a [params file](#params-file)) to disable pre-filtering.       |
 
 When `--pia_prefilter_threshold` is greater than `0`, the unlabelled search's PSMs are first filtered on this looser threshold and recompiled, before the final analysis (at `--pia_fdr_threshold`) runs on the reduced PSM set - this speeds up inference on large searches.
 
 If a run has no (FDR-valid) identifications, e.g. because the search finds no PSM at all or no PSM passes the pre-filtering or the final FDR filtering, it is still reported, with 0 PSMs, peptides and protein groups.
 
 Labelled search results (produced when `--label_modifications` is set, mainly used for spike-in peptides) only ever receive a PSM-level export - protein and peptide inference is not meaningful for the labelled search channel, so both are skipped, and no pre-filtering is applied to labelled results either.
+
+## Feature detection
+
+Peptide features are detected in the MS1 spectra with the OpenMS `FeatureFinderMultiplex`, and the FDR-filtered PSMs of the unlabelled search are mapped to them (see the [output documentation](output.md#feature-detection)). This requires centroided spectra. The step is performed by default for DDA data and can be disabled with `--skip_feature_detection`.
+
+Features with the charges 2 to 5 are detected, using the precursor tolerance of the search (`--peptide_mass_tolerance_upper` and `--peptide_mass_units`) as m/z tolerance. To change this, override the arguments of the module in a custom config file, given with `-c <file>`. This replaces all arguments, so also the unchanged ones have to be given, e.g. for the charges 1 to 7:
+
+```groovy title="custom.config"
+process {
+    withName: '.*FEATUREDETECTION_DDA:OPENMS_FEATUREFINDERMULTIPLEX' {
+        ext.args = '-algorithm:labels "" -algorithm:charge 1:7 -algorithm:spectrum_type centroid -algorithm:mz_tolerance 5 -algorithm:mz_unit ppm'
+    }
+}
+```
+
+In the charge fraction metrics, all charges above 5 are summarized.
 
 ## Visualization
 
@@ -236,13 +253,13 @@ The visualization creates plots and a summary table over all MS runs (see the [o
 
 The pipeline consists of three main steps, which are all executed by default and can each be disabled:
 
-| Parameter                   | Step                                                                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `--skip_metrics_extraction` | Metrics extraction: preparation of the spectra, identification and collection of all metrics into one HDF5 file per run (`metrics/hdf5`) |
-| `--skip_mzqc_export`        | Export of the metrics into mzQC files (`metrics/mzqc`)                                                                                   |
-| `--skip_visualization`      | Visualization of the metrics (`qcvisualization`)                                                                                         |
+| Parameter                   | Step                                                                                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--skip_metrics_extraction` | Metrics extraction: preparation of the spectra, identification, feature detection and collection of all metrics into one HDF5 file per run (`metrics/hdf5`) |
+| `--skip_mzqc_export`        | Export of the metrics into mzQC files (`metrics/mzqc`)                                                                                                      |
+| `--skip_visualization`      | Visualization of the metrics (`qcvisualization`)                                                                                                            |
 
-Additionally, the identification can be skipped within the metrics extraction with `--skip_identification`. Then no identification based metrics are collected, no `--fasta` is needed, and spike-in metrics (if `--spike_ins_table` is given) only use the retention time windows of the table.
+Additionally, the identification can be skipped within the metrics extraction with `--skip_identification`. Then no identification based metrics are collected, no `--fasta` is needed, and spike-in metrics (if `--spike_ins_table` is given) only use the retention time windows of the table. Likewise, the [feature detection](#feature-detection) can be skipped with `--skip_feature_detection`, then no feature based metrics are collected.
 
 If the metrics extraction is skipped, the HDF5 files of an earlier run have to be given with `--input_hdf5_dir` instead of a samplesheet with `--input` (both cannot be combined). This allows e.g. to re-create the visualization with other settings, without repeating the identification:
 
@@ -258,30 +275,47 @@ nextflow run nf-core/macproqc \
 
 All files ending with `.hdf5` in this directory are used, the run names are taken from the file names.
 
+## Saving intermediate files
+
+By default, only the metrics (HDF5 and mzQC files) and the visualization are written to the output directory. The files created on the way can be much larger than these results and are only saved with `--save_intermediate`:
+
+| Folder               | Content                                                                      |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `mzmls/`             | mzML files converted from the Thermo `.raw` and Bruker `.d` files            |
+| `comet/`             | Comet search results (mzid) and the used Comet parameter files               |
+| `pia/`               | PSMs, peptides and protein groups exported by PIA                            |
+| `metrics/diauditor/` | Original tables and mzQC files of DIAuditor (only for [DIA data](#dia-data)) |
+
+The generated decoy database has its own parameter, [`--save_decoy_database`](#decoy-database-generation).
+
+> [!TIP]
+> To get the intermediate files of a finished run, start it again with the same parameters and additionally `-resume --save_intermediate`. The files are then written without repeating the calculations, as long as the work directory still exists.
+
 ## Handling broken input files
 
-By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the mzQC export) are ignored instead, and all other runs are processed as usual:
+By default, the pipeline stops as soon as a step fails for a single MS run, e.g. because a raw file is broken. With `--ignore_failed_runs`, failures in the steps reading the raw files (and in the feature detection and the mzQC export) are ignored instead, and all other runs are processed as usual:
 
-| Failing step                                                      | Effect on the affected run                                                    |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Decompression (gzip, tar, zip)                                    | Missing in all results                                                        |
-| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                | No mzML and identification metrics; header and spike-in metrics are collected |
-| Instrument header metrics extraction (Thermo `.raw`, Bruker `.d`) | No instrument header metrics                                                  |
-| XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)     | No spike-in metrics                                                           |
-| mzQC export                                                       | No mzQC file                                                                  |
+| Failing step                                                          | Effect on the affected run                                                             |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Decompression (gzip, tar, zip)                                        | Missing in all results                                                                 |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                    | No mzML, identification and feature metrics; header and spike-in metrics are collected |
+| Instrument header metrics extraction (Thermo `.raw`, Bruker `.d`)     | No instrument header metrics                                                           |
+| Feature detection, mapping of the PSMs and feature metrics extraction | No feature metrics                                                                     |
+| XIC extraction for the spike-ins (Thermo `.raw`, Bruker `.d`)         | No spike-in metrics                                                                    |
+| mzQC export                                                           | No mzQC file                                                                           |
 
 If all of these steps fail for a run, it is missing in all results. A warning is shown for each affected run, and a summary of the failed tasks at the end of the pipeline. Details of the failed tasks (status `FAILED`) are found in the execution report and trace in `<OUTDIR>/pipeline_info/`. Failures in any other step (e.g. the identification or the visualization) still stop the pipeline.
 
 For DIA data (`--is_dia`), the following steps are covered:
 
-| Failing step                                                             | Effect on the affected run                                                                          |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| Decompression (gzip, tar, zip)                                           | Missing in all results                                                                              |
-| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                       | Missing in all results                                                                              |
-| DIAuditor                                                                | Missing in all results                                                                              |
-| mzML metrics extraction                                                  | No total ion current, base peak and start time metrics                                              |
-| Creation of the HDF5 file (from the DIAuditor mzQC and the mzML metrics) | Missing in the visualization and the mzQC export (the DIAuditor tables and mzQC file are available) |
-| mzQC export                                                              | No mzQC file (the DIAuditor tables and mzQC file are available)                                     |
+| Failing step                                                             | Effect on the affected run                             |
+| ------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Decompression (gzip, tar, zip)                                           | Missing in all results                                 |
+| Conversion to mzML (ThermoRawFileParser, tdf2mzml)                       | Missing in all results                                 |
+| DIAuditor                                                                | Missing in all results                                 |
+| mzML metrics extraction                                                  | No total ion current, base peak and start time metrics |
+| Creation of the HDF5 file (from the DIAuditor mzQC and the mzML metrics) | Missing in all results                                 |
+| mzQC export                                                              | No mzQC file                                           |
 
 ## Running the pipeline
 
@@ -308,7 +342,10 @@ work/               # Directory containing the Nextflow working files
 
 ### Params file
 
-If you wish to repeatedly use the same parameters for multiple runs, rather than specifying each flag in the command, you can specify them in a YAML or JSON params file via `-params-file <file>`.
+It is recommended to specify all pipeline parameters in a YAML or JSON params file via `-params-file <file>`, rather than on the command line. This also makes it easy to repeat a run with the same parameters.
+
+> [!WARNING]
+> With Nextflow 26.04 or later, values given on the command line are passed on as text instead of numbers or `true`/`false`, and some of them are misinterpreted. For example, `--skip_visualization false` skips the visualization, and `--pia_prefilter_threshold 0` does not disable the pre-filtering, but removes all identifications. Values in a params file are read correctly.
 
 > [!WARNING]
 > Do not use `-c <file>` to specify parameters as this will result in errors. Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).

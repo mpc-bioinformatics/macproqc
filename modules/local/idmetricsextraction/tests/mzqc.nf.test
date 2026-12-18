@@ -67,14 +67,14 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        id: 'all-mztab',
+                        id: 'psms-mzid',
                         psm_export: true,
                         peptide_export: true,
                         protein_export: true,
                         fdr_filter: true,
                         remove_decoys: true,
                         fdr_threshold: 0.01,
-                        psm_export_format: 'mzTab'
+                        psm_export_format: 'mzid'
                     ]
                 )
                 """

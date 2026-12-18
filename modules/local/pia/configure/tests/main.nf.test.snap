@@ -28,5 +28,15 @@
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
         }
+    },
+    "pia-configure - other decoy string": {
+        "content": [
+            "pia-test.pia.json:md5,8d80cdf8ad55c6862b987083d7d78699"
+        ],
+        "timestamp": "2026-12-16T13:49:34.462404559",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
     }
 }

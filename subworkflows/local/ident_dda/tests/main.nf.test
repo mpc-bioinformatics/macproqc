@@ -21,8 +21,9 @@ nextflow_workflow {
 
         when {
             params {
-                // set the output params.outdir for the test run (for some modules to work correctly)
-                outdir = "${outputDir}"
+                // save the Comet results, as their parameter files are checked below
+                outdir            = "${outputDir}"
+                save_intermediate = true
             }
 
             workflow {
@@ -37,6 +38,7 @@ nextflow_workflow {
                 ])
                 input[5] = 0.01
                 input[6] = 0.05
+                input[7] = 'DECOY_'
                 """
             }
         }
@@ -70,7 +72,7 @@ nextflow_workflow {
                     // briefly check the PIA exports
                     assert snapshot(
                         file(workflow.out.pia_psms[0][1]).name,
-                        file(workflow.out.pia_psms[0][1]).readLines().count { it.stripLeading().startsWith("PSM") },
+                        file(workflow.out.pia_psms[0][1]).readLines().count { it.stripLeading().startsWith("<SpectrumIdentificationItem ") },
                         file(workflow.out.pia_peptides[0][1]).name,
                         file(workflow.out.pia_peptides[0][1]).readLines().count { it.stripLeading().startsWith("PSM") },
                         file(workflow.out.pia_peptides[0][1]).readLines().count { it.stripLeading().startsWith("PEPTIDE") },
@@ -78,6 +80,49 @@ nextflow_workflow {
                         file(workflow.out.pia_proteins[0][1]).readLines().count { it.stripLeading().startsWith("PRT") },
                         file(workflow.out.pia_proteins[0][1]).readLines().count { it.stripLeading().startsWith("PSM") }
                     ).match("pia-check-exports")
+                },
+            )
+        }
+    }
+
+    test("small ident - other decoy string") {
+
+        config "./nextflow.config"
+
+        when {
+            params {
+                outdir       = "${outputDir}"
+                decoy_string = 'rev_'       // for the decoy generation and Comet (modules.config)
+            }
+
+            workflow {
+                """
+                input[0] = file(params.modules_testdata_base_path + 'proteomics/database/yeast_UPS.fasta', checkIfExists: true)
+                input[1] = false
+                input[2] = file("${projectDir}/assets/default_configs/comet.params", checkIfExists: true)
+                input[3] = false
+                input[4] = channel.of([
+                    [ id:'test-mzmlraw' ],
+                    file(params.modules_testdata_base_path + 'proteomics/msspectra/OVEMB150205_12.mzML', checkIfExists: true)
+                ])
+                input[5] = 0.01
+                input[6] = 0.05
+                input[7] = 'rev_'
+                """
+            }
+        }
+
+        then {
+            // the decoy string must not change the results (same counts as in "small ident - unlabelled only")
+            assertAll(
+                { assert workflow.success},
+                { assert file(workflow.out.mzid[0][1]).text.contains('accession="rev_sp|') },
+                {
+                    assert snapshot(
+                        file(workflow.out.pia_psms[0][1]).readLines().count { it.stripLeading().startsWith("<SpectrumIdentificationItem ") },
+                        file(workflow.out.pia_peptides[0][1]).readLines().count { it.stripLeading().startsWith("PEPTIDE") },
+                        file(workflow.out.pia_proteins[0][1]).readLines().count { it.stripLeading().startsWith("PRT") }
+                    ).match("other-decoy-string-counts")
                 },
             )
         }
@@ -105,6 +150,7 @@ nextflow_workflow {
                 ])
                 input[5] = 0.01
                 input[6] = 0
+                input[7] = 'DECOY_'
                 """
             }
         }
@@ -113,27 +159,27 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success},
                 {
-                    // complete content check of the PSM-level rows in the exported mzTab: sort by
-                    // (retention_time, sequence) and drop the PSM_ID column before comparing, since
-                    // PSM row order and PSM_ID are not guaranteed to be stable across runs
-                    def lines = file(workflow.out.pia_psms[0][1]).readLines().findAll { it.startsWith("PS") }
-                    def header = lines.find { it.startsWith("PSH") }.split("\t") as List
-                    def psmIdIdx = header.indexOf("PSM_ID")
-                    def rtIdx = header.indexOf("retention_time")
-                    def seqIdx = header.indexOf("sequence")
-                    def dropPsmId = { List<String> cols -> (0..<cols.size()).findAll { it != psmIdIdx }.collect { cols[it] } }
-
-                    def psmRows = lines.findAll { it.startsWith("PSM") }
-                        .collect { it.split("\t") as List }
-                        .sort { a, b ->
-                            def cmp = (a[rtIdx] as Double) <=> (b[rtIdx] as Double)
-                            cmp != 0 ? cmp : (a[seqIdx] <=> b[seqIdx])
+                    // complete content check of the PSMs in the exported mzid: one sorted row per PSM, without
+                    // the ids, since the order and the ids of the PSMs are not guaranteed to be stable across runs
+                    def mzid = new groovy.xml.XmlSlurper().parse(file(workflow.out.pia_psms[0][1]))
+                    def psmRows = mzid.'**'.findAll { it.name() == 'SpectrumIdentificationResult' }
+                        .collectMany { result ->
+                            result.SpectrumIdentificationItem.collect { item ->
+                                [
+                                    result.@spectrumID.text(),
+                                    item.@peptide_ref.text(),       // sequence and modifications
+                                    item.@chargeState.text(),
+                                    item.@experimentalMassToCharge.text(),
+                                    item.@calculatedMassToCharge.text(),
+                                    item.@passThreshold.text(),
+                                    item.PeptideEvidenceRef.collect { it.@peptideEvidence_ref.text() }.unique().sort().join(','),
+                                    item.cvParam.collect { "${it.@name.text()}=${it.@value.text()}".toString() }.unique().sort().join(','),
+                                ].join("\t")
+                            }
                         }
-                        .collect { dropPsmId(it).join("\t") }
+                        .sort()
 
-                    def headerLine = dropPsmId(header).join("\t")
-
-                    assert snapshot([headerLine] + psmRows).match("no-prefiltering-psm-rows")
+                    assert snapshot(psmRows).match("no-prefiltering-psm-rows")
                 },
             )
         }
@@ -145,8 +191,9 @@ nextflow_workflow {
 
         when {
             params {
-                // set the output params.outdir for the test run (for some modules to work correctly)
-                outdir = "${outputDir}"
+                // save the Comet results, as their parameter files are checked below
+                outdir            = "${outputDir}"
+                save_intermediate = true
             }
 
             workflow {
@@ -161,6 +208,7 @@ nextflow_workflow {
                 ])
                 input[5] = 0.01
                 input[6] = 0.05
+                input[7] = 'DECOY_'
                 """
             }
         }

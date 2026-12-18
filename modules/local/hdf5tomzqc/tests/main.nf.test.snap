@@ -23,7 +23,7 @@
                                             "name": "custom unreleased software tool",
                                             "uri": "https://github.com/mpc-bioinformatics/macproqc-helpers",
                                             "value": "macproqc-helpers",
-                                            "version": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                                            "version": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                                         }
                                     ],
                                     "inputFiles": [
@@ -109,7 +109,7 @@
                                             "name": "custom unreleased software tool",
                                             "uri": "https://github.com/mpc-bioinformatics/macproqc-helpers",
                                             "value": "macproqc-helpers",
-                                            "version": "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                                            "version": "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                                         }
                                     ],
                                     "inputFiles": [
@@ -180,20 +180,20 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:17:03.377415963",
+        "timestamp": "2026-12-16T14:39:36.357117228",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "small hdf5-to-mzqc test - stub": {
@@ -217,12 +217,12 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ],
                 "mzqc": [
@@ -243,20 +243,20 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ],
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:17:19.629885869",
+        "timestamp": "2026-12-16T14:39:50.849043885",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     }
 }

@@ -1,0 +1,76 @@
+{
+    "mzML - no identification": {
+        "content": [
+            [
+                [
+                    "test",
+                    "test.featureXML",
+                    788
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-16T16:15:58.844829559",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "mzML - runs with and without PSMs - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "with_psms"
+                    },
+                    "with_psms.idmapped.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                [
+                    {
+                        "id": "without_psms"
+                    },
+                    "without_psms.featureXML:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-16T16:16:07.48605477",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "mzML - runs with and without PSMs": {
+        "content": [
+            [
+                {
+                    "id": "with_psms",
+                    "name": "with_psms.idmapped.featureXML",
+                    "features": 788,
+                    "mapped_ids": 242,
+                    "charges": {
+                        "2": 545,
+                        "3": 204,
+                        "4": 20,
+                        "5": 19
+                    }
+                },
+                {
+                    "id": "without_psms",
+                    "name": "without_psms.featureXML",
+                    "features": 788,
+                    "mapped_ids": 0,
+                    "charges": {
+                        "2": 545,
+                        "3": 204,
+                        "4": 20,
+                        "5": 19
+                    }
+                }
+            ]
+        ],
+        "timestamp": "2026-12-16T16:15:44.509038903",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

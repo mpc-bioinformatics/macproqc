@@ -14,7 +14,7 @@
                     [
                         "IDMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ],
                 "hdf5": [
@@ -29,15 +29,15 @@
                     [
                         "IDMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:27:09.78670465",
+        "timestamp": "2026-12-16T15:38:19.77715558",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "idmetricsextraction - pia exports": {
@@ -47,7 +47,7 @@
                     {
                         "id": "test"
                     },
-                    "test.idmetrics.hdf5:md5,95b1f66d389ee5bc70f3965d6f69b41b"
+                    "test.idmetrics.hdf5:md5,143654e7e905db031caa403d67b03ae7"
                 ]
             ],
             {
@@ -55,15 +55,15 @@
                     [
                         "IDMETRICSEXTRACTION",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:26:52.31677185",
+        "timestamp": "2026-12-16T15:38:00.98726471",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     }
 }

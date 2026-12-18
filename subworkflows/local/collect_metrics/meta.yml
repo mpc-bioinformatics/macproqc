@@ -22,6 +22,7 @@ keywords:
   - HDF5
 components:
   - idmetricsextraction
+  - featurexmlmetricsextraction
   - mzmlmetricsextraction
   - thermometricsextraction
   - brukermetricsextraction
@@ -50,11 +51,13 @@ input:
   - ch_unlabelled_pia_results:
       type: channel
       description: |
-        Channel of the (unlabelled) PIA identification results to extract the ID metrics from.
+        Channel of the (unlabelled) PIA identification results to extract the ID metrics from (PSMs
+        as mzIdentML, peptides as csv, proteins as mzTab). With `spike_ins_table`, the PSMs are also
+        used for the spike-ins, like the ones in ch_labelled_psm_mztab.
         May be empty (e.g. when the identification is skipped), then no ID metrics are collected.
         Single files may be given as [] (no results for the run), which results in 0 identifications.
         Structure: [ val(meta), path(pia_psms), path(pia_peptides), path(pia_proteins) ]
-      pattern: "*.{mzTab,csv}"
+      pattern: "*.{mzid,mzTab,csv}"
   - ch_labelled_psm_mztab:
       type: channel
       description: |
@@ -64,6 +67,14 @@ input:
         retention time windows of the spike-ins table.
         Structure: [ val(meta), path(psm_mztab_file) ]
       pattern: "*.mzTab"
+  - ch_featurexml:
+      type: channel
+      description: |
+        Channel of the detected features with their mapped identifications (e.g. from
+        FEATUREDETECTION_DDA) to extract the feature metrics from. May be empty or miss runs, then
+        no feature metrics are collected.
+        Structure: [ val(meta), path(featurexml) ]
+      pattern: "*.featureXML"
   - spike_ins_table:
       type: value
       description: |
@@ -85,6 +96,13 @@ output:
       description: |
         Channel of the Thermo/Bruker instrument header metrics HDF5 files, one per successfully
         processed Thermo/Bruker run (used to report runs with failed and ignored extractions).
+        Structure: [ val(meta), path(hdf5) ]
+      pattern: "*.hdf5"
+  - feature_metrics:
+      type: channel
+      description: |
+        Channel of the feature metrics HDF5 files, one per run in ch_featurexml (used to report
+        runs with failed and ignored extractions).
         Structure: [ val(meta), path(hdf5) ]
       pattern: "*.hdf5"
   - xic:

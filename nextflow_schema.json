@@ -46,6 +46,12 @@
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
                 },
+                "save_intermediate": {
+                    "type": "boolean",
+                    "description": "Also save the intermediate files: converted mzML files, Comet and PIA results and the original DIAuditor results.",
+                    "help_text": "By default, only the metrics (HDF5 and mzQC files) and the visualization are written to the output directory. The intermediate files can be much larger than these results. To get them for a finished run without computing everything again, add this parameter and -resume (as long as the work directory still exists).",
+                    "fa_icon": "fas fa-save"
+                },
                 "email": {
                     "type": "string",
                     "description": "Email address for completion summary.",
@@ -66,9 +72,10 @@
                     "format": "file-path",
                     "exists": true,
                     "fa_icon": "fas fa-file",
-                    "pattern": "^\\S+\\.(fasta|fa|fas|faa)(.gz)?$",
+                    "pattern": "^\\S+\\.(fasta|fa|fas|faa)$",
+                    "errorMessage": "The protein database must be an uncompressed FASTA file (.fasta, .fa, .fas or .faa) and its path cannot contain spaces",
                     "description": "Global input FASTA protein database",
-                    "help_text": "Path to a single protein database file applied to all MS runs. Whether the file already contains decoys is controlled by --skip_decoy_generation."
+                    "help_text": "Path to a single, uncompressed protein database file applied to all MS runs. Whether the file already contains decoys is controlled by --skip_decoy_generation."
                 },
                 "skip_decoy_generation": {
                     "type": "boolean",
@@ -79,9 +86,11 @@
                 "decoy_string": {
                     "type": "string",
                     "default": "DECOY_",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*$",
+                    "errorMessage": "The decoy string can only contain letters, digits, '_' and '-' (and not start with '-')",
                     "fa_icon": "fas fa-text-width",
                     "description": "String that is combined with the accession of the protein identifier to indicate a decoy protein.",
-                    "help_text": "This is passed to the decoy generation as well as to tools using this. Usually, this is a prefix of the protein accession."
+                    "help_text": "It must be a prefix of the protein accession and is used for the decoy generation, Comet and PIA. With --skip_decoy_generation, set it to the prefix of the decoys in your FASTA file."
                 },
                 "decoy_method": {
                     "type": "string",
@@ -186,9 +195,11 @@
                     "type": "number",
                     "default": 0.01,
                     "fa_icon": "fas fa-percentage",
-                    "minimum": 0,
+                    "exclusiveMinimum": 0,
                     "maximum": 1,
-                    "description": "FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering."
+                    "errorMessage": "The FDR threshold must be greater than 0 and at most 1 (use 1 to switch off the FDR filtering)",
+                    "description": "FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering.",
+                    "help_text": "To switch off the FDR filtering, set this to 1 and --pia_prefilter_threshold to 0. Decoys are still removed."
                 },
                 "pia_prefilter_threshold": {
                     "type": "number",
@@ -219,6 +230,12 @@
                     "help_text": "No identification based metrics are collected and no --fasta is needed. Spike-in metrics (if --spike_ins_table is given) use only the retention time windows of the table.",
                     "fa_icon": "fas fa-forward"
                 },
+                "skip_feature_detection": {
+                    "type": "boolean",
+                    "description": "Skip the feature detection (OpenMS) during the metrics extraction.",
+                    "help_text": "No feature based metrics (number and charges of the features and identified features) are collected. It is never performed for DIA data (--is_dia).",
+                    "fa_icon": "fas fa-forward"
+                },
                 "skip_mzqc_export": {
                     "type": "boolean",
                     "description": "Skip the export of the metrics to mzQC.",
@@ -232,7 +249,7 @@
                 "is_dia": {
                     "type": "boolean",
                     "description": "Process the runs as DIA data (metrics computed by OpenMS DIAuditor and from the mzML files) instead of DDA.",
-                    "help_text": "The DIAuditor metrics and the ID-free metrics of the mzML files (TIC, base peak intensities and start time) are collected: no identification (no --fasta needed), no spike-in and no instrument header metrics. The names of the DIAuditor metrics are taken from the PSI-MS ontology given with --psi_ms_obo. The metrics are exported to mzQC like for DDA data, keeping the metadata of the DIAuditor mzQC files (which are also written to the DIAuditor results).",
+                    "help_text": "The DIAuditor metrics and the ID-free metrics of the mzML files (TIC, base peak intensities and start time) are collected: no identification (no --fasta needed), no spike-in and no instrument header metrics. The names of the DIAuditor metrics are taken from the PSI-MS ontology given with --psi_ms_obo. The metrics are exported to mzQC like for DDA data, keeping the metadata of the DIAuditor mzQC files (the original files are only saved with --save_intermediate).",
                     "fa_icon": "fas fa-layer-group"
                 },
                 "ignore_failed_runs": {

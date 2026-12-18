@@ -20,7 +20,7 @@
                         "fig11a_PCA_raw.plotly.json:md5,f6872ce61a57cb7655003d1b98d7392c",
                         "fig11b_Loadings_raw.plotly.json:md5,ff2e6c2d19ba2c33f8022c7e879a1870",
                         "fig12a_PCA_all.plotly.json:md5,f54df00e61ee85c29ddc56e4b5eab497",
-                        "fig12b_Loadings_all.plotly.json:md5,88c92f41aac4c30d092f1ee6f35603a4",
+                        "fig12b_Loadings_all.plotly.json:md5,e514049580df86fba2067226cfd8d12a",
                         "fig14_Pump_pressure.plotly.json:md5,bfc404c62dbfcb51c39565814b2ecdf7",
                         "fig15_PSM_error_boxplots.plotly.json:md5,6db338fa1cde008ac5f5522bc3270c8f",
                         "metric_registry.json:md5,96757d077946ec57f2f3074fa5f442e7"
@@ -36,7 +36,7 @@
                         "00_table_summary.csv:md5,57df648f6334562df52f36f93cd25bbd",
                         "99_hdf5_feature_table.csv:md5,d89052fdbfd8d12b6c9ee1a49b49e467",
                         "fig11c_table_loadings_raw.csv:md5,6ff3be4cc53602b55f42e72807a6f0dc",
-                        "fig12c_table_loadings_all.csv:md5,4be10fad5e962114b35c781b32c1c1e2"
+                        "fig12c_table_loadings_all.csv:md5,0b82fcabebb4295154bb07e27ece0c48"
                     ]
                 ]
             ],
@@ -87,10 +87,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-14T16:33:44.637901661",
+        "timestamp": "2026-12-16T14:45:23.572836086",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     },
     "qcvisualization - changed params": {
@@ -169,7 +169,7 @@
                     [
                         "QCVISUALIZATION",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ],
                 "additional_plots": [
@@ -225,15 +225,15 @@
                     [
                         "QCVISUALIZATION",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:34:41.55382639",
+        "timestamp": "2026-12-16T14:46:18.645364759",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     }
 }

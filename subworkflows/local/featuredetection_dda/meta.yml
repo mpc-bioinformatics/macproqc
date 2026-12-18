@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "featuredetection_dda"
+description: |
+  Detects peptide features (isotope patterns over the retention time) in the MS1 spectra of DDA runs
+  with the OpenMS FeatureFinderMultiplex and maps the identifications to them with the OpenMS IDMapper.
+  Before, the mzML files are reduced with the OpenMS FileFilter. Runs without identifications keep
+  their features without any mapped identification.
+  The settings (e.g. the m/z tolerance and the charges of the features) are read from the ext.args of
+  the modules (see modules.config).
+keywords:
+  - proteomics
+  - mass spectrometry
+  - DDA
+  - quality control
+  - feature detection
+  - OpenMS
+  - featureXML
+components:
+  - openms/filefilter
+  - openms/featurefindermultiplex
+  - openms/idmapper
+input:
+  - ch_mzml:
+      type: channel
+      description: |
+        Channel of the (centroided) mzML files.
+        Structure: [ val(meta), path(mzml) ]
+      pattern: "*.mzML"
+  - ch_psms:
+      type: channel
+      description: |
+        Channel of the PSMs per run as mzIdentML, matched to the mzML files by meta.id. All PSMs in
+        the file are mapped, so they must already be filtered (FDR and decoys). Runs without results
+        are given as []. May be empty (e.g. if the identification is skipped).
+        Structure: [ val(meta), path(psms) ]
+      pattern: "*.mzid"
+output:
+  - featurexml:
+      type: channel
+      description: |
+        Channel of the detected features, one file per run. With mapped identifications
+        (*.idmapped.featureXML), if PSMs were given for the run.
+        Structure: [ val(meta), path(featurexml) ]
+      pattern: "*.featureXML"
+authors:
+  - "@julianu"
+maintainers:
+  - "@julianu"

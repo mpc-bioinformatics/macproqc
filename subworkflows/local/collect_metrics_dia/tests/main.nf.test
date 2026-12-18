@@ -46,7 +46,8 @@ nextflow_workflow {
 
         when {
             params {
-                outdir = "${outputDir}"
+                outdir            = "${outputDir}"
+                save_intermediate = true        // the saved DIAuditor results are checked below
             }
             workflow {
                 """

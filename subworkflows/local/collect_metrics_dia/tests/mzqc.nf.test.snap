@@ -280,15 +280,15 @@
                     [
                         "HDF5TOMZQC",
                         "macproqc_helpers",
-                        "0.0.1 (commit 99fd959442ea5c06bbbc784b2f7fcee5a07863d0)"
+                        "0.0.1 (commit 93250e9f2f6adcfc867360351eb3c9e2e343cd7b)"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-14T16:56:53.710743107",
+        "timestamp": "2026-12-16T14:49:19.568032425",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.10.8"
         }
     }
 }

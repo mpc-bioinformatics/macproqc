@@ -14,6 +14,7 @@ workflow IDENT_DDA {
     ch_mzml                 // channel: [ val(meta), mzmls ]
     pia_fdr_threshold       // val: threshold for PIA FDR filtering
     pia_prefilter_threshold // val: threshold for PIA prefiltering, if 0 or null/empty, no prefiltering is done
+    decoy_string            // val: prefix of the decoy accessions (for the generated decoys and Comet, it is set in modules.config)
 
     main:
 
@@ -26,6 +27,16 @@ workflow IDENT_DDA {
             ch_fasta
         )
         ch_fasta = OPENMS_DECOYDATABASE.out.decoy_fasta
+    } else {
+        // FASTA should contain decoys
+        def decoy_header = java.util.regex.Pattern.compile("^>([^\\s|]+\\|)?${decoy_string}")
+        ch_fasta = ch_fasta.map { meta, f ->
+            def has_decoys = f.withReader { reader -> reader.lines().anyMatch { line -> decoy_header.matcher(line).find() } }
+            if (!has_decoys) {
+                error("No decoys with the prefix '${decoy_string}' were found in the FASTA file ${f.name}. Please set --decoy_string to the prefix of your decoys, or let the pipeline create them by removing --skip_decoy_generation.")
+            }
+            [ meta, f ]
+        }
     }
 
     // create fiel channel for comet config template, either user-specified or default
@@ -96,14 +107,15 @@ workflow IDENT_DDA {
             psm_export: true,
             peptide_export: true,
             protein_export: true,
-            fdr_filter: true,
+            fdr_filter: true,                   // the filters must stay on: all PSMs in the mzid are used for the metrics
             remove_decoys: true,
+            decoy_string: decoy_string,
             fdr_threshold: pia_fdr_threshold,
-            psm_export_format: 'mzTab'
+            psm_export_format: 'mzid'           // the m/z values in PIA's mzTab are incorrect
         ]
     )
 
-    if (pia_prefilter_threshold != null && pia_prefilter_threshold > 0) {
+    if (pia_prefilter_threshold) {
         ch_pia_configuration_in = ch_pia_configuration_in.mix(
             channel.of([
                 id: "prefilter",
@@ -112,6 +124,7 @@ workflow IDENT_DDA {
                 protein_export: false,
                 fdr_filter: true,
                 remove_decoys: false,
+                decoy_string: decoy_string,
                 fdr_threshold: pia_prefilter_threshold,
                 psm_export_format: 'mzid'           // pre-filtering uses mzid, as it is more complete than mzTab
             ])
@@ -127,6 +140,7 @@ workflow IDENT_DDA {
                 protein_export: false,
                 fdr_filter: false,
                 remove_decoys: true,
+                decoy_string: decoy_string,
                 fdr_threshold: pia_fdr_threshold,
                 psm_export_format: 'mzTab'
             ])
@@ -145,7 +159,7 @@ workflow IDENT_DDA {
     // for unlabelled: optionally pre-filter on PSM level, recompile, then run the final analysis
     ch_unlabelled_xml_for_main = ch_pia_xml_in.unlabelled
 
-    if (pia_prefilter_threshold != null && pia_prefilter_threshold > 0) {
+    if (pia_prefilter_threshold) {
         // perform the pre-filtering and update the channel for teh main PIA analysis
         ch_prefilter_json = PIA_CONFIGURE.out.pia_json
             .filter { meta, _json -> meta.id == "prefilter" }

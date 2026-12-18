@@ -32,7 +32,8 @@ input:
       type: value
       description: |
         Boolean flag. When true the decoy database generation step is skipped and
-        the input FASTA is used directly for the search.
+        the input FASTA is used directly for the search. It must already contain decoys
+        with the prefix decoy_string.
   - comet_config_template:
       type: value
       description: |
@@ -51,6 +52,20 @@ input:
         Channel of mzML spectrum files to search.
         Structure: [ val(meta), path(mzml) ]
       pattern: "*.mzML"
+  - pia_fdr_threshold:
+      type: value
+      description: |
+        FDR threshold of the final PIA analysis (greater than 0, up to 1).
+  - pia_prefilter_threshold:
+      type: value
+      description: |
+        FDR threshold of the PSM-level pre-filtering, or 0 / null to skip the pre-filtering.
+  - decoy_string:
+      type: value
+      description: |
+        Prefix of the decoy accessions, e.g. 'DECOY_'. It is only used for PIA here, the
+        prefix of the generated decoys and for Comet is defined via ext.args on
+        OPENMS_DECOYDATABASE, COMETCONFIG and COMETCONFIG_LABELLED in modules.config.
 output:
   - mzid:
       type: channel
@@ -64,11 +79,12 @@ output:
   - pia_psms:
       type: channel
       description: |
-        Channel of the PIA PSM exports (mzTab) of the unlabelled search, one per input spectrum
-        file (the id is reverted to the sample id). If the search found no PSM at all or PIA found
-        no (FDR-valid) results for a run, the file is given as [], which results in 0 identifications.
+        Channel of the PIA PSM exports (mzIdentML) of the unlabelled search, filtered by FDR and
+        without decoys, one per input spectrum file (the id is reverted to the sample id). If the
+        search found no PSM at all or PIA found no (FDR-valid) results for a run, the file is given
+        as [], which results in 0 identifications.
         Structure: [ val(meta), path(psms) ]
-      pattern: "*.piaExport-PSMs.mzTab"
+      pattern: "*.piaExport-PSMs.mzid"
   - pia_peptides:
       type: channel
       description: |

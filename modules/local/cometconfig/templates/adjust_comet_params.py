@@ -67,6 +67,13 @@ def parse_ext_args(args_string):
         required=False,
         help="Comet parameter: num_output_lines",
     )
+    parser.add_argument(
+        "-decoy_prefix",
+        default="DECOY_",
+        type=str,
+        required=False,
+        help="Comet parameter: decoy_prefix",
+    )
 
     parser.add_argument(
         "-variable_modifications",
@@ -161,6 +168,8 @@ if __name__ == "__main__":
                 line = f"theoretical_fragment_ions = {args.theoretical_fragment_ions}"
             elif line.startswith("num_output_lines"):
                 line = f"num_output_lines = {args.psms_per_spectrum}"
+            elif line.startswith("decoy_prefix"):
+                line = f"decoy_prefix = {args.decoy_prefix}"
 
             # adjust variable  modifications
             for key, value in variable_modifications.items():
