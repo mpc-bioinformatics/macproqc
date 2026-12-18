@@ -21,7 +21,7 @@
 
 **nf-core/macproqc** (**Ma**ss **C**entric **Pro**teomics **Q**uality **C**ontrol) is a bioinformatics pipeline for comprehensive quality control of mass spectrometry-based proteomics experiments. It accepts raw instrument files from Thermo Fisher (`.raw`) and Bruker (`.d`) instruments as well as pre-converted mzML files and produces a rich set of QC metrics, interactive visualisations, and standardised [mzQC](https://hupo-psi.github.io/mzQC/) output.
 
-![macproqc metro map](assets/metro_macproqc.svg)
+![macproqc metro map](assets/metro_macproqc-animated.svg)
 
 The pipeline performs the following main steps:
 
