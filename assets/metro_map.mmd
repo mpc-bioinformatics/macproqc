@@ -1,0 +1,159 @@
+%%metro title: macproqc 2.0
+%%metro logo: ../docs/images/macproqc_title_light.png | ../docs/images/macproqc_title_dark.png
+%%metro style: dark
+
+%% The logo is only the text "macproqc 2.0" for now, as plain text cannot be placed in the legend. The files of the
+%% nf-core logo are ../docs/images/nf-core-macproqc_logo_light.png and ../docs/images/nf-core-macproqc_logo_dark.png
+
+%% Render with: nf-metro render assets/metro_map.mmd --validate -o assets/metro_macproqc.svg
+%%   animated:  nf-metro render assets/metro_map.mmd --validate --animate -o assets/metro_macproqc-animated.svg
+%%
+%% Each line is the way of one type of run through the pipeline, it only stops at the steps performed for it.
+%% As usual in the nf-core maps, independent steps (e.g. the metric extractions) are drawn one after the other,
+%% and configurations and reference files (FASTA, spike-ins table) are not shown.
+%% The order of the lines also defines their order in the map (and thus the number of crossings).
+%%metro line: mzml   | mzML (DDA)             | #e63946
+%%metro line: thermo | Thermo .raw (DDA)      | #4CAF50
+%%metro line: bruker | Bruker .d (DDA)        | #2196F3
+%%metro line: dia    | DIA runs (all formats) | #ff9800
+%%metro line: hdf5   | HDF5 of an earlier run | #9e9e9e
+
+%%metro file: hdf5_in | HDF5
+%%metro file: report  | mzQC, HTML
+%%metro legend: bl
+
+%%metro grid: preprocessing | 0,0
+%%metro grid: dda           | 1,0
+%%metro grid: diametrics    | 1,1
+%%metro grid: ddametrics    | 2,0,2
+%%metro grid: rawmetrics    | 2,2
+%%metro grid: reporting     | 1,2
+
+%% With a process_scope, the process names are matched literally (no regex), so use one directive per process
+%% (check with: nf-metro check-mapping). Preparing steps are part of the station of the actual tool.
+%%metro process_scope: NFCORE_MACPROQC:MACPROQC
+%%metro process: decompress     | PREPARE_SPECTRA:GUNZIP
+%%metro process: decompress     | PREPARE_SPECTRA:UNTAR
+%%metro process: decompress     | PREPARE_SPECTRA:UNZIP
+%%metro process: thermoraw      | PREPARE_SPECTRA:THERMORAWFILEPARSER
+%%metro process: tdf2mzml       | PREPARE_SPECTRA:TDF2MZML
+%%metro process: comet          | IDENT_DDA:OPENMS_DECOYDATABASE
+%%metro process: comet          | IDENT_DDA:COMETCONFIG
+%%metro process: comet          | IDENT_DDA:COMETCONFIG_LABELLED
+%%metro process: comet          | IDENT_DDA:COMET
+%%metro process: pia            | IDENT_DDA:PIA_COMPILEXML
+%%metro process: pia            | IDENT_DDA:PIA_CONFIGURE
+%%metro process: pia            | IDENT_DDA:PIA_ANALYSIS_PREFILTER
+%%metro process: pia            | IDENT_DDA:PIA_COMPILEXML_PREFILTERED
+%%metro process: pia            | IDENT_DDA:PIA_ANALYSIS
+%%metro process: pia            | IDENT_DDA:PIA_ANALYSIS_LABELLED
+%%metro process: featurefinder  | FEATUREDETECTION_DDA:OPENMS_FILEFILTER
+%%metro process: featurefinder  | FEATUREDETECTION_DDA:OPENMS_FEATUREFINDERMULTIPLEX
+%%metro process: idmapper       | FEATUREDETECTION_DDA:OPENMS_IDMAPPER
+%%metro process: idmetrics      | COLLECT_METRICS:IDMETRICSEXTRACTION
+%%metro process: featuremetrics | COLLECT_METRICS:FEATUREXMLMETRICSEXTRACTION
+%%metro process: mzmlmetrics    | COLLECT_METRICS:MZMLMETRICSEXTRACTION
+%%metro process: vendormetrics  | COLLECT_METRICS:THERMOMETRICSEXTRACTION
+%%metro process: vendormetrics  | COLLECT_METRICS:BRUKERMETRICSEXTRACTION
+%%metro process: spikemetrics   | COLLECT_METRICS:XICEXTRACTIONCONFIG
+%%metro process: spikemetrics   | COLLECT_METRICS:THERMOXICEXTRACTION
+%%metro process: spikemetrics   | COLLECT_METRICS:BRUKERXICEXTRACTION
+%%metro process: spikemetrics   | COLLECT_METRICS:SPIKEINMETRICSEXTRACTION
+%%metro process: diauditor      | COLLECT_METRICS_DIA:DIAUDITOR
+%%metro process: mzqctohdf5     | COLLECT_METRICS_DIA:MZQCTOHDF5
+%%metro process: mzmlmetricsdia | COLLECT_METRICS_DIA:MZMLMETRICSEXTRACTION
+%%metro process: combine        | COLLECT_METRICS:COMBINEHDF5
+%%metro process: combine        | COLLECT_METRICS_DIA:COMBINEHDF5
+%%metro process: mzqc           | HDF5TOMZQC
+%%metro process: visualization  | QCVISUALIZATION
+
+%% Stations starting with "_" are hidden, they only keep lines on their own track
+graph LR
+
+    subgraph preprocessing [Pre-processing]
+        input[Samplesheet]
+        decompress[Decompress]
+        thermoraw[ThermoRawFileParser]
+        tdf2mzml[tdf2mzml]
+        _direct[ ]
+        spectra[mzML files]
+
+        input -->|mzml,thermo,bruker,dia| decompress
+        decompress -->|thermo,dia| thermoraw
+        decompress -->|bruker,dia| tdf2mzml
+        decompress -->|mzml,dia| _direct
+        _direct -->|mzml,dia| spectra
+        thermoraw -->|thermo,dia| spectra
+        tdf2mzml -->|bruker,dia| spectra
+    end
+
+    subgraph dda [DDA: Identification and Feature Detection]
+        _fork[ ]
+        comet[Comet]
+        pia[PIA]
+        featurefinder[FeatureFinderMultiplex]
+        idmapper[IDMapper]
+
+        _fork -->|mzml,thermo,bruker| comet
+        _fork -->|mzml,thermo,bruker| featurefinder
+        comet -->|mzml,thermo,bruker| pia
+        pia -->|mzml,thermo,bruker| idmapper
+        featurefinder -->|mzml,thermo,bruker| idmapper
+    end
+
+    subgraph diametrics [DIA Metrics]
+        diauditor[DIAuditor]
+        mzqctohdf5[mzQC to HDF5]
+        mzmlmetricsdia[mzML metrics]
+
+        diauditor -->|dia| mzqctohdf5
+        mzqctohdf5 -->|dia| mzmlmetricsdia
+    end
+
+    subgraph ddametrics [DDA Metrics]
+        %%metro direction: TB
+        %%metro entry: left | mzml, thermo, bruker
+        %%metro exit: bottom | mzml, thermo, bruker
+        idmetrics[ID metrics]
+        featuremetrics[Feature metrics]
+        mzmlmetrics[mzML metrics]
+
+        idmetrics -->|mzml,thermo,bruker| featuremetrics
+        featuremetrics -->|mzml,thermo,bruker| mzmlmetrics
+    end
+
+    subgraph rawmetrics [Raw File Metrics]
+        %%metro direction: RL
+        %%metro entry: top | mzml, thermo, bruker
+        vendormetrics[Instrument metrics]
+        spikemetrics[Spike-ins - optional]
+        _r1[ ]
+        _r2[ ]
+
+        vendormetrics -->|thermo,bruker| spikemetrics
+        _r1 -->|mzml| _r2
+    end
+
+    subgraph reporting [Reporting]
+        %%metro direction: RL
+        %%metro entry: right | mzml, thermo, bruker, dia
+        combine[Combine HDF5]
+        hdf5_in[ ]
+        mzqc[mzQC export]
+        visualization[QC visualization]
+        report[ ]
+
+        combine -->|mzml,thermo,bruker,dia| mzqc
+        hdf5_in -->|hdf5| mzqc
+        mzqc -->|mzml,thermo,bruker,dia,hdf5| visualization
+        visualization -->|mzml,thermo,bruker,dia,hdf5| report
+    end
+
+    spectra -->|mzml,thermo,bruker| _fork
+    spectra -->|dia| diauditor
+    idmapper -->|mzml,thermo,bruker| idmetrics
+    mzmlmetrics -->|thermo,bruker| vendormetrics
+    mzmlmetrics -->|mzml| _r1
+    spikemetrics -->|thermo,bruker| combine
+    _r2 -->|mzml| combine
+    mzmlmetricsdia -->|dia| combine
